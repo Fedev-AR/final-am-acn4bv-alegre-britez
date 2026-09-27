@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">parcial-1-am-acn4bv-alegre-britez</string>
+    <string name="agenda_titulo">Agenda</string>
+    <string name="nav_inicio">Inicio</string>
+    <string name="nav_agenda">Agenda</string>
+    <string name="nav_alumnos">Alumnos</string>
+    <string name="nav_ingresos">Ingresos</string>
 </resources>
