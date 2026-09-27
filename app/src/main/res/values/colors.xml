@@ -6,5 +6,5 @@
     <color name="primary_variant">#E6F5EA</color>
     <color name="primary_text">#0F172A</color>
     <color name="secondary_text">#64748B</color>
-    <color name="tertiary_text">#E1E1E1</color>
+    <color name="divider">#E1E1E1</color>
 </resources>

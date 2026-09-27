@@ -5,4 +5,18 @@
     <string name="nav_agenda">Agenda</string>
     <string name="nav_alumnos">Alumnos</string>
     <string name="nav_ingresos">Ingresos</string>
+    <string name="abrir_calendario">Abrir calendario</string>
+    <string name="hora_08">08:00</string>
+    <string name="hora_09">09:00</string>
+    <string name="hora_10">10:00</string>
+    <string name="hora_11">11:00</string>
+    <string name="hora_12">12:00</string>
+    <string name="hora_13">13:00</string>
+    <string name="hora_14">14:00</string>
+    <string name="hora_15">15:00</string>
+    <string name="hora_16">16:00</string>
+    <string name="hora_17">17:00</string>
+    <string name="hora_18">18:00</string>
+    <string name="hora_19">19:00</string>
+    <string name="hora_20">20:00</string>
 </resources>
