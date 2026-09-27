@@ -48,7 +48,8 @@
                     android:id="@+id/tvFechaActual"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/secondary_text" />
+                    android:textColor="@color/secondary_text"
+                    tools:text="27 de Septiembre" />
             </LinearLayout>
 
             <ImageButton
@@ -59,5 +60,188 @@
                 android:contentDescription="@string/abrir_calendario"
                 app:srcCompat="@drawable/calendario_negro" />
         </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/selectorSemana"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/diaLunes"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvNombreLunes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="12sp"
+                    tools:text="Lun" />
+
+                <TextView
+                    android:id="@+id/tvNumeroLunes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/primary_text"
+                    tools:text="21" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/diaMartes"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvNombreMartes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="12sp"
+                    tools:text="Mar" />
+
+                <TextView
+                    android:id="@+id/tvNumeroMartes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/primary_text"
+                    tools:text="22" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/diaMiercoles"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvNombreMiercoles"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="12sp"
+                    tools:text="Mie" />
+
+                <TextView
+                    android:id="@+id/tvNumeroMiercoles"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/primary_text"
+                    tools:text="23" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/diaJueves"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvNombreJueves"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="12sp"
+                    tools:text="Jue" />
+
+                <TextView
+                    android:id="@+id/tvNumeroJueves"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/primary_text"
+                    tools:text="24" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/diaViernes"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvNombreViernes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="12sp"
+                    tools:text="Vie" />
+
+                <TextView
+                    android:id="@+id/tvNumeroViernes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/primary_text"
+                    tools:text="25" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/diaSabado"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvNombreSabado"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="12sp"
+                    tools:text="Sab" />
+
+                <TextView
+                    android:id="@+id/tvNumeroSabado"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/primary_text"
+                    tools:text="26" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/diaDomingo"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvNombreDomingo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="12sp"
+                    tools:text="Dom" />
+
+                <TextView
+                    android:id="@+id/tvNumeroDomingo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/primary_text"
+                    tools:text="27" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
