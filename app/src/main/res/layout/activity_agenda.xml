@@ -9,13 +9,12 @@
 
     <LinearLayout
         android:id="@+id/contenedorPrincipal"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         android:background="@color/white"
-        android:clipChildren="false"
-        android:clipToPadding="false"
+        android:clipChildren="true"
+        android:clipToPadding="true"
         android:orientation="vertical"
-        android:padding="20dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -26,7 +25,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:paddingStart="20dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="12dp">
 
             <LinearLayout
                 android:id="@+id/infoAgenda"
@@ -65,19 +68,21 @@
             android:id="@+id/selectorSemana"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
             android:baselineAligned="false"
-            android:orientation="horizontal">
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="8dp">
 
             <LinearLayout
                 android:id="@+id/diaLunes"
                 android:layout_width="0dp"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:orientation="vertical"
-                android:paddingTop="6dp"
-                android:paddingBottom="6dp">
+                android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/tvNombreLunes"
@@ -91,6 +96,7 @@
                     android:id="@+id/tvNumeroLunes"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
                     android:textColor="@color/primary_text"
                     tools:text="21" />
             </LinearLayout>
@@ -98,12 +104,10 @@
             <LinearLayout
                 android:id="@+id/diaMartes"
                 android:layout_width="0dp"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:orientation="vertical"
-                android:paddingTop="6dp"
-                android:paddingBottom="6dp">
+                android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/tvNombreMartes"
@@ -117,6 +121,7 @@
                     android:id="@+id/tvNumeroMartes"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
                     android:textColor="@color/primary_text"
                     tools:text="22" />
 
@@ -125,12 +130,10 @@
             <LinearLayout
                 android:id="@+id/diaMiercoles"
                 android:layout_width="0dp"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:orientation="vertical"
-                android:paddingTop="6dp"
-                android:paddingBottom="6dp">
+                android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/tvNombreMiercoles"
@@ -144,6 +147,7 @@
                     android:id="@+id/tvNumeroMiercoles"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
                     android:textColor="@color/primary_text"
                     tools:text="23" />
 
@@ -152,12 +156,10 @@
             <LinearLayout
                 android:id="@+id/diaJueves"
                 android:layout_width="0dp"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:orientation="vertical"
-                android:paddingTop="6dp"
-                android:paddingBottom="6dp">
+                android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/tvNombreJueves"
@@ -171,6 +173,7 @@
                     android:id="@+id/tvNumeroJueves"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
                     android:textColor="@color/primary_text"
                     tools:text="24" />
 
@@ -179,12 +182,10 @@
             <LinearLayout
                 android:id="@+id/diaViernes"
                 android:layout_width="0dp"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:orientation="vertical"
-                android:paddingTop="6dp"
-                android:paddingBottom="6dp">
+                android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/tvNombreViernes"
@@ -198,6 +199,7 @@
                     android:id="@+id/tvNumeroViernes"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
                     android:textColor="@color/primary_text"
                     tools:text="25" />
 
@@ -206,12 +208,10 @@
             <LinearLayout
                 android:id="@+id/diaSabado"
                 android:layout_width="0dp"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:orientation="vertical"
-                android:paddingTop="6dp"
-                android:paddingBottom="6dp">
+                android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/tvNombreSabado"
@@ -225,6 +225,7 @@
                     android:id="@+id/tvNumeroSabado"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
                     android:textColor="@color/primary_text"
                     tools:text="26" />
 
@@ -233,12 +234,10 @@
             <LinearLayout
                 android:id="@+id/diaDomingo"
                 android:layout_width="0dp"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:orientation="vertical"
-                android:paddingTop="6dp"
-                android:paddingBottom="6dp">
+                android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/tvNombreDomingo"
@@ -252,6 +251,7 @@
                     android:id="@+id/tvNumeroDomingo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
                     android:textColor="@color/primary_text"
                     tools:text="27" />
 
@@ -262,348 +262,347 @@
         <ScrollView
             android:id="@+id/scrollHorarios"
             android:layout_width="match_parent"
-            android:layout_weight="1"
-            android:layout_marginTop="16dp"
-            app:layout_constraintTop_toBottomOf="@id/selectorSemana"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
             android:layout_height="0dp"
-            >
+            android:layout_weight="1"
+            android:fillViewport="true"
+            android:overScrollMode="never">
 
             <FrameLayout
                 android:id="@+id/contenedorHorarios"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="780dp">
 
                 <LinearLayout
                     android:id="@+id/grillaHorarios"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:orientation="vertical">
 
-                    <LinearLayout
+                    <FrameLayout
                         android:id="@+id/fila_08"
                         android:layout_width="match_parent"
-                        android:layout_height="60dp"
-                        android:orientation="horizontal">
+                        android:layout_height="60dp">
 
                         <TextView
                             android:id="@+id/tvHora_08"
                             android:layout_width="55dp"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_vertical"
+                            android:gravity="center"
                             android:text="@string/hora_08"
                             android:textColor="@color/secondary_text"
                             android:textSize="12sp" />
 
                         <View
                             android:id="@+id/separador_08"
-                            android:layout_width="0dp"
+                            android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_gravity="center_vertical"
-                            android:layout_weight="1"
+                            android:layout_marginStart="55dp"
+                            android:layout_marginEnd="20dp"
                             android:background="@color/divider" />
 
-                    </LinearLayout>
+                    </FrameLayout>
 
-                    <LinearLayout
+                    <FrameLayout
                         android:id="@+id/fila_09"
                         android:layout_width="match_parent"
-                        android:layout_height="60dp"
-                        android:orientation="horizontal">
+                        android:layout_height="60dp">
 
                         <TextView
                             android:id="@+id/tvHora_09"
                             android:layout_width="55dp"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_vertical"
+                            android:gravity="center"
                             android:text="@string/hora_09"
                             android:textColor="@color/secondary_text"
                             android:textSize="12sp" />
 
                         <View
                             android:id="@+id/separador_09"
-                            android:layout_width="1dp"
+                            android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_gravity="center_vertical"
-                            android:layout_weight="1"
+                            android:layout_marginStart="55dp"
+                            android:layout_marginEnd="20dp"
                             android:background="@color/divider" />
+                    </FrameLayout>
 
-                    </LinearLayout>
-                    <LinearLayout
+                    <FrameLayout
                         android:id="@+id/fila_10"
                         android:layout_width="match_parent"
-                        android:layout_height="60dp"
-                        android:orientation="horizontal">
+                        android:layout_height="60dp">
 
                         <TextView
                             android:id="@+id/tvHora_10"
                             android:layout_width="55dp"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_vertical"
+                            android:gravity="center"
                             android:text="@string/hora_10"
                             android:textColor="@color/secondary_text"
                             android:textSize="12sp" />
 
                         <View
                             android:id="@+id/separador_10"
-                            android:layout_width="1dp"
+                            android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_gravity="center_vertical"
-                            android:layout_weight="1"
+                            android:layout_marginStart="55dp"
+                            android:layout_marginEnd="20dp"
                             android:background="@color/divider" />
+                    </FrameLayout>
 
-                    </LinearLayout>
-                    <LinearLayout
+                    <FrameLayout
                         android:id="@+id/fila_11"
                         android:layout_width="match_parent"
-                        android:layout_height="60dp"
-                        android:orientation="horizontal">
+                        android:layout_height="60dp">
 
                         <TextView
                             android:id="@+id/tvHora_11"
                             android:layout_width="55dp"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_vertical"
+                            android:gravity="center"
                             android:text="@string/hora_11"
                             android:textColor="@color/secondary_text"
                             android:textSize="12sp" />
 
                         <View
                             android:id="@+id/separador_11"
-                            android:layout_width="0dp"
+                            android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_gravity="center_vertical"
-                            android:layout_weight="1"
+                            android:layout_marginStart="55dp"
+                            android:layout_marginEnd="20dp"
                             android:background="@color/divider" />
-                    </LinearLayout>
+                    </FrameLayout>
 
-                    <LinearLayout
+                    <FrameLayout
                         android:id="@+id/fila_12"
                         android:layout_width="match_parent"
-                        android:layout_height="60dp"
-                        android:orientation="horizontal">
+                        android:layout_height="60dp">
 
                         <TextView
                             android:id="@+id/tvHora_12"
                             android:layout_width="55dp"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_vertical"
+                            android:gravity="center"
                             android:text="@string/hora_12"
                             android:textColor="@color/secondary_text"
                             android:textSize="12sp" />
 
                         <View
                             android:id="@+id/separador_12"
-                            android:layout_width="0dp"
+                            android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_gravity="center_vertical"
-                            android:layout_weight="1"
+                            android:layout_marginStart="55dp"
+                            android:layout_marginEnd="20dp"
                             android:background="@color/divider" />
+                    </FrameLayout>
 
-
-                    </LinearLayout>
-
-                    <LinearLayout
+                    <FrameLayout
                         android:id="@+id/fila_13"
                         android:layout_width="match_parent"
-                        android:layout_height="60dp"
-                        android:orientation="horizontal">
+                        android:layout_height="60dp">
 
                         <TextView
                             android:id="@+id/tvHora_13"
                             android:layout_width="55dp"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_vertical"
+                            android:gravity="center"
                             android:text="@string/hora_13"
                             android:textColor="@color/secondary_text"
                             android:textSize="12sp" />
 
                         <View
                             android:id="@+id/separador_13"
-                            android:layout_width="0dp"
+                            android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_gravity="center_vertical"
-                            android:layout_weight="1"
+                            android:layout_marginStart="55dp"
+                            android:layout_marginEnd="20dp"
                             android:background="@color/divider" />
-                    </LinearLayout>
+                    </FrameLayout>
 
-                    <LinearLayout
+                    <FrameLayout
                         android:id="@+id/fila_14"
                         android:layout_width="match_parent"
-                        android:layout_height="60dp"
-                        android:orientation="horizontal">
+                        android:layout_height="60dp">
 
                         <TextView
                             android:id="@+id/tvHora_14"
                             android:layout_width="55dp"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_vertical"
+                            android:gravity="center"
                             android:text="@string/hora_14"
                             android:textColor="@color/secondary_text"
                             android:textSize="12sp" />
 
                         <View
                             android:id="@+id/separador_14"
-                            android:layout_width="0dp"
+                            android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_gravity="center_vertical"
-                            android:layout_weight="1"
+                            android:layout_marginStart="55dp"
+                            android:layout_marginEnd="20dp"
                             android:background="@color/divider" />
+                    </FrameLayout>
 
-
-                    </LinearLayout>
-
-                    <LinearLayout
+                    <FrameLayout
                         android:id="@+id/fila_15"
                         android:layout_width="match_parent"
-                        android:layout_height="60dp"
-                        android:orientation="horizontal">
+                        android:layout_height="60dp">
 
                         <TextView
                             android:id="@+id/tvHora_15"
                             android:layout_width="55dp"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_vertical"
+                            android:gravity="center"
                             android:text="@string/hora_15"
                             android:textColor="@color/secondary_text"
                             android:textSize="12sp" />
 
                         <View
                             android:id="@+id/separador_15"
-                            android:layout_width="0dp"
+                            android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_gravity="center_vertical"
-                            android:layout_weight="1"
+                            android:layout_marginStart="55dp"
+                            android:layout_marginEnd="20dp"
                             android:background="@color/divider" />
-                    </LinearLayout>
+                    </FrameLayout>
 
-                    <LinearLayout
+                    <FrameLayout
                         android:id="@+id/fila_16"
                         android:layout_width="match_parent"
-                        android:layout_height="60dp"
-                        android:orientation="horizontal">
+                        android:layout_height="60dp">
 
                         <TextView
                             android:id="@+id/tvHora_16"
                             android:layout_width="55dp"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_vertical"
+                            android:gravity="center"
                             android:text="@string/hora_16"
                             android:textColor="@color/secondary_text"
                             android:textSize="12sp" />
 
                         <View
                             android:id="@+id/separador_16"
-                            android:layout_width="0dp"
+                            android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_gravity="center_vertical"
-                            android:layout_weight="1"
+                            android:layout_marginStart="55dp"
+                            android:layout_marginEnd="20dp"
                             android:background="@color/divider" />
+                    </FrameLayout>
 
-                    </LinearLayout>
-
-                    <LinearLayout
+                    <FrameLayout
                         android:id="@+id/fila_17"
                         android:layout_width="match_parent"
-                        android:layout_height="60dp"
-                        android:orientation="horizontal">
+                        android:layout_height="60dp">
 
                         <TextView
                             android:id="@+id/tvHora_17"
                             android:layout_width="55dp"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_vertical"
+                            android:gravity="center"
                             android:text="@string/hora_17"
                             android:textColor="@color/secondary_text"
                             android:textSize="12sp" />
 
                         <View
                             android:id="@+id/separador_17"
-                            android:layout_width="0dp"
+                            android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_gravity="center_vertical"
-                            android:layout_weight="1"
+                            android:layout_marginStart="55dp"
+                            android:layout_marginEnd="20dp"
                             android:background="@color/divider" />
-                    </LinearLayout>
+                    </FrameLayout>
 
-                    <LinearLayout
+                    <FrameLayout
                         android:id="@+id/fila_18"
                         android:layout_width="match_parent"
-                        android:layout_height="60dp"
-                        android:orientation="horizontal">
+                        android:layout_height="60dp">
 
                         <TextView
                             android:id="@+id/tvHora_18"
                             android:layout_width="55dp"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_vertical"
+                            android:gravity="center"
                             android:text="@string/hora_18"
                             android:textColor="@color/secondary_text"
                             android:textSize="12sp" />
 
                         <View
                             android:id="@+id/separador_18"
-                            android:layout_width="0dp"
+                            android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_gravity="center_vertical"
-                            android:layout_weight="1"
+                            android:layout_marginStart="55dp"
+                            android:layout_marginEnd="20dp"
                             android:background="@color/divider" />
-                    </LinearLayout>
+                    </FrameLayout>
 
-                    <LinearLayout
+                    <FrameLayout
                         android:id="@+id/fila_19"
                         android:layout_width="match_parent"
-                        android:layout_height="60dp"
-                        android:orientation="horizontal">
+                        android:layout_height="60dp">
 
                         <TextView
                             android:id="@+id/tvHora_19"
                             android:layout_width="55dp"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_vertical"
+                            android:gravity="center"
                             android:text="@string/hora_19"
                             android:textColor="@color/secondary_text"
                             android:textSize="12sp" />
 
                         <View
                             android:id="@+id/separador_19"
-                            android:layout_width="0dp"
+                            android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_gravity="center_vertical"
-                            android:layout_weight="1"
+                            android:layout_marginStart="55dp"
+                            android:layout_marginEnd="20dp"
                             android:background="@color/divider" />
+                    </FrameLayout>
 
-                        <FrameLayout
-                            android:id="@+id/contenedorClases"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent" />
-                    </LinearLayout>
-
-                    <LinearLayout
+                    <FrameLayout
                         android:id="@+id/fila_20"
                         android:layout_width="match_parent"
-                        android:layout_height="60dp"
-                        android:orientation="horizontal">
+                        android:layout_height="60dp">
 
                         <TextView
                             android:id="@+id/tvHora_20"
                             android:layout_width="55dp"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_vertical"
+                            android:gravity="center"
                             android:text="@string/hora_20"
                             android:textColor="@color/secondary_text"
                             android:textSize="12sp" />
 
                         <View
                             android:id="@+id/separador_20"
-                            android:layout_width="0dp"
+                            android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_gravity="center_vertical"
-                            android:layout_weight="1"
+                            android:layout_marginStart="55dp"
+                            android:layout_marginEnd="20dp"
                             android:background="@color/divider" />
-                    </LinearLayout>
+                    </FrameLayout>
 
                 </LinearLayout>
 
