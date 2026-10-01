@@ -1,12 +1,16 @@
 package com.example.parcial_1_am_acn4bv_alegre_britez;
 
+import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import java.util.Calendar;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
@@ -14,14 +18,17 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
+
+
 
 
 public class AgendaActivity extends AppCompatActivity {
 
     private TextView tvFechaActual;
-
+    private ActivityResultLauncher<Intent> launcherModal;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +43,28 @@ public class AgendaActivity extends AppCompatActivity {
 //         obtener elemento por id
         tvFechaActual = findViewById(R.id.tvFechaActual);
         cargarFechaEncabezado();
+
+        // guarda lo cargado en el modal
+        launcherModal = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                        Intent data = result.getData();
+                        String alumno = data.getStringExtra("alumno");
+                        String tipo = data.getStringExtra("tipo");
+                        int hora = data.getIntExtra("hora", 10);
+                        int duracion = data.getIntExtra("duracion", 1);
+
+                        pintarClaseEnHorario(hora, duracion, alumno, tipo);
+                    }
+                }
+        );
+
+// abre el boton agregar clase
+        findViewById(R.id.btnAgregarClase).setOnClickListener(v -> {
+            Intent intent = new Intent(AgendaActivity.this, ModalActivity.class);
+            launcherModal.launch(intent);
+        });
     }
 
     private void cargarFechaEncabezado() {
@@ -55,7 +84,7 @@ public class AgendaActivity extends AppCompatActivity {
 
 
     private void cargarDiasSemana() {
-        // Array de los contenedores de cada día
+        // Array de los contenedores de los dias de las semana
         LinearLayout[] contenedoresDias = new LinearLayout[] {
                 findViewById(R.id.diaLunes),
                 findViewById(R.id.diaMartes),
@@ -121,7 +150,7 @@ public class AgendaActivity extends AppCompatActivity {
 
             if (contenedoresDias[i] != null && numerosDias[i] != null && nombresDias[i] != null) {
                 if (esHoy) {
-                    // Día actual: Fondo de contraste y textos en blanco
+                    // Día actual: Fondo constranstante y textos en blanco
                     contenedoresDias[i].setBackgroundResource(R.drawable.bg_dia_seleccionado);
                     numerosDias[i].setTextColor(Color.WHITE);
                     nombresDias[i].setTextColor(Color.WHITE);
@@ -138,6 +167,55 @@ public class AgendaActivity extends AppCompatActivity {
         }
     }
 
+
+
+    private void pintarClaseEnHorario(int hora, int duracion, String alumno, String tipo) {
+        if (hora < 8 || hora > 20) return;
+
+        // Contenedor global de los horarios en FrameLayout
+        FrameLayout contenedorHorarios = findViewById(R.id.contenedorHorarios);
+        if (contenedorHorarios == null) return;
+
+        // tarjeta verde de la clase
+        TextView tarjetaClase = new TextView(this);
+        tarjetaClase.setText(String.format("%s\n%s", alumno, tipo));
+        tarjetaClase.setTextColor(Color.WHITE);
+        tarjetaClase.setTextSize(12);
+        tarjetaClase.setTypeface(null, android.graphics.Typeface.BOLD);
+        tarjetaClase.setPadding(dpToPx(12), dpToPx(8), dpToPx(12), dpToPx(8));
+        tarjetaClase.setGravity(android.view.Gravity.CENTER_VERTICAL);
+
+        // Fondo verde redondeado
+        GradientDrawable fondo = new GradientDrawable();
+        fondo.setColor(Color.parseColor("#43A047"));
+        fondo.setCornerRadius(dpToPx(8));
+        tarjetaClase.setBackground(fondo);
+
+
+        // A las 08:00 arranca en 30dp; cada hora subsiguiente suma 60dp
+        int inicioY_dp = 30 + ((hora - 8) * 60);
+
+        // Alto exacto: 1 hora = 58dp | 2 horas = 118dp
+        int alto_dp = (duracion == 2) ? 118 : 58;
+
+        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                dpToPx(alto_dp)
+        );
+        params.gravity = android.view.Gravity.TOP;
+        params.topMargin = dpToPx(inicioY_dp);
+        params.setMarginStart(dpToPx(58));
+        params.setMarginEnd(dpToPx(20));
+        tarjetaClase.setLayoutParams(params);
+
+        // flota sobre FrameLayout general
+        contenedorHorarios.addView(tarjetaClase);
+    }
+
+// calcula los margenes y la altura de la tarjeta
+    private int dpToPx(int dp) {
+        return (int) (dp * getResources().getDisplayMetrics().density);
+    }
 }
 
 
