@@ -44,8 +44,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/agenda_titulo"
                     android:textColor="@color/primary_text"
-                    android:textSize="24sp"
-                    android:textStyle="normal" />
+                    android:textSize="24sp" />
 
                 <TextView
                     android:id="@+id/tvFechaActual"
@@ -731,7 +730,7 @@
         android:layout_width="70dp"
         android:layout_height="70dp"
         android:layout_marginEnd="20dp"
-        android:layout_marginBottom="101dp"
+        android:layout_marginBottom="108dp"
         android:background="@drawable/bg_boton_agregar"
         android:backgroundTint="@null"
         android:gravity="center"
