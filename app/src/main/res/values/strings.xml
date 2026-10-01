@@ -20,4 +20,20 @@
     <string name="hora_19">19:00</string>
     <string name="hora_20">20:00</string>
     <string name="agregar_clase">+</string>
+    <string name="nueva_clase">Nueva clase</string>
+    <string name="cerrar_modal">x</string>
+    <string name="alumno">Alumno</string>
+    <string name="fecha">Fecha</string>
+    <string name="hora">Hora</string>
+    <string name="duracion">Duración</string>
+    <string name="tipo_clase">Tipo de clase</string>
+    <string name="cancha">Cancha</string>
+    <string name="agregar_clase_texto">Agregar clase</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="seleccionar_alumno">Seleccionar alumno</string>
+    <string name="seleccionar_fecha">Seleccionar fecha</string>
+    <string name="seleccionar_hora">Seleccionar hora</string>
+    <string name="seleccionar_duracion">Seleccionar duración</string>
+    <string name="seleccionar_tipo_clase">Seleccionar tipo</string>
+    <string name="seleccionar_cancha">Seleccionar cancha</string>
 </resources>

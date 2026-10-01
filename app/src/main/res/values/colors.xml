@@ -9,4 +9,8 @@
     <color name="divider">#E1E1E1</color>
     <color name="nav_activo">#333333</color>
     <color name="nav_inactivo">#9E9E9E</color>
+    <color name="barra_modal">#BDBDBD</color>
+    <color name="cancelar">#F0F0F0</color>
+    <color name="selector">#616161</color>
+    <color name="backgroud_modal">#66000000</color>
 </resources>
