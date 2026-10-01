@@ -27,7 +27,7 @@
         <activity
             android:name=".ModalActivity"
             android:exported="false"
-            android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar"
+            android:theme="@style/Theme.ModalTranslucido"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- MainActivity (no visisble por ahora)-->

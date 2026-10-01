@@ -8,5 +8,15 @@
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
     </style>
 
+    <!-- para q el modal se trasluzca-->
+    <style name="Theme.ModalTranslucido" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.5</item>
+    </style>
+
     <style name="Theme.Parcial1amacn4bvalegrebritez" parent="Base.Theme.Parcial1amacn4bvalegrebritez" />
 </resources>
