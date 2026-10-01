@@ -54,7 +54,8 @@
                 android:gravity="end"
                 android:text="@string/cerrar_modal"
                 android:textColor="@color/primary_text"
-                android:textSize="20sp" />
+                android:textSize="22sp"
+                android:translationX="-15dp" />
         </LinearLayout>
 
         <TextView
@@ -72,6 +73,8 @@
             android:layout_height="50dp"
             android:layout_marginTop="6dp"
             android:background="@drawable/bg_selector"
+            android:entries="@array/opciones_alumno"
+            android:gravity="center"
             android:paddingStart="12dp"
             android:paddingEnd="12dp" />
 
@@ -103,12 +106,13 @@
                     android:layout_height="50dp"
                     android:layout_marginTop="6dp"
                     android:background="@drawable/bg_selector"
-                    android:gravity="center_vertical"
+                    android:gravity="center"
+                    android:maxLines="1"
                     android:paddingStart="12dp"
-                    android:paddingEnd="12dp"
+                    android:paddingEnd="20dp"
                     android:text="@string/seleccionar_fecha"
-                    android:textColor="@color/secondary_text"
-                    android:textSize="14sp" />
+                    android:textColor="@color/divider"
+                    android:textSize="15sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -133,12 +137,13 @@
                     android:layout_height="50dp"
                     android:layout_marginTop="6dp"
                     android:background="@drawable/bg_selector"
-                    android:gravity="center_vertical"
+                    android:gravity="center"
+                    android:maxLines="1"
                     android:paddingStart="12dp"
-                    android:paddingEnd="12dp"
+                    android:paddingEnd="20dp"
                     android:text="@string/seleccionar_hora"
-                    android:textColor="@color/secondary_text"
-                    android:textSize="14sp" />
+                    android:textColor="@color/divider"
+                    android:textSize="15sp" />
             </LinearLayout>
 
         </LinearLayout>
@@ -171,6 +176,7 @@
                     android:layout_height="50dp"
                     android:layout_marginTop="6dp"
                     android:background="@drawable/bg_selector"
+                    android:entries="@array/opciones_duracion"
                     android:paddingStart="12dp"
                     android:paddingEnd="12dp" />
             </LinearLayout>
@@ -197,6 +203,7 @@
                     android:layout_height="50dp"
                     android:layout_marginTop="6dp"
                     android:background="@drawable/bg_selector"
+                    android:entries="@array/opciones_tipo"
                     android:paddingStart="12dp"
                     android:paddingEnd="12dp" />
             </LinearLayout>
@@ -217,6 +224,7 @@
             android:layout_height="50dp"
             android:layout_marginTop="6dp"
             android:background="@drawable/bg_selector"
+            android:entries="@array/opciones_cancha"
             android:paddingStart="12dp"
             android:paddingEnd="12dp" />
 

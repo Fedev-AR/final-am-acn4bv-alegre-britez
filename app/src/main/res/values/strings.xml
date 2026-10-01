@@ -30,10 +30,18 @@
     <string name="cancha">Cancha</string>
     <string name="agregar_clase_texto">Agregar clase</string>
     <string name="cancelar">Cancelar</string>
-    <string name="seleccionar_alumno">Seleccionar alumno</string>
     <string name="seleccionar_fecha">Seleccionar fecha</string>
     <string name="seleccionar_hora">Seleccionar hora</string>
-    <string name="seleccionar_duracion">Seleccionar duración</string>
-    <string name="seleccionar_tipo_clase">Seleccionar tipo</string>
-    <string name="seleccionar_cancha">Seleccionar cancha</string>
+    <string-array name="opciones_alumno">
+        <item>Seleccionar alumno</item>
+    </string-array>
+    <string-array name="opciones_duracion">
+        <item>Seleccionar duración</item>
+    </string-array>
+    <string-array name="opciones_tipo">
+        <item>Seleccionar tipo de clase</item>
+    </string-array>
+    <string-array name="opciones_cancha">
+        <item>Seleccionar cancha</item>
+    </string-array>
 </resources>
