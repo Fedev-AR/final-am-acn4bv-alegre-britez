@@ -221,6 +221,8 @@ public class SecondFragment extends Fragment {
                 tvFechaAgenda.setText(
                         formato.format(fechaSeleccionada.getTime())
                 );
+
+                mostrarClases(view);
             });
 
             semana.add(Calendar.DAY_OF_MONTH, 1);
