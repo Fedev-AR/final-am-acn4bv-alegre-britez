@@ -7,6 +7,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.Fragment;
+
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -15,10 +18,43 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+
+        BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNavigationView);
+
+        Fragment firstFragment = new FirstFragment();
+        Fragment secondFragment = new SecondFragment();
+        Fragment thirdFragment = new ThirdFragment();
+        Fragment fourthFragment = new FourthFragment();
+
+        setCurrentFragment(firstFragment);
+
+        bottomNavigationView.setOnNavigationItemSelectedListener(menuItem -> {
+            int id = menuItem.getItemId();
+
+            if (id == R.id.inicio) {
+                setCurrentFragment(firstFragment);
+            } else if (id == R.id.agenda) {
+                setCurrentFragment(secondFragment);
+            } else if (id == R.id.alumnos) {
+                setCurrentFragment(thirdFragment);
+            } else if (id == R.id.ingresos) {
+                setCurrentFragment(fourthFragment);
+            }
+
+            return true;
+        });
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+    }
+
+    private void setCurrentFragment (Fragment fragment){
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.flFragment, fragment)
+                .commit();
     }
 }
