@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -23,6 +24,7 @@ public class RegisterActivity extends AppCompatActivity {
     private EditText emailTextView, passwordTextView;
     private Button button;
     private FirebaseAuth auth;
+    private ImageButton buttonBack;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,6 +37,11 @@ public class RegisterActivity extends AppCompatActivity {
         emailTextView = findViewById(R.id.emailEditText);
         passwordTextView = findViewById(R.id.passwordEditText);
         button = findViewById(R.id.registerButton);
+        buttonBack = findViewById(R.id.btnVolver);
+
+        buttonBack.setOnClickListener(v -> {
+            finish();
+        });
 
         button.setOnClickListener(v -> registerNewUser());
 

@@ -23,6 +23,7 @@ public class LoginActivity extends AppCompatActivity {
     private EditText emailTextView, passwordTextView;
     private Button button;
     private FirebaseAuth auth;
+    private Button btnRegister;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,6 +36,12 @@ public class LoginActivity extends AppCompatActivity {
         emailTextView = findViewById(R.id.emailEditText);
         passwordTextView = findViewById(R.id.passwordEditText);
         button = findViewById(R.id.loginButton);
+        btnRegister = findViewById(R.id.btnRegister);
+
+        btnRegister.setOnClickListener(v -> {
+            Intent intent = new Intent(LoginActivity.this, RegisterActivity.class);
+            startActivity(intent);
+        });
 
         button.setOnClickListener(v -> loginUserAccount());
 
