@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/inicio"
+        android:title="Inicio"
+        android:icon="@drawable/ic_inicio_24" />
+
+    <item
+        android:id="@+id/agenda"
+        android:title="Agenda"
+        android:icon="@drawable/ic_agenda_24" />
+
+    <item
+        android:id="@+id/alumnos"
+        android:title="Alumnos"
+        android:icon="@drawable/ic_alumnos_24" />
+
+    <item
+        android:id="@+id/ingresos"
+        android:title="Ingresos"
+        android:icon="@drawable/ic_ingresos_24" />
+</menu>
