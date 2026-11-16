@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Base.Theme.Parcial1amacn4bvalegrebritez" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.Parcial1amacn4bvalegrebritez" parent="Theme.Material3.Light.NoActionBar">
 
         <item name="android:fontFamily">@font/poppins</item>
         <item name="fontFamily">@font/poppins</item>
@@ -8,7 +8,6 @@
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
     </style>
 
-    <!-- para q el modal se trasluzca-->
     <style name="Theme.ModalTranslucido" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
