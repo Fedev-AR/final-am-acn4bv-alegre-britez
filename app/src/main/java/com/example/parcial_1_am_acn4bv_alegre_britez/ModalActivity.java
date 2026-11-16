@@ -43,7 +43,6 @@ public class ModalActivity extends AppCompatActivity {
         btnCerrarModal.setOnClickListener(v -> finish());
         btnCancelar.setOnClickListener(v -> finish());
 
-        // Fecha de hoy bloqueada
         if (selectorFecha != null) {
             selectorFecha.setText("01/10/2026");
             selectorFecha.setTextColor(Color.parseColor("#333333"));
@@ -52,7 +51,6 @@ public class ModalActivity extends AppCompatActivity {
             );
         }
 
-        // Listas con opcion  instructiva
         String[] alumnos = {"Seleccionar alumno", "Martín Palermo", "Juan Román Riquelme", "Guillermo Barros Schelotto", "Carlos Tevez"};
         String[] tiposClase = {"Seleccionar tipo de clase", "Clase Particular", "Clase Grupal", "Entrenamiento Físico", "Clase Infantil"};
         String[] duraciones = {"Seleccionar duración", "1 hora", "2 horas"};
@@ -63,7 +61,6 @@ public class ModalActivity extends AppCompatActivity {
         poblarSpinnerLimpio(spinnerDuracion, duraciones);
         poblarSpinnerLimpio(spinnerCancha, canchas);
 
-        // Selector de hora arrancando en blanco
         if (selectorHora != null) {
             selectorHora.setText("Seleccionar hora");
             selectorHora.setTextColor(Color.parseColor("#9E9E9E"));
@@ -85,7 +82,6 @@ public class ModalActivity extends AppCompatActivity {
             });
         }
 
-        // Btn Agregar clase
         btnAgregarClase.setOnClickListener(v -> {
             if (spinnerAlumno.getSelectedItemPosition() == 0) {
                 Toast.makeText(this, "Por favor seleccione un alumno", Toast.LENGTH_SHORT).show();
@@ -124,7 +120,6 @@ public class ModalActivity extends AppCompatActivity {
             @Override
             public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
                 TextView tv = (TextView) super.getView(position, convertView, parent);
-                // Si es la primera posición (placeholder) se ve gris claro; si ya seleccionó, texto oscuro
                 tv.setTextColor(position == 0 ? Color.parseColor("#9E9E9E") : Color.parseColor("#212121"));
                 tv.setTextSize(14);
                 return tv;
@@ -133,7 +128,7 @@ public class ModalActivity extends AppCompatActivity {
             @Override
             public View getDropDownView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
                 TextView tv = (TextView) super.getDropDownView(position, convertView, parent);
-                tv.setBackgroundColor(Color.WHITE); // Fondo blanco asegurado
+                tv.setBackgroundColor(Color.WHITE);
                 tv.setTextColor(position == 0 ? Color.GRAY : Color.parseColor("#212121")); // Texto oscuro
                 tv.setTextSize(14);
                 tv.setPadding(32, 28, 32, 28);

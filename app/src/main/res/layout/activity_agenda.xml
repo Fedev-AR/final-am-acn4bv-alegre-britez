@@ -58,9 +58,9 @@
                 android:id="@+id/btnCalendario"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:backgroundTint="@android:color/transparent"
+                android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/abrir_calendario"
-                app:srcCompat="@drawable/calendario_negro" />
+                android:src="@drawable/ic_calendario_24"/>
         </LinearLayout>
 
         <LinearLayout
