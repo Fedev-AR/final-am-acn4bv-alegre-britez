@@ -9,6 +9,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import java.text.ParseException;
@@ -177,7 +178,18 @@ public class FirstFragment extends Fragment {
         TextView tvCancha = view.findViewById(R.id.tvCanchaProximaClase);
         TextView tvIniciales = view.findViewById(R.id.tvInicialesAlumno);
 
+        ImageView ivIconoHorario = view.findViewById(R.id.ivIconoHorario);
+        ImageView ivIconoCancha = view.findViewById(R.id.ivIconoMarcador);
+        ImageView ivFlecha = view.findViewById(R.id.ivFlechaProximaClase);
+
+
         if (proximaClase != null) {
+
+            tvIniciales.setVisibility(View.VISIBLE);
+            ivIconoHorario.setVisibility(View.VISIBLE);
+            ivIconoCancha.setVisibility(View.VISIBLE);
+            ivFlecha.setVisibility(View.VISIBLE);
+
             tvNombre.setText(proximaClase.getAlumno());
             tvTipo.setText("Clase " + proximaClase.getTipoClase().toLowerCase(Locale.getDefault()));
             tvCancha.setText(proximaClase.getCancha());
@@ -224,6 +236,11 @@ public class FirstFragment extends Fragment {
             tvHorario.setText("");
             tvCancha.setText("");
             tvIniciales.setText("");
+
+            tvIniciales.setVisibility(View.GONE);
+            ivIconoHorario.setVisibility(View.GONE);
+            ivIconoCancha.setVisibility(View.GONE);
+            ivFlecha.setVisibility(View.GONE);
         }
     }
 
