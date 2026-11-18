@@ -39,9 +39,7 @@ public class RegisterActivity extends AppCompatActivity {
         button = findViewById(R.id.registerButton);
         buttonBack = findViewById(R.id.btnVolver);
 
-        buttonBack.setOnClickListener(v -> {
-            finish();
-        });
+        buttonBack.setOnClickListener(v -> finish());
 
         button.setOnClickListener(v -> registerNewUser());
 
@@ -53,12 +51,17 @@ public class RegisterActivity extends AppCompatActivity {
     }
 
     private void registerNewUser() {
-
         String email = emailTextView.getText().toString().trim();
         String password = passwordTextView.getText().toString().trim();
 
         if (email.isEmpty() || password.isEmpty()) {
             Toast.makeText(this, "¡Debe ingresar email y contraseña!", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        // valida logitud de passw
+        if (password.length() < 6) {
+            passwordTextView.setError("La contraseña debe tener al menos 6 caracteres");
+            passwordTextView.requestFocus();
             return;
         }
 
@@ -71,7 +74,8 @@ public class RegisterActivity extends AppCompatActivity {
                             startActivity(new Intent(RegisterActivity.this, LoginActivity.class));
                             finish();
                         } else {
-                            Toast.makeText(RegisterActivity.this, "¡Error al registrarse! Intentelo de nuevo más tarde.", Toast.LENGTH_SHORT).show();
+                            String errorMsg = task.getException() != null ? task.getException().getMessage() : "Error desconocido";
+                            Toast.makeText(RegisterActivity.this, "Error al registrarse: " + errorMsg, Toast.LENGTH_LONG).show();
                         }
                     }
                 });
