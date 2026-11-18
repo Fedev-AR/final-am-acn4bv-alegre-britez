@@ -5,14 +5,18 @@ import android.os.Bundle;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.Locale;
+import java.util.TimeZone;
 
 public class FirstFragment extends Fragment {
 
@@ -64,6 +68,8 @@ public class FirstFragment extends Fragment {
         tvCantidadClasesPendientes.setText(
                 String.valueOf(contarClasesPendientes())
         );
+
+        mostrarProximaClase(requireView());
 
     }
 
@@ -121,4 +127,104 @@ public class FirstFragment extends Fragment {
 
         return pendientes;
     }
+
+    private Clase obtenerProximaClase() {
+        Clase proximaClase = null;
+        Date fechaProxima = null;
+
+        SimpleDateFormat formato = new SimpleDateFormat(
+                "dd/MM/yyyy HH:mm", Locale.getDefault()
+        );
+
+        formato.setTimeZone(
+                TimeZone.getTimeZone("America/Argentina/Buenos_Aires")
+        );
+
+        formato.setLenient(false);
+
+        Date ahora = new Date();
+
+        for (Clase clase : clasesViewModel.getClases()) {
+
+            try {
+                Date fechaClase = formato.parse(
+                        clase.getFecha() + " " + clase.getHora()
+                );
+
+                if (fechaClase != null && fechaClase.after(ahora)) {
+
+                    if (fechaProxima == null ||
+                            fechaClase.before(fechaProxima)) {
+
+                        fechaProxima = fechaClase;
+                        proximaClase = clase;
+                    }
+                }
+            } catch (ParseException e) {
+                Log.e("FirstFragment", "Fecha de clase inválida", e);
+            }
+        }
+        return proximaClase;
+    }
+
+    private void mostrarProximaClase(View view) {
+
+        Clase proximaClase = obtenerProximaClase();
+
+        TextView tvNombre = view.findViewById(R.id.tvNombreProximaClase);
+        TextView tvTipo = view.findViewById(R.id.tipoProximaClase);
+        TextView tvHorario = view.findViewById(R.id.tvHorarioProximaClase);
+        TextView tvCancha = view.findViewById(R.id.tvCanchaProximaClase);
+        TextView tvIniciales = view.findViewById(R.id.tvInicialesAlumno);
+
+        if (proximaClase != null) {
+            tvNombre.setText(proximaClase.getAlumno());
+            tvTipo.setText("Clase " + proximaClase.getTipoClase().toLowerCase(Locale.getDefault()));
+            tvCancha.setText(proximaClase.getCancha());
+
+            String horaInicio = proximaClase.getHora();
+
+            SimpleDateFormat formatoHora = new SimpleDateFormat(
+                    "HH:mm", Locale.getDefault()
+            );
+
+            String nombreAlumno = proximaClase.getAlumno().trim();
+
+            String[] partesNombre = nombreAlumno.split("\\s+");
+
+            String iniciales = "";
+
+            if (partesNombre.length > 0 && !partesNombre[0].isEmpty()) {
+                iniciales += partesNombre[0].substring(0, 1);
+            }
+
+            if (partesNombre.length > 1) {
+                iniciales += partesNombre[partesNombre.length - 1].substring(0, 1);
+            }
+
+            tvIniciales.setText(iniciales.toUpperCase(Locale.getDefault()));
+
+            try {
+                Date inicio = formatoHora.parse(horaInicio);
+
+                Calendar calendario = Calendar.getInstance();
+                calendario.setTime(inicio);
+                calendario.add(Calendar.MINUTE, proximaClase.getDuracion());
+
+                String horaFin = formatoHora.format(calendario.getTime());
+
+                tvHorario.setText(horaInicio + " - " + horaFin);
+            } catch (ParseException e) {
+                Log.e("FirstFragment", "Error al calcular horario", e);
+                tvHorario.setText("");
+            }
+        } else {
+            tvNombre.setText("Sin próximas clases");
+            tvTipo.setText("");
+            tvHorario.setText("");
+            tvCancha.setText("");
+            tvIniciales.setText("");
+        }
+    }
+
 }

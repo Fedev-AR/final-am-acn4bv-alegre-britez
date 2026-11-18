@@ -271,7 +271,136 @@
 
         </LinearLayout>
 
+        <!-- TODO: Seccion 3 -->
+        <LinearLayout
+            android:id="@+id/terceraSeccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="16dp" >
 
+            <TextView
+                android:id="@+id/tvTituloProximaClase"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/proxima_clase"
+                android:textColor="@color/primary_text" />
+
+            <LinearLayout
+                android:id="@+id/cardProximaClase"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:background="@drawable/bg_card_proxima_clase">
+
+                <LinearLayout
+                    android:id="@+id/contenidoProximaClase"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical" >
+
+                    <TextView
+                        android:id="@+id/tvInicialesAlumno"
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:layout_marginEnd="12dp"
+                        android:background="@drawable/bg_avatar_alumno"
+                        android:gravity="center"
+                        android:layout_gravity="top"
+                        android:textColor="@color/white"
+                        android:textSize="18sp"
+                        tools:text="JP" />
+
+                    <LinearLayout
+                        android:id="@+id/datosProximaClase"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/tvNombreProximaClase"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            tools:text="Julian Perez"
+                            android:textSize="12sp"
+                            android:textColor="@color/primary_text" />
+
+                        <TextView
+                            android:id="@+id/tipoProximaClase"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            tools:text="Clase individual"
+                            android:textSize="12sp"
+                            android:textColor="@color/secondary_text" />
+                        
+                        <LinearLayout
+                            android:id="@+id/detallesProximaClase"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <ImageView
+                                android:id="@+id/ivIconoHorario"
+                                android:layout_width="14dp"
+                                android:layout_height="14dp"
+                                android:layout_marginEnd="4dp"
+                                android:src="@drawable/ic_schedule_14"
+                                android:tint="@color/secondary_text"
+                                android:contentDescription="@string/horario_clase" />
+
+                            <TextView
+                                android:id="@+id/tvHorarioProximaClase"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                tools:text="08:00 - 09:00"
+                                android:textSize="12sp"
+                                android:textColor="@color/secondary_text"
+                                android:includeFontPadding="false" />
+
+                            <ImageView
+                                android:id="@+id/ivIconoMarcador"
+                                android:layout_width="14dp"
+                                android:layout_height="14dp"
+                                android:layout_marginStart="16dp"
+                                android:layout_marginEnd="4dp"
+                                android:src="@drawable/ic_marcador_14"
+                                android:tint="@color/secondary_text"
+                                android:contentDescription="@string/cancha" />
+
+                            <TextView
+                                android:id="@+id/tvCanchaProximaClase"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:includeFontPadding="false"
+                                android:textSize="12sp"
+                                android:textColor="@color/secondary_text"
+                                tools:text="Cancha 1" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/ivFlechaProximaClase"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginStart="8dp"
+                        android:src="@drawable/ic_angulo_pequeno_derecho_24"
+                        android:tint="@color/secondary_text" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
 
     </LinearLayout>
 

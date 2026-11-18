@@ -54,4 +54,5 @@
     <string name="ingresos_dia">Ingresos del día</string>
     <string name="clases_pendientes">Clases pendientes</string>
     <string name="proxima_clase">Próxima clase</string>
+    <string name="horario_clase">Horario de la clase</string>
 </resources>
