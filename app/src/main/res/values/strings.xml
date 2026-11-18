@@ -55,4 +55,9 @@
     <string name="clases_pendientes">Clases pendientes</string>
     <string name="proxima_clase">Próxima clase</string>
     <string name="horario_clase">Horario de la clase</string>
+    <string name="titulo_accesos_rapidos">Accesos rápidos</string>
+    <string name="acceso_nueva_clase">Nueva clase</string>
+    <string name="acceso_agregar_alumno">Agregar alumno</string>
+    <string name="acceso_ver_ingresos">Ver ingresos</string>
+    <string name="acceso_mis_alumnos">Mis alumnos</string>
 </resources>

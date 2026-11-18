@@ -15,4 +15,12 @@
     <color name="backgroud_modal">#66000000</color>
     <color name="icono">#969696</color>
     <color name="proxima_clase">#E7F6ED</color>
+    <color name="nueva_clase">#EAF7F8</color>
+    <color name="agregar_alumno">#E8F2FF</color>
+    <color name="ver_ingresos">#FFF6E6</color>
+    <color name="mis_alumnos">#F2ECFA</color>
+    <color name="acceso_nueva_clase">#099875</color>
+    <color name="acceso_agregar_alumno">#2379E8</color>
+    <color name="acceso_ver_ingresos">#F5A000</color>
+    <color name="acceso_mis_alumnos">#8955C6</color>
 </resources>
