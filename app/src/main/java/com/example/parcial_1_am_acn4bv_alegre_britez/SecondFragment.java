@@ -19,6 +19,7 @@ import java.util.Locale;
 import android.graphics.Color;
 import android.widget.LinearLayout;
 import androidx.core.content.ContextCompat;
+import androidx.lifecycle.ViewModelProvider;
 
 import android.view.Gravity;
 import android.widget.FrameLayout;
@@ -38,7 +39,8 @@ import java.util.ArrayList;
 public class SecondFragment extends Fragment {
     private Calendar fechaInicioVisible;
     private Calendar fechaSeleccionadaAgenda;
-    private final ArrayList<Clase> clases = new ArrayList<>();
+    private ArrayList<Clase> clases;
+    private ClasesViewModel clasesViewModel;
 
     @Override
     public View onCreateView(LayoutInflater inflater,
@@ -46,6 +48,10 @@ public class SecondFragment extends Fragment {
                              Bundle savedInstanceState) {
 
         View view = inflater.inflate(R.layout.fragment_second, container, false);
+
+        clasesViewModel = new ViewModelProvider(requireActivity()).get(ClasesViewModel.class);
+
+        clases = clasesViewModel.getClases();
 
         TextView tvFechaAgenda = view.findViewById(R.id.tvFechaAgenda);
         ImageButton btnCalendario = view.findViewById(R.id.btnCalendario);
@@ -559,7 +565,7 @@ public class SecondFragment extends Fragment {
                 return;
             }
 
-            clases.add(nuevaClase);
+            clasesViewModel.agregarClase(nuevaClase);
 
             mostrarClases(requireView());
 

@@ -46,4 +46,12 @@
     </string-array>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="saludo">Hola</string>
+    <string name="titulo_resumen">Resumen de hoy</string>
+    <string name="abrir_notificacion">Abrir notificación</string>
+    <string name="clases_hoy">Clases de hoy</string>
+    <string name="alumnos">Alumnos</string>
+    <string name="ingresos_dia">Ingresos del día</string>
+    <string name="clases_pendientes">Clases pendientes</string>
+    <string name="proxima_clase">Próxima clase</string>
 </resources>
