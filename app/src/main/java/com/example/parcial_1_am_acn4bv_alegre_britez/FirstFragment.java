@@ -32,6 +32,7 @@ public class FirstFragment extends Fragment {
 
         clasesViewModel = new ViewModelProvider(requireActivity()).get(ClasesViewModel.class);
 
+        TextView tvCantidadAlumnos = view.findViewById(R.id.tvCantidadAlumnos);
         TextView tvSaludo = view.findViewById(R.id.tvSaludo);
         TextView tvFechaResumen = view.findViewById(R.id.tvFechaResumen);
 
@@ -56,12 +57,29 @@ public class FirstFragment extends Fragment {
             modal.show(getParentFragmentManager(), "NuevaClaseBottomSheet");
         });
 
+        View accesoAgregarAlumno = view.findViewById(R.id.accesoAgregarAlumno);
+
+        accesoAgregarAlumno.setOnClickListener(v -> {
+            NuevoAlumnoDialog dialog = new NuevoAlumnoDialog(
+                    requireActivity(),
+                    null
+            );
+            dialog.mostrar();
+        });
+
         return view;
     }
 
     @Override
     public void onResume() {
         super.onResume();
+
+        TextView tvCantidadAlumnos =
+                requireView().findViewById(R.id.tvCantidadAlumnos);
+
+        tvCantidadAlumnos.setText(
+                String.valueOf(contarAlumnosHoy())
+        );
 
         TextView tvCantidadClasesHoy =
                 requireView().findViewById(R.id.tvCantidadClasesHoy);
@@ -101,6 +119,30 @@ public class FirstFragment extends Fragment {
         }
 
         return cantidad;
+    }
+
+    private int contarAlumnosHoy() {
+
+        SimpleDateFormat formato = new SimpleDateFormat(
+                "dd/MM/yyyy", new Locale("es", "AR")
+        );
+
+        formato.setTimeZone(
+                TimeZone.getTimeZone("America/Argentina/Buenos_Aires")
+        );
+
+        String fechaHoy = formato.format(new Date());
+
+        java.util.Set<String> alumnosHoy = new java.util.HashSet<>();
+
+        for (Clase clase : clasesViewModel.getClases()) {
+
+            if (clase.getFecha().equals(fechaHoy)) {
+                alumnosHoy.add(clase.getAlumno().trim().toLowerCase(Locale.ROOT));
+            }
+        }
+
+        return alumnosHoy.size();
     }
 
     private int contarClasesPendientes() {

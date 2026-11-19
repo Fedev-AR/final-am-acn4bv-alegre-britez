@@ -25,29 +25,15 @@ import androidx.fragment.app.Fragment;
 
 import java.util.ArrayList;
 import java.util.List;
+import androidx.lifecycle.ViewModelProvider;
 
 public class ThirdFragment extends Fragment {
-
-    // clase de nuevo alumno
-    private static class Alumno {
-        String nombre;
-        String modalidad;
-        String telefono;
-        String colorAvatar;
-
-        Alumno(String nombre, String modalidad, String telefono, String colorAvatar) {
-            this.nombre = nombre;
-            this.modalidad = modalidad;
-            this.telefono = telefono;
-            this.colorAvatar = colorAvatar;
-        }
-    }
-
     private LinearLayout contenedorListaAlumnos;
     private TextView chipTodos, chipIndividuales, chipGrupales;
     private EditText etBuscarAlumno;
 
-    private final List<Alumno> listaCompletaAlumnos = new ArrayList<>();
+    private List<Alumno> listaCompletaAlumnos;
+    private AlumnosViewModel alumnosViewModel;
     private String filtroModalidadActual = "Todos";
     private String textoBusquedaActual = "";
 
@@ -61,6 +47,9 @@ public class ThirdFragment extends Fragment {
                              @Nullable Bundle savedInstanceState) {
 
         View view = inflater.inflate(R.layout.fragment_third, container, false);
+
+        alumnosViewModel = new ViewModelProvider(requireActivity()).get(AlumnosViewModel.class);
+        listaCompletaAlumnos = alumnosViewModel.getAlumnos();
 
         // llamado de componentes
         contenedorListaAlumnos = view.findViewById(R.id.contenedorListaAlumnos);
@@ -96,7 +85,13 @@ public class ThirdFragment extends Fragment {
         });
 
         // config. agregar un alumno nuevo
-        btnAgregarAlumno.setOnClickListener(v -> mostrarDialogoNuevoAlumno());
+        btnAgregarAlumno.setOnClickListener(v -> {
+            NuevoAlumnoDialog dialog = new NuevoAlumnoDialog(
+                    requireActivity(),
+                    () -> renderizarListaAlumnos()
+            );
+            dialog.mostrar();
+        });
 
         // filtro aplicado por defecto
         aplicarFiltroModalidad("Todos");
@@ -153,10 +148,10 @@ public class ThirdFragment extends Fragment {
 
         for (Alumno alumno : listaCompletaAlumnos) {
             boolean coincideModalidad = filtroModalidadActual.equals("Todos")
-                    || alumno.modalidad.equalsIgnoreCase(filtroModalidadActual);
+                    || alumno.getModalidad().equalsIgnoreCase(filtroModalidadActual);
 
             boolean coincideBusqueda = textoBusquedaActual.isEmpty()
-                    || alumno.nombre.toLowerCase().contains(textoBusquedaActual);
+                    || alumno.getNombre().toLowerCase().contains(textoBusquedaActual);
 
             if (coincideModalidad && coincideBusqueda) {
                 contenedorListaAlumnos.addView(crearFilaAlumno(alumno));
@@ -176,7 +171,7 @@ public class ThirdFragment extends Fragment {
 
        //avatar
         TextView avatar = new TextView(requireContext());
-        avatar.setText(obtenerIniciales(alumno.nombre));
+        avatar.setText(obtenerIniciales(alumno.getNombre()));
         avatar.setTextColor(Color.WHITE);
         avatar.setTextSize(15);
         avatar.setTypeface(null, Typeface.BOLD);
@@ -184,7 +179,7 @@ public class ThirdFragment extends Fragment {
 
         GradientDrawable circulo = new GradientDrawable();
         circulo.setShape(GradientDrawable.OVAL);
-        circulo.setColor(Color.parseColor(alumno.colorAvatar));
+        circulo.setColor(Color.parseColor(alumno.getColorAvatar()));
         avatar.setBackground(circulo);
 
         LinearLayout.LayoutParams avatarParams = new LinearLayout.LayoutParams(dpToPx(46), dpToPx(46));
@@ -198,18 +193,18 @@ public class ThirdFragment extends Fragment {
         columnaDatos.setLayoutParams(datosParams);
 
         TextView tvNombre = new TextView(requireContext());
-        tvNombre.setText(alumno.nombre);
+        tvNombre.setText(alumno.getNombre());
         tvNombre.setTextColor(Color.parseColor("#111827"));
         tvNombre.setTextSize(15);
         tvNombre.setTypeface(null, Typeface.BOLD);
 
         TextView tvModalidad = new TextView(requireContext());
-        tvModalidad.setText(alumno.modalidad);
+        tvModalidad.setText(alumno.getModalidad());
         tvModalidad.setTextColor(Color.parseColor("#374151"));
         tvModalidad.setTextSize(13);
 
         TextView tvTelefono = new TextView(requireContext());
-        tvTelefono.setText(alumno.telefono);
+        tvTelefono.setText(alumno.getTelefono());
         tvTelefono.setTextColor(Color.parseColor("#6B7280"));
         tvTelefono.setTextSize(12);
 
@@ -289,7 +284,7 @@ public class ThirdFragment extends Fragment {
 
             //color aleatorio de la paleta
             String color = paletaColores[listaCompletaAlumnos.size() % paletaColores.length];
-            listaCompletaAlumnos.add(0, new Alumno(nombre, modalidad, telefono, color));
+            alumnosViewModel.agregarAlumno(new Alumno(nombre, modalidad, telefono, color));
 
             renderizarListaAlumnos();
             Toast.makeText(requireContext(), "Alumno agregado correctamente", Toast.LENGTH_SHORT).show();

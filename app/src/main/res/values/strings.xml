@@ -60,4 +60,5 @@
     <string name="acceso_agregar_alumno">Agregar alumno</string>
     <string name="acceso_ver_ingresos">Ver ingresos</string>
     <string name="acceso_mis_alumnos">Mis alumnos</string>
+    <string name="ingresos_del_dia">0</string>
 </resources>

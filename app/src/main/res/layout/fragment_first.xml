@@ -207,6 +207,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="12dp"
                             android:textSize="24sp"
+                            android:text="@string/ingresos_del_dia"
                             tools:text="0"
                             android:includeFontPadding="false" />
 

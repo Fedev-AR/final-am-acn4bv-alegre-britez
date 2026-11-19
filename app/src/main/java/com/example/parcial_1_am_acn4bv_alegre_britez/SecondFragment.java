@@ -640,6 +640,15 @@ public class SecondFragment extends Fragment {
         );
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+
+        if (getView() != null) {
+            mostrarClases(requireView());
+        }
+    }
+
     private int dpToPx(int dp) {
         return (int) (dp *
                 getResources().getDisplayMetrics().density);
