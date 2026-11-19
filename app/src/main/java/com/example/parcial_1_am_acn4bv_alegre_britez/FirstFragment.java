@@ -49,6 +49,13 @@ public class FirstFragment extends Fragment {
 
         tvCantidadClasesHoy.setText(String.valueOf(contarClasesHoy()));
 
+        View accesoNuevaClase = view.findViewById(R.id.accesoNuevaClase);
+
+        accesoNuevaClase.setOnClickListener(v -> {
+            NuevaClaseBottomSheet modal = new NuevaClaseBottomSheet();
+            modal.show(getParentFragmentManager(), "NuevaClaseBottomSheet");
+        });
+
         return view;
     }
 
