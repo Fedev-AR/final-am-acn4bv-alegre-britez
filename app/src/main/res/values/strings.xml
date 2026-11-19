@@ -61,4 +61,9 @@
     <string name="acceso_ver_ingresos">Ver ingresos</string>
     <string name="acceso_mis_alumnos">Mis alumnos</string>
     <string name="ingresos_del_dia">0</string>
+    <string name="imagen_alumno">Imagen del alumno</string>
+    <string name="nombre_alumno">Nombre del alumno</string>
+    <string name="modalidad">Modalidad</string>
+    <string name="telefono">Teléfono</string>
+    <string name="cargando_contenido">Cargando contenido...</string>
 </resources>
