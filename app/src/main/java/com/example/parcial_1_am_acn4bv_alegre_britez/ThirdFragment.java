@@ -1,6 +1,7 @@
 package com.example.parcial_1_am_acn4bv_alegre_britez;
 
 import android.app.AlertDialog;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -221,6 +222,16 @@ public class ThirdFragment extends Fragment {
         fila.addView(avatar);
         fila.addView(columnaDatos);
         fila.addView(tvFlecha);
+
+        fila.setOnClickListener(v -> {
+            Intent intent = new Intent(requireContext(), DetalleAlumnoActivity.class);
+
+            intent.putExtra("nombre", alumno.getNombre());
+            intent.putExtra("telefono", alumno.getTelefono());
+            intent.putExtra("modalidad", alumno.getModalidad());
+
+            startActivity(intent);
+        });
 
         return fila;
     }
