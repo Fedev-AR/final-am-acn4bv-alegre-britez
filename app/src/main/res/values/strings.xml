@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">parcial-1-am-acn4bv-alegre-britez</string>
     <string name="agenda_titulo">Agenda</string>
@@ -66,4 +67,27 @@
     <string name="modalidad">Modalidad</string>
     <string name="telefono">Teléfono</string>
     <string name="cargando_contenido">Cargando contenido...</string>
+
+    <!-- Mis alumnos -->
+    <string name="titulo_mis_alumnos">Mis alumnos</string>
+    <string name="cd_agregar_alumno">Agregar nuevo alumno</string>
+    <string name="hint_buscar_alumno">Buscar alumno...</string>
+    <string name="filtro_todos">Todos</string>
+    <string name="filtro_individuales">Individuales</string>
+    <string name="filtro_grupales">Grupales</string>
+    <string name="modal_nuevo_alumno_titulo">Nuevo alumno</string>
+    <string name="hint_nombre_completo">Nombre completo</string>
+    <string name="hint_telefono">Teléfono (ej. 11 5555-1234)</string>
+    <string name="guardar">Guardar</string>
+    <string name="error_completar_campos">Completá nombre y teléfono</string>
+    <string name="alumno_agregado">Alumno agregado</string>
+
+    <!-- dias de la semana abrev. -->
+    <string name="dia_lun">Lun</string>
+    <string name="dia_mar">Mar</string>
+    <string name="dia_mie">Mié</string>
+    <string name="dia_jue">Jue</string>
+    <string name="dia_vie">Vie</string>
+    <string name="dia_sab">Sáb</string>
+    <string name="dia_dom">Dom</string>
 </resources>

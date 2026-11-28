@@ -1,2 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+    <!-- fragment_first y second -->
+    <dimen name="padding_lateral_seccion">24dp</dimen>
+    <dimen name="padding_inferior_seccion">16dp</dimen>
+    <dimen name="tamano_titulo_pantalla">24sp</dimen>
+    <dimen name="tamano_boton_accion">48dp</dimen>
+    <dimen name="tamano_texto_base">14sp</dimen>
+    <dimen name="tamano_texto_secundario">12sp</dimen>
+
+    <!-- fragment_third -->
+    <dimen name="alumnos_padding_superior_header">16dp</dimen>
+    <dimen name="alumnos_padding_inferior_header">12dp</dimen>
+    <dimen name="alumnos_alto_buscador">46dp</dimen>
+    <dimen name="alumnos_drawable_padding_buscador">10dp</dimen>
+    <dimen name="alumnos_padding_horizontal_buscador">14dp</dimen>
+    <dimen name="alumnos_padding_superior_filtros">14dp</dimen>
+    <dimen name="alumnos_padding_inferior_filtros">10dp</dimen>
+    <dimen name="alumnos_alto_chip">34dp</dimen>
+    <dimen name="alumnos_margen_chip">8dp</dimen>
+    <dimen name="alumnos_padding_horizontal_chip">18dp</dimen>
+    <dimen name="alumnos_padding_superior_lista">4dp</dimen>
+    <dimen name="alumnos_padding_inferior_lista">20dp</dimen>
+
+    <!-- fragment_fourth -->
+    <dimen name="ingresos_titulo_size">28sp</dimen>
+</resources>
