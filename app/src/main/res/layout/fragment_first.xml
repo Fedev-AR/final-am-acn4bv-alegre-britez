@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -354,7 +355,7 @@
                                 android:layout_height="14dp"
                                 android:layout_marginEnd="4dp"
                                 android:src="@drawable/ic_schedule_14"
-                                android:tint="@color/secondary_text"
+                                app:tint="@color/secondary_text"
                                 android:contentDescription="@string/horario_clase" />
 
                             <TextView
@@ -373,7 +374,7 @@
                                 android:layout_marginStart="16dp"
                                 android:layout_marginEnd="4dp"
                                 android:src="@drawable/ic_marcador_14"
-                                android:tint="@color/secondary_text"
+                                app:tint="@color/secondary_text"
                                 android:contentDescription="@string/cancha" />
 
                             <TextView
@@ -395,7 +396,7 @@
                         android:layout_height="24dp"
                         android:layout_marginStart="8dp"
                         android:src="@drawable/ic_angulo_pequeno_derecho_24"
-                        android:tint="@color/secondary_text" />
+                        app:tint="@color/secondary_text" />
 
                 </LinearLayout>
 
@@ -446,7 +447,7 @@
                         android:layout_height="24dp"
                         android:layout_marginEnd="12dp"
                         android:src="@drawable/ic_nueva_clase_24"
-                        android:tint="@color/acceso_nueva_clase"
+                        app:tint="@color/acceso_nueva_clase"
                         android:contentDescription="@string/acceso_nueva_clase" />
 
                     <TextView
@@ -478,7 +479,7 @@
                         android:layout_height="24dp"
                         android:layout_marginEnd="12dp"
                         android:src="@drawable/ic_acceso_agregar_alumno_24"
-                        android:tint="@color/acceso_agregar_alumno"
+                        app:tint="@color/acceso_agregar_alumno"
                         android:contentDescription="@string/acceso_agregar_alumno" />
 
                     <TextView
@@ -509,7 +510,7 @@
                         android:layout_height="24dp"
                         android:layout_marginEnd="12dp"
                         android:src="@drawable/ic_acceso_ver_ingresos_24"
-                        android:tint="@color/acceso_ver_ingresos"
+                        app:tint="@color/acceso_ver_ingresos"
                         android:contentDescription="@string/acceso_ver_ingresos" />
 
                     <TextView
@@ -540,7 +541,7 @@
                         android:layout_height="24dp"
                         android:layout_marginEnd="12dp"
                         android:src="@drawable/ic_acceso_mis_alumnos_24"
-                        android:tint="@color/acceso_mis_alumnos"
+                        app:tint="@color/acceso_mis_alumnos"
                         android:contentDescription="@string/acceso_mis_alumnos" />
 
                     <TextView

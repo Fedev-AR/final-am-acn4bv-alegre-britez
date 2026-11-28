@@ -81,7 +81,7 @@
                 android:id="@+id/tvNombreLunes"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Lun"
+                android:text="@string/dia_lun"
                 android:textSize="12sp"
                 android:textColor="@color/secondary_text"/>
 
@@ -109,7 +109,7 @@
                 android:id="@+id/tvNombreMartes"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Mar"
+                android:text="@string/dia_mar"
                 android:textSize="12sp"
                 android:textColor="@color/secondary_text"/>
 
@@ -137,7 +137,7 @@
                 android:id="@+id/tvNombreMiercoles"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Mié"
+                android:text="@string/dia_mie"
                 android:textSize="12sp"
                 android:textColor="@color/secondary_text"/>
 
@@ -165,7 +165,7 @@
                 android:id="@+id/tvNombreJueves"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Jue"
+                android:text="@string/dia_jue"
                 android:textSize="12sp"
                 android:textColor="@color/secondary_text"/>
 
@@ -193,7 +193,7 @@
                 android:id="@+id/tvNombreViernes"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Vie"
+                android:text="@string/dia_vie"
                 android:textSize="12sp"
                 android:textColor="@color/secondary_text"/>
 
@@ -221,7 +221,7 @@
                 android:id="@+id/tvNombreSabado"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Sáb"
+                android:text="@string/dia_sab"
                 android:textSize="12sp"
                 android:textColor="@color/secondary_text"/>
 
@@ -249,7 +249,7 @@
                 android:id="@+id/tvNombreDomingo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Dom"
+                android:text="@string/dia_dom"
                 android:textSize="12sp"
                 android:textColor="@color/secondary_text"/>
 
