@@ -29,7 +29,7 @@
 
             <TextView
                 android:id="@+id/tvSaludo"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:textColor="@color/black"
@@ -64,7 +64,7 @@
 
                 <TextView
                     android:id="@+id/tvTituloResumen"
-                    android:layout_width="@dimen/espacio_nulo"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/titulo_resumen"
@@ -90,7 +90,7 @@
                 <!-- TODO: CARD 1 -->
                 <LinearLayout
                     android:id="@+id/cardClasesHoy"
-                    android:layout_width="@dimen/espacio_nulo"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/espacio_chicoXS"
                     android:layout_marginBottom="@dimen/espacio_medio"
@@ -566,5 +566,6 @@
 
 
     </LinearLayout>
+
 
 </ScrollView>

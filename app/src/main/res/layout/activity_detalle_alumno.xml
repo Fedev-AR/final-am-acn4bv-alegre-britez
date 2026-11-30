@@ -39,7 +39,7 @@
             android:layout_height="wrap_content"
             android:text="@string/modalidad"
             android:textSize="@dimen/texto_normalL"
-            android:layout_marginBottom="@dimen/texto_chico"/>
+            android:layout_marginBottom="@dimen/espacio_amplio"/>
 
         <TextView
             android:id="@+id/tvDetalleTelefono"

@@ -24,7 +24,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/titulo_mis_alumnos"
-            android:textColor="#111827"
+            android:textColor="@color/black"
             android:textSize="@dimen/texto_titulo"
             android:textStyle="bold" />
 
@@ -51,8 +51,8 @@
         android:inputType="textPersonName"
         android:paddingStart="@dimen/espacio_medioL"
         android:paddingEnd="@dimen/espacio_medioL"
-        android:textColor="#111827"
-        android:textColorHint="#9CA3AF"
+        android:textColor="@color/texto_buscador"
+        android:textColorHint="@color/hint_buscador"
         android:textSize="@dimen/texto_normal" />
 
     <!-- filtros (Todos / Individuales / Grupales) -->
@@ -75,7 +75,7 @@
             android:paddingStart="@dimen/espacio_baseM"
             android:paddingEnd="@dimen/espacio_baseM"
             android:text="@string/filtro_todos"
-            android:textColor="#4B5563"
+            android:textColor="@color/black"
             android:textSize="@dimen/texto_chip"
             android:textStyle="bold" />
 
@@ -89,7 +89,7 @@
             android:paddingStart="@dimen/espacio_baseM"
             android:paddingEnd="@dimen/espacio_baseM"
             android:text="@string/filtro_individuales"
-            android:textColor="#4B5563"
+            android:textColor="@color/black"
             android:textSize="@dimen/texto_chip" />
 
         <TextView
@@ -101,7 +101,7 @@
             android:paddingStart="@dimen/espacio_baseM"
             android:paddingEnd="@dimen/espacio_baseM"
             android:text="@string/filtro_grupales"
-            android:textColor="#4B5563"
+            android:textColor="@color/black"
             android:textSize="@dimen/texto_chip" />
     </LinearLayout>
 
@@ -120,5 +120,6 @@
             android:paddingTop="@dimen/espacio_minimo"
             android:paddingBottom="@dimen/espacio_amplio" />
     </ScrollView>
+
 
 </LinearLayout>

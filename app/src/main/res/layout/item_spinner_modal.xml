@@ -7,6 +7,6 @@
     android:paddingStart="@dimen/espacio_chico"
     android:paddingEnd="@dimen/espacio_chico"
     android:textSize="@dimen/texto_normal"
-    android:textColor="#000000"
+    android:textColor="@color/form_text"
     android:singleLine="true"
     android:ellipsize="end" />

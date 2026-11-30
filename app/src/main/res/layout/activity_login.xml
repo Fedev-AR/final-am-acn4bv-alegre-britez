@@ -66,6 +66,7 @@
             android:textColor="@color/primary"
             android:background="@drawable/bg_boton_registrar" />
 
+
     </LinearLayout>
 
 

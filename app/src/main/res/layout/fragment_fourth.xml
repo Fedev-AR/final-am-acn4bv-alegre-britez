@@ -16,4 +16,5 @@
         android:text="@string/ingresos"
         android:textSize="@dimen/texto_tituloL" />
 
+
 </LinearLayout>
