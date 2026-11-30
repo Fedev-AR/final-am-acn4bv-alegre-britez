@@ -1,27 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- fragment_first y second -->
-    <dimen name="padding_lateral_seccion">24dp</dimen>
-    <dimen name="padding_inferior_seccion">16dp</dimen>
-    <dimen name="tamano_titulo_pantalla">24sp</dimen>
+    <!-- Espaciados y paddings -->
+    <dimen name="espacio_minimo">4dp</dimen>
+    <dimen name="espacio_chicoXS">6dp</dimen>
+    <dimen name="espacio_chico">8dp</dimen>
+    <dimen name="espacio_chicoL">10dp</dimen>
+    <dimen name="espacio_medio">12dp</dimen>
+    <dimen name="espacio_medioL">14dp</dimen>
+    <dimen name="espacio_base">16dp</dimen>
+    <dimen name="espacio_baseM">18dp</dimen>
+    <dimen name="espacio_amplio">20dp</dimen>
+    <dimen name="espacio_grande">24dp</dimen>
+    <dimen name="espacio_grandeM">34dp</dimen>
+    <dimen name="espacio_grandeL">48dp</dimen>
+    <dimen name="espacio_grandeXL">52dp</dimen>
+    <dimen name="espacio_grandeXXL">58dp</dimen>
+    <dimen name="espacio_muygrande">70dp</dimen>
+    <dimen name="espacio_extragrande">120dp</dimen>
+    <dimen name="espacio_extragrandeM">280dp</dimen>
+
+    <!-- Altos y tamaños de controles -->
+    <dimen name="alto_chip">34dp</dimen>
+    <dimen name="tamano_icono_accion">44dp</dimen>
+    <dimen name="alto_buscador">46dp</dimen>
     <dimen name="tamano_boton_accion">48dp</dimen>
-    <dimen name="tamano_texto_base">14sp</dimen>
-    <dimen name="tamano_texto_secundario">12sp</dimen>
 
-    <!-- fragment_third -->
-    <dimen name="alumnos_padding_superior_header">16dp</dimen>
-    <dimen name="alumnos_padding_inferior_header">12dp</dimen>
-    <dimen name="alumnos_alto_buscador">46dp</dimen>
-    <dimen name="alumnos_drawable_padding_buscador">10dp</dimen>
-    <dimen name="alumnos_padding_horizontal_buscador">14dp</dimen>
-    <dimen name="alumnos_padding_superior_filtros">14dp</dimen>
-    <dimen name="alumnos_padding_inferior_filtros">10dp</dimen>
-    <dimen name="alumnos_alto_chip">34dp</dimen>
-    <dimen name="alumnos_margen_chip">8dp</dimen>
-    <dimen name="alumnos_padding_horizontal_chip">18dp</dimen>
-    <dimen name="alumnos_padding_superior_lista">4dp</dimen>
-    <dimen name="alumnos_padding_inferior_lista">20dp</dimen>
-
-    <!-- fragment_fourth -->
-    <dimen name="ingresos_titulo_size">28sp</dimen>
+    <!-- Tamaños de texto -->
+    <dimen name="texto_chico">12sp</dimen>
+    <dimen name="texto_chip">13sp</dimen>
+    <dimen name="texto_normal">14sp</dimen>
+    <dimen name="texto_normalM">16sp</dimen>
+    <dimen name="texto_normalL">18sp</dimen>
+    <dimen name="texto_titulo">24sp</dimen>
+    <dimen name="texto_tituloL">28sp</dimen>
+    <dimen name="texto_tituloXL">32sp</dimen>
 </resources>
