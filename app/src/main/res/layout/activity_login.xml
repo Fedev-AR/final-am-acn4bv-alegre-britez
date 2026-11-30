@@ -13,7 +13,7 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:orientation="vertical"
-        android:padding="32dp"
+        android:padding="@dimen/espacio_grandeM"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -23,45 +23,45 @@
             android:id="@+id/loginTextView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Login"
-            android:textSize="32sp"
-            android:layout_marginBottom="24dp"
+            android:text="@string/login"
+            android:textSize="@dimen/texto_tituloXL"
+            android:layout_marginBottom="@dimen/espacio_grande"
             android:textAlignment="center" />
 
         <EditText
             android:id="@+id/emailEditText"
-            android:layout_width="280dp"
-            android:layout_height="48dp"
-            android:layout_marginBottom="12dp"
+            android:layout_width="@dimen/espacio_extragrandeM"
+            android:layout_height="@dimen/espacio_grandeL"
+            android:layout_marginBottom="@dimen/espacio_medio"
             android:textAlignment="center"
-            android:hint="Email" />
+            android:hint="@string/email" />
 
         <EditText
             android:id="@+id/passwordEditText"
-            android:layout_width="280dp"
-            android:layout_height="48dp"
-            android:layout_marginBottom="24dp"
+            android:layout_width="@dimen/espacio_extragrandeM"
+            android:layout_height="@dimen/espacio_grandeL"
+            android:layout_marginBottom="@dimen/espacio_grande"
             android:textAlignment="center"
-            android:hint="Contraseña"
+            android:hint="@string/contrase_a"
             android:inputType="textPassword" />
 
         <Button
             android:id="@+id/loginButton"
-            android:layout_width="280dp"
+            android:layout_width="@dimen/espacio_extragrandeM"
             android:layout_height="wrap_content"
-            android:text="Ingresar"
-            android:textSize="16sp"
-            android:padding="12dp"
+            android:text="@string/ingresar"
+            android:textSize="@dimen/texto_normalM"
+            android:padding="@dimen/espacio_medio"
             android:backgroundTint="@color/primary" />
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnRegister"
-            android:layout_width="280dp"
+            android:layout_width="@dimen/espacio_extragrandeM"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:padding="12dp"
-            android:text="Registrar"
-            android:textSize="16sp"
+            android:layout_marginTop="@dimen/espacio_chico"
+            android:padding="@dimen/espacio_medio"
+            android:text="@string/registrar"
+            android:textSize="@dimen/texto_normalM"
             android:textAllCaps="false"
             android:textColor="@color/primary"
             android:background="@drawable/bg_boton_registrar" />

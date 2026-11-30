@@ -4,37 +4,36 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
+    android:background="@android:color/white"
     android:orientation="vertical"
     tools:context=".ThirdFragment">
 
-    <!-- Seccion 1: titulo y button de alta -->
+    <!-- titulo y boton para alta  nuevo alumno -->
     <LinearLayout
-        android:id="@+id/primeraSeccionAlumnos"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="@dimen/padding_lateral_seccion"
-        android:paddingTop="@dimen/alumnos_padding_superior_header"
-        android:paddingEnd="@dimen/padding_lateral_seccion"
-        android:paddingBottom="@dimen/alumnos_padding_inferior_header">
+        android:paddingStart="@dimen/espacio_amplio"
+        android:paddingTop="@dimen/espacio_amplio"
+        android:paddingEnd="@dimen/espacio_amplio"
+        android:paddingBottom="@dimen/espacio_medio">
 
         <TextView
-            android:id="@+id/tvTituloMisAlumnos"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/titulo_mis_alumnos"
-            android:textColor="@color/black"
-            android:textSize="@dimen/tamano_titulo_pantalla" />
+            android:textColor="#111827"
+            android:textSize="@dimen/texto_titulo"
+            android:textStyle="bold" />
 
         <ImageButton
             android:id="@+id/btnAgregarAlumno"
-            android:layout_width="@dimen/tamano_boton_accion"
-            android:layout_height="@dimen/tamano_boton_accion"
+            android:layout_width="@dimen/tamano_icono_accion"
+            android:layout_height="@dimen/tamano_icono_accion"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/cd_agregar_alumno"
+            android:contentDescription="@string/acceso_agregar_alumno"
             app:srcCompat="@drawable/ic_agregar_alumno" />
     </LinearLayout>
 
@@ -42,72 +41,71 @@
     <EditText
         android:id="@+id/etBuscarAlumno"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/alumnos_alto_buscador"
-        android:layout_marginStart="@dimen/padding_lateral_seccion"
-        android:layout_marginEnd="@dimen/padding_lateral_seccion"
+        android:layout_height="@dimen/alto_buscador"
+        android:layout_marginStart="@dimen/espacio_amplio"
+        android:layout_marginEnd="@dimen/espacio_amplio"
         android:background="@drawable/bg_buscador"
         android:drawableStart="@android:drawable/ic_menu_search"
-        android:drawablePadding="@dimen/alumnos_drawable_padding_buscador"
+        android:drawablePadding="@dimen/espacio_chicoL"
         android:hint="@string/hint_buscar_alumno"
         android:inputType="textPersonName"
-        android:paddingStart="@dimen/alumnos_padding_horizontal_buscador"
-        android:paddingEnd="@dimen/alumnos_padding_horizontal_buscador"
-        android:textColor="@color/primary_text"
-        android:textColorHint="@color/hint_buscador"
-        android:textSize="@dimen/tamano_texto_base" />
+        android:paddingStart="@dimen/espacio_medioL"
+        android:paddingEnd="@dimen/espacio_medioL"
+        android:textColor="#111827"
+        android:textColorHint="#9CA3AF"
+        android:textSize="@dimen/texto_normal" />
 
-    <!-- filtros -->
+    <!-- filtros (Todos / Individuales / Grupales) -->
     <LinearLayout
-        android:id="@+id/seccionFiltrosAlumnos"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:paddingStart="@dimen/padding_lateral_seccion"
-        android:paddingTop="@dimen/alumnos_padding_superior_filtros"
-        android:paddingEnd="@dimen/padding_lateral_seccion"
-        android:paddingBottom="@dimen/alumnos_padding_inferior_filtros">
+        android:paddingStart="@dimen/espacio_amplio"
+        android:paddingTop="@dimen/espacio_medioL"
+        android:paddingEnd="@dimen/espacio_amplio"
+        android:paddingBottom="@dimen/espacio_chicoL">
 
         <TextView
             android:id="@+id/chipTodos"
             android:layout_width="wrap_content"
-            android:layout_height="@dimen/alumnos_alto_chip"
-            android:layout_marginEnd="@dimen/alumnos_margen_chip"
+            android:layout_height="@dimen/espacio_grandeM"
+            android:layout_marginEnd="@dimen/espacio_chico"
             android:background="@drawable/bg_chip_inactivo"
             android:gravity="center"
-            android:paddingStart="@dimen/alumnos_padding_horizontal_chip"
-            android:paddingEnd="@dimen/alumnos_padding_horizontal_chip"
+            android:paddingStart="@dimen/espacio_baseM"
+            android:paddingEnd="@dimen/espacio_baseM"
             android:text="@string/filtro_todos"
-            android:textColor="@color/secondary_text"
-            android:textSize="@dimen/tamano_texto_secundario"
+            android:textColor="#4B5563"
+            android:textSize="@dimen/texto_chip"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/chipIndividuales"
             android:layout_width="wrap_content"
-            android:layout_height="@dimen/alumnos_alto_chip"
-            android:layout_marginEnd="@dimen/alumnos_margen_chip"
+            android:layout_height="@dimen/espacio_grandeM"
+            android:layout_marginEnd="@dimen/espacio_chico"
             android:background="@drawable/bg_chip_inactivo"
             android:gravity="center"
-            android:paddingStart="@dimen/alumnos_padding_horizontal_chip"
-            android:paddingEnd="@dimen/alumnos_padding_horizontal_chip"
+            android:paddingStart="@dimen/espacio_baseM"
+            android:paddingEnd="@dimen/espacio_baseM"
             android:text="@string/filtro_individuales"
-            android:textColor="@color/secondary_text"
-            android:textSize="@dimen/tamano_texto_secundario" />
+            android:textColor="#4B5563"
+            android:textSize="@dimen/texto_chip" />
 
         <TextView
             android:id="@+id/chipGrupales"
             android:layout_width="wrap_content"
-            android:layout_height="@dimen/alumnos_alto_chip"
+            android:layout_height="@dimen/espacio_grandeM"
             android:background="@drawable/bg_chip_inactivo"
             android:gravity="center"
-            android:paddingStart="@dimen/alumnos_padding_horizontal_chip"
-            android:paddingEnd="@dimen/alumnos_padding_horizontal_chip"
+            android:paddingStart="@dimen/espacio_baseM"
+            android:paddingEnd="@dimen/espacio_baseM"
             android:text="@string/filtro_grupales"
-            android:textColor="@color/secondary_text"
-            android:textSize="@dimen/tamano_texto_secundario" />
+            android:textColor="#4B5563"
+            android:textSize="@dimen/texto_chip" />
     </LinearLayout>
 
-    <!-- lista alumnos -->
+    <!-- Listado de alumnos -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -119,8 +117,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingTop="@dimen/alumnos_padding_superior_lista"
-            android:paddingBottom="@dimen/alumnos_padding_inferior_lista" />
+            android:paddingTop="@dimen/espacio_minimo"
+            android:paddingBottom="@dimen/espacio_amplio" />
     </ScrollView>
 
 </LinearLayout>
