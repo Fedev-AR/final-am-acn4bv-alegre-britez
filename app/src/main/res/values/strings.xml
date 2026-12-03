@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">parcial-1-am-acn4bv-alegre-britez</string>
     <string name="agenda_titulo">Agenda</string>
@@ -30,8 +31,8 @@
     <string name="cancha">Cancha</string>
     <string name="agregar_clase_texto">Agregar clase</string>
     <string name="cancelar">Cancelar</string>
-    <string name="seleccionar_fecha">Seleccionar fecha</string>
-    <string name="seleccionar_hora">Seleccionar hora</string>
+    <string name="seleccionar_fecha">Seleccionar</string>
+    <string name="seleccionar_hora">Seleccionar</string>
     <string-array name="opciones_alumno">
         <item>Seleccionar alumno</item>
     </string-array>
@@ -45,7 +46,7 @@
         <item>Seleccionar cancha</item>
     </string-array>
     <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+
     <string name="saludo">Hola</string>
     <string name="titulo_resumen">Resumen de hoy</string>
     <string name="abrir_notificacion">Abrir notificación</string>
@@ -66,4 +67,38 @@
     <string name="modalidad">Modalidad</string>
     <string name="telefono">Teléfono</string>
     <string name="cargando_contenido">Cargando contenido...</string>
+
+    <!-- Mis alumnos -->
+    <string name="titulo_mis_alumnos">Mis alumnos</string>
+    <string name="cd_agregar_alumno">Agregar nuevo alumno</string>
+    <string name="hint_buscar_alumno">Buscar alumno...</string>
+    <string name="filtro_todos">Todos</string>
+    <string name="filtro_individuales">Individuales</string>
+    <string name="filtro_grupales">Grupales</string>
+    <string name="modal_nuevo_alumno_titulo">Nuevo alumno</string>
+    <string name="hint_nombre_completo">Nombre completo</string>
+    <string name="hint_telefono">Teléfono (ej. 11 5555-1234)</string>
+    <string name="guardar">Guardar</string>
+    <string name="error_completar_campos">Completá nombre y teléfono</string>
+    <string name="alumno_agregado">Alumno agregado</string>
+
+    <!-- dias de la semana abrev. -->
+    <string name="dia_lun">Lun</string>
+    <string name="dia_mar">Mar</string>
+    <string name="dia_mie">Mié</string>
+    <string name="dia_jue">Jue</string>
+    <string name="dia_vie">Vie</string>
+    <string name="dia_sab">Sáb</string>
+    <string name="dia_dom">Dom</string>
+    <string name="ingresos">Ingresos</string>
+    <string name="login">Login</string>
+    <string name="email">Email</string>
+    <string name="contrase_a">Contraseña</string>
+    <string name="ingresar">Ingresar</string>
+    <string name="registrar">Registrar</string>
+    <string name="volver_al_login">Volver al Login</string>
+    <string name="registro">Registro</string>
+    <string name="cerrar_formulario">Cerrar formulario</string>
+    <string name="cerrar">×</string>
+    <string name="seleccionar" />
 </resources>

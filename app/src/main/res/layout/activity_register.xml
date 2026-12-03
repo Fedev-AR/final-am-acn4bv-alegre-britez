@@ -9,13 +9,13 @@
 
     <ImageButton
         android:id="@+id/btnVolver"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
+        android:layout_width="@dimen/espacio_grandeL"
+        android:layout_height="@dimen/espacio_grandeL"
+        android:layout_marginStart="@dimen/espacio_base"
+        android:layout_marginTop="@dimen/espacio_base"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:src="@drawable/ic_arrow_back_32"
-        android:contentDescription="Volver al Login"
+        android:contentDescription="@string/volver_al_login"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -25,7 +25,7 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:orientation="vertical"
-        android:padding="32dp"
+        android:padding="@dimen/espacio_grandeM"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -35,37 +35,38 @@
             android:id="@+id/registerTextView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Register"
-            android:textSize="32sp"
-            android:layout_marginBottom="24dp"
+            android:text="@string/registro"
+            android:textSize="@dimen/texto_tituloXL"
+            android:layout_marginBottom="@dimen/espacio_grande"
             android:textAlignment="center" />
 
         <EditText
             android:id="@+id/emailEditText"
-            android:layout_width="280dp"
-            android:layout_height="48dp"
-            android:layout_marginBottom="12dp"
+            android:layout_width="@dimen/espacio_extragrandeM"
+            android:layout_height="@dimen/espacio_grandeL"
+            android:layout_marginBottom="@dimen/espacio_medio"
             android:textAlignment="center"
-            android:hint="Email" />
+            android:hint="@string/email" />
 
         <EditText
             android:id="@+id/passwordEditText"
-            android:layout_width="280dp"
-            android:layout_height="48dp"
-            android:layout_marginBottom="24dp"
+            android:layout_width="@dimen/espacio_extragrandeM"
+            android:layout_height="@dimen/espacio_grandeL"
+            android:layout_marginBottom="@dimen/espacio_grande"
             android:textAlignment="center"
-            android:hint="Contraseña"
+            android:hint="@string/contrase_a"
             android:inputType="textPassword" />
 
         <Button
             android:id="@+id/registerButton"
-            android:layout_width="280dp"
+            android:layout_width="@dimen/espacio_extragrandeM"
             android:layout_height="wrap_content"
-            android:text="Registrar"
-            android:textSize="16sp"
-            android:padding="12dp"
+            android:text="@string/registrar"
+            android:textSize="@dimen/texto_normalM"
+            android:padding="@dimen/espacio_medio"
             android:backgroundTint="@color/primary" />
 
     </LinearLayout>
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
