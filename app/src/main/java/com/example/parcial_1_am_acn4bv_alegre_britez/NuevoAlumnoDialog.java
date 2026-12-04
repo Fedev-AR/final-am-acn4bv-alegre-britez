@@ -85,7 +85,7 @@ public class NuevoAlumnoDialog {
                     telefono = "Sin teléfono";
                 }
 
-                int cantidadAlumnos = alumnosViewModel.getAlumnos().size();
+                int cantidadAlumnos = alumnosViewModel.getAlumnos().getValue().size();
                 String color = paletaColores[cantidadAlumnos % paletaColores.length];
 
                 Alumno nuevoAlumno = new Alumno(nombre, modalidad, telefono, color);

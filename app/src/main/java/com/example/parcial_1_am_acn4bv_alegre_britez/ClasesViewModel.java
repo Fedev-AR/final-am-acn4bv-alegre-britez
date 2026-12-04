@@ -1,18 +1,26 @@
 package com.example.parcial_1_am_acn4bv_alegre_britez;
 
 import androidx.lifecycle.ViewModel;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
 
 import java.util.ArrayList;
 
 public class ClasesViewModel extends ViewModel {
 
-    private final ArrayList<Clase> clases = new ArrayList<>();
+    private final MutableLiveData<ArrayList<Clase>> clases =
+            new MutableLiveData<>(new ArrayList<>());
 
     public void agregarClase(Clase nuevaClase) {
-        clases.add(nuevaClase);
+
+        ArrayList<Clase> lista = new ArrayList<>(clases.getValue());
+
+        lista.add(nuevaClase);
+
+        clases.setValue(lista);
     }
 
-    public ArrayList<Clase> getClases() {
+    public LiveData<ArrayList<Clase>> getClases() {
         return clases;
     }
 }
