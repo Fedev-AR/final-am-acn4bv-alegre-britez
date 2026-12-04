@@ -41,6 +41,7 @@ public class SecondFragment extends Fragment {
     private Calendar fechaSeleccionadaAgenda;
     private ArrayList<Clase> clases;
     private ClasesViewModel clasesViewModel;
+    private AlumnosViewModel alumnosViewModel;
 
     @Override
     public View onCreateView(LayoutInflater inflater,
@@ -50,8 +51,9 @@ public class SecondFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_second, container, false);
 
         clasesViewModel = new ViewModelProvider(requireActivity()).get(ClasesViewModel.class);
+        alumnosViewModel = new ViewModelProvider(requireActivity()).get(AlumnosViewModel.class);
 
-        clases = clasesViewModel.getClases();
+        clases = clasesViewModel.getClases().getValue();
 
         TextView tvFechaAgenda = view.findViewById(R.id.tvFechaAgenda);
         ImageButton btnCalendario = view.findViewById(R.id.btnCalendario);
@@ -109,10 +111,21 @@ public class SecondFragment extends Fragment {
         FloatingActionButton btnAgregarClase = view.findViewById(R.id.btnAgregarClase);
 
         btnAgregarClase.setOnClickListener(v -> {
-            mostrarModalNuevaClase();
+            NuevaClaseBottomSheet modal = new NuevaClaseBottomSheet();
+            modal.show(getParentFragmentManager(), "NuevaClaseBottomSheet");
         });
 
         return view;
+    }
+
+    @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        clasesViewModel.getClases().observe(getViewLifecycleOwner(), lista -> {
+            clases = lista;
+            mostrarClases(view);
+        });
     }
 
     private void cargarDiasSemana(View view, Calendar fechaSeleccionada) {
@@ -389,12 +402,15 @@ public class SecondFragment extends Fragment {
         Spinner spTipoClase = vistaModal.findViewById(R.id.spTipoClase);
         Spinner spCancha = vistaModal.findViewById(R.id.spCancha);
 
-        String[] alumnos = {
-                "Seleccionar",
-                "Juan Pérez",
-                "María González",
-                "Pedro López"
-        };
+        ArrayList<String> nombresAlumnos = new ArrayList<>();
+
+        nombresAlumnos.add("Seleccionar");
+
+        for (Alumno alumno : alumnosViewModel.getAlumnos().getValue()) {
+            nombresAlumnos.add(alumno.getNombre());
+        }
+
+        String[] alumnos = nombresAlumnos.toArray(new String[0]);
 
         String[] horarios = {
                 "Seleccionar",

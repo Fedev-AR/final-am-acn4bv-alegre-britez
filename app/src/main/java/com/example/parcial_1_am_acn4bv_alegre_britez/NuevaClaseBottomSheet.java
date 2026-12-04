@@ -26,7 +26,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 public class NuevaClaseBottomSheet extends BottomSheetDialogFragment {
     private ClasesViewModel clasesViewModel;
-    private ArrayList<Clase> clases;
+    private AlumnosViewModel alumnosViewModel;
 
     @Nullable
     @Override
@@ -34,10 +34,8 @@ public class NuevaClaseBottomSheet extends BottomSheetDialogFragment {
                              @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
 
-        clasesViewModel = new ViewModelProvider(requireActivity())
-                .get(ClasesViewModel.class);
-
-        clases = clasesViewModel.getClases();
+        clasesViewModel = new ViewModelProvider(requireActivity()).get(ClasesViewModel.class);
+        alumnosViewModel = new ViewModelProvider(requireActivity()).get(AlumnosViewModel.class);
 
         View view = inflater.inflate(R.layout.bottom_sheet_nueva_clase, container,false);
 
@@ -47,12 +45,15 @@ public class NuevaClaseBottomSheet extends BottomSheetDialogFragment {
         Spinner spTipoClase = view.findViewById(R.id.spTipoClase);
         Spinner spCancha = view.findViewById(R.id.spCancha);
 
-        String[] alumnos = {
-                "Seleccionar",
-                "Juan Pérez",
-                "María González",
-                "Pedro López"
-        };
+        ArrayList<String> nombresAlumnos = new ArrayList<>();
+
+        nombresAlumnos.add("Seleccionar");
+
+        for (Alumno alumno : alumnosViewModel.getAlumnos().getValue()) {
+            nombresAlumnos.add(alumno.getNombre());
+        }
+
+        String[] alumnos = nombresAlumnos.toArray(new String[0]);
 
         String[] horarios = {
                 "Seleccionar",
@@ -296,7 +297,7 @@ public class NuevaClaseBottomSheet extends BottomSheetDialogFragment {
 
     private boolean haySuperposicion(Clase nuevaClase) {
 
-        for (Clase clase : clases) {
+        for (Clase clase : clasesViewModel.getClases().getValue()) {
 
             if (clase.getFecha().equals(nuevaClase.getFecha())) {
 

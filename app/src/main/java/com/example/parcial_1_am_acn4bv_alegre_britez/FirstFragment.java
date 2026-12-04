@@ -46,10 +46,6 @@ public class FirstFragment extends Fragment {
 
         tvFechaResumen.setText(formatoFecha.format(calendario.getTime()));
 
-        TextView tvCantidadClasesHoy = view.findViewById(R.id.tvCantidadClasesHoy);
-
-        tvCantidadClasesHoy.setText(String.valueOf(contarClasesHoy()));
-
         View accesoNuevaClase = view.findViewById(R.id.accesoNuevaClase);
 
         accesoNuevaClase.setOnClickListener(v -> {
@@ -71,32 +67,45 @@ public class FirstFragment extends Fragment {
     }
 
     @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        clasesViewModel.getClases().observe(getViewLifecycleOwner(), lista -> {
+            actualizarInicio(view);
+        });
+    }
+
+    @Override
     public void onResume() {
         super.onResume();
 
+        actualizarInicio(requireView());
+    }
+
+    private void actualizarInicio(View view) {
+
         TextView tvCantidadAlumnos =
-                requireView().findViewById(R.id.tvCantidadAlumnos);
+                view.findViewById(R.id.tvCantidadAlumnos);
 
         tvCantidadAlumnos.setText(
                 String.valueOf(contarAlumnosHoy())
         );
 
         TextView tvCantidadClasesHoy =
-                requireView().findViewById(R.id.tvCantidadClasesHoy);
+                view.findViewById(R.id.tvCantidadClasesHoy);
 
         tvCantidadClasesHoy.setText(
                 String.valueOf(contarClasesHoy())
         );
 
         TextView tvCantidadClasesPendientes =
-                requireView().findViewById(R.id.tvCantidadClasesPendientes);
+                view.findViewById(R.id.tvCantidadClasesPendientes);
 
         tvCantidadClasesPendientes.setText(
                 String.valueOf(contarClasesPendientes())
         );
 
-        mostrarProximaClase(requireView());
-
+        mostrarProximaClase(view);
     }
 
     private int contarClasesHoy() {
@@ -112,7 +121,7 @@ public class FirstFragment extends Fragment {
 
         int cantidad = 0;
 
-        for (Clase clase : clasesViewModel.getClases()) {
+        for (Clase clase : clasesViewModel.getClases().getValue()) {
             if (clase.getFecha().equals(fechaHoy)) {
                 cantidad++;
             }
@@ -135,7 +144,7 @@ public class FirstFragment extends Fragment {
 
         java.util.Set<String> alumnosHoy = new java.util.HashSet<>();
 
-        for (Clase clase : clasesViewModel.getClases()) {
+        for (Clase clase : clasesViewModel.getClases().getValue()) {
 
             if (clase.getFecha().equals(fechaHoy)) {
                 alumnosHoy.add(clase.getAlumno().trim().toLowerCase(Locale.ROOT));
@@ -166,7 +175,7 @@ public class FirstFragment extends Fragment {
 
         int pendientes = 0;
 
-        for (Clase clase : clasesViewModel.getClases()) {
+        for (Clase clase : clasesViewModel.getClases().getValue()) {
 
             if (clase.getFecha().equals(fechaHoy)
                     && clase.getHora().compareTo(horaActual) > 0) {
@@ -194,7 +203,7 @@ public class FirstFragment extends Fragment {
 
         Date ahora = new Date();
 
-        for (Clase clase : clasesViewModel.getClases()) {
+        for (Clase clase : clasesViewModel.getClases().getValue()) {
 
             try {
                 Date fechaClase = formato.parse(

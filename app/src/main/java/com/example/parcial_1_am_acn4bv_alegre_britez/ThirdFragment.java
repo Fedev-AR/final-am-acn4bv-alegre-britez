@@ -49,8 +49,9 @@ public class ThirdFragment extends Fragment {
 
         View view = inflater.inflate(R.layout.fragment_third, container, false);
 
+        // OK
         alumnosViewModel = new ViewModelProvider(requireActivity()).get(AlumnosViewModel.class);
-        listaCompletaAlumnos = alumnosViewModel.getAlumnos();
+        listaCompletaAlumnos = alumnosViewModel.getAlumnos().getValue();
 
         // llamado de componentes
         contenedorListaAlumnos = view.findViewById(R.id.contenedorListaAlumnos);
@@ -59,11 +60,6 @@ public class ThirdFragment extends Fragment {
         chipGrupales = view.findViewById(R.id.chipGrupales);
         etBuscarAlumno = view.findViewById(R.id.etBuscarAlumno);
         ImageButton btnAgregarAlumno = view.findViewById(R.id.btnAgregarAlumno);
-
-        // lista de alumnos
-        if (listaCompletaAlumnos.isEmpty()) {
-            cargarAlumnosIniciales();
-        }
 
         // config. de los filtros
         chipTodos.setOnClickListener(v -> aplicarFiltroModalidad("Todos"));
@@ -89,7 +85,7 @@ public class ThirdFragment extends Fragment {
         btnAgregarAlumno.setOnClickListener(v -> {
             NuevoAlumnoDialog dialog = new NuevoAlumnoDialog(
                     requireActivity(),
-                    () -> renderizarListaAlumnos()
+                    null
             );
             dialog.mostrar();
         });
@@ -100,15 +96,16 @@ public class ThirdFragment extends Fragment {
         return view;
     }
 
-    /**
-     * Cargado de alumnos de ejemplo acorde al mockup.
-     */
-    private void cargarAlumnosIniciales() {
-        listaCompletaAlumnos.add(new Alumno("Tomás Roldán", "Individual", "11 2345-6789", "#4DD0E1"));
-        listaCompletaAlumnos.add(new Alumno("Sofía Pérez", "Individual", "11 3456-7890", "#FFD54F"));
-        listaCompletaAlumnos.add(new Alumno("Mateo Gómez", "Individual", "11 4567-8901", "#FF8A80"));
-        listaCompletaAlumnos.add(new Alumno("Lucía Vázquez", "Grupal", "11 5678-9012", "#81D4FA"));
-        listaCompletaAlumnos.add(new Alumno("Francisco Costa", "Grupal", "11 6789-0123", "#7986CB"));
+    @Override
+    public void onViewCreated(@NonNull View view,
+                              @Nullable Bundle savedInstanceState) {
+
+        super.onViewCreated(view, savedInstanceState);
+
+        alumnosViewModel.getAlumnos().observe(getViewLifecycleOwner(), lista -> {
+            listaCompletaAlumnos = lista;
+            renderizarListaAlumnos();
+        });
     }
 
     /**
