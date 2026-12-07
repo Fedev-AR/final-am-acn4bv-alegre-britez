@@ -1,8 +1,10 @@
-package com.example.parcial_1_am_acn4bv_alegre_britez;
+package com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels;
 
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+
+import com.example.parcial_1_am_acn4bv_alegre_britez.models.Alumno;
 
 import java.util.ArrayList;
 

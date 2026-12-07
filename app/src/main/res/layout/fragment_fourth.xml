@@ -6,7 +6,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:background="@android:color/white"
-    tools:context=".FourthFragment">
+    tools:context=".fragments.FourthFragment">
 
     <!-- TODO: Update blank fragment layout -->
     <TextView

@@ -1,10 +1,9 @@
-package com.example.parcial_1_am_acn4bv_alegre_britez;
+package com.example.parcial_1_am_acn4bv_alegre_britez.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ImageButton;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -14,34 +13,38 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.parcial_1_am_acn4bv_alegre_britez.R;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 
-public class RegisterActivity extends AppCompatActivity {
+public class LoginActivity extends AppCompatActivity {
 
     private EditText emailTextView, passwordTextView;
     private Button button;
     private FirebaseAuth auth;
-    private ImageButton buttonBack;
+    private Button btnRegister;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_register);
+        setContentView(R.layout.activity_login);
 
         auth = FirebaseAuth.getInstance();
 
         emailTextView = findViewById(R.id.emailEditText);
         passwordTextView = findViewById(R.id.passwordEditText);
-        button = findViewById(R.id.registerButton);
-        buttonBack = findViewById(R.id.btnVolver);
+        button = findViewById(R.id.loginButton);
+        btnRegister = findViewById(R.id.btnRegister);
 
-        buttonBack.setOnClickListener(v -> finish());
+        btnRegister.setOnClickListener(v -> {
+            Intent intent = new Intent(LoginActivity.this, RegisterActivity.class);
+            startActivity(intent);
+        });
 
-        button.setOnClickListener(v -> registerNewUser());
+        button.setOnClickListener(v -> loginUserAccount());
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -50,7 +53,8 @@ public class RegisterActivity extends AppCompatActivity {
         });
     }
 
-    private void registerNewUser() {
+    private void loginUserAccount() {
+
         String email = emailTextView.getText().toString().trim();
         String password = passwordTextView.getText().toString().trim();
 
@@ -58,24 +62,17 @@ public class RegisterActivity extends AppCompatActivity {
             Toast.makeText(this, "¡Debe ingresar email y contraseña!", Toast.LENGTH_SHORT).show();
             return;
         }
-        // valida logitud de passw
-        if (password.length() < 6) {
-            passwordTextView.setError("La contraseña debe tener al menos 6 caracteres");
-            passwordTextView.requestFocus();
-            return;
-        }
 
-        auth.createUserWithEmailAndPassword(email, password)
+        auth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, new OnCompleteListener<AuthResult>() {
                     @Override
                     public void onComplete(@NonNull Task<AuthResult> task) {
                         if (task.isSuccessful()) {
-                            Toast.makeText(RegisterActivity.this, "¡El registro se ha realizado correctamente!", Toast.LENGTH_SHORT).show();
-                            startActivity(new Intent(RegisterActivity.this, LoginActivity.class));
+                            Toast.makeText(LoginActivity.this, "¡Inicio de sesión realizado con éxito!", Toast.LENGTH_SHORT).show();
+                            startActivity(new Intent(LoginActivity.this, MainActivity.class));
                             finish();
                         } else {
-                            String errorMsg = task.getException() != null ? task.getException().getMessage() : "Error desconocido";
-                            Toast.makeText(RegisterActivity.this, "Error al registrarse: " + errorMsg, Toast.LENGTH_LONG).show();
+                            Toast.makeText(LoginActivity.this, "¡Error al iniciar sesión! Intentelo de nuevo más tarde.", Toast.LENGTH_SHORT).show();
                         }
                     }
                 });

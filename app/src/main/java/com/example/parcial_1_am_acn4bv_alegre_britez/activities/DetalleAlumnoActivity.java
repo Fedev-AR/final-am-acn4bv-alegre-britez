@@ -1,4 +1,4 @@
-package com.example.parcial_1_am_acn4bv_alegre_britez;
+package com.example.parcial_1_am_acn4bv_alegre_britez.activities;
 
 import android.os.Bundle;
 import android.widget.ImageView;
@@ -11,6 +11,11 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.bumptech.glide.Glide;
+import com.example.parcial_1_am_acn4bv_alegre_britez.R;
+import com.example.parcial_1_am_acn4bv_alegre_britez.models.Post;
+import com.example.parcial_1_am_acn4bv_alegre_britez.network.ApiService;
+import com.example.parcial_1_am_acn4bv_alegre_britez.network.RetrofitClient;
+
 import android.util.Log;
 
 import retrofit2.Call;

@@ -1,4 +1,4 @@
-package com.example.parcial_1_am_acn4bv_alegre_britez;
+package com.example.parcial_1_am_acn4bv_alegre_britez.models;
 
 public class Alumno {
     private String nombre;

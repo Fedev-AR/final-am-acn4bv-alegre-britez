@@ -1,4 +1,4 @@
-package com.example.parcial_1_am_acn4bv_alegre_britez;
+package com.example.parcial_1_am_acn4bv_alegre_britez.fragments;
 
 import android.app.AlertDialog;
 import android.content.Intent;
@@ -24,9 +24,14 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import java.util.ArrayList;
 import java.util.List;
 import androidx.lifecycle.ViewModelProvider;
+
+import com.example.parcial_1_am_acn4bv_alegre_britez.activities.DetalleAlumnoActivity;
+import com.example.parcial_1_am_acn4bv_alegre_britez.R;
+import com.example.parcial_1_am_acn4bv_alegre_britez.dialogs.NuevoAlumnoDialog;
+import com.example.parcial_1_am_acn4bv_alegre_britez.models.Alumno;
+import com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.AlumnosViewModel;
 
 public class ThirdFragment extends Fragment {
     private LinearLayout contenedorListaAlumnos;

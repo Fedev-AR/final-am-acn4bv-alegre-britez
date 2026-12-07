@@ -1,4 +1,4 @@
-package com.example.parcial_1_am_acn4bv_alegre_britez;
+package com.example.parcial_1_am_acn4bv_alegre_britez.fragments;
 
 import android.os.Bundle;
 
@@ -11,6 +11,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
+
+import com.example.parcial_1_am_acn4bv_alegre_britez.R;
+import com.example.parcial_1_am_acn4bv_alegre_britez.dialogs.NuevaClaseBottomSheet;
+import com.example.parcial_1_am_acn4bv_alegre_britez.dialogs.NuevoAlumnoDialog;
+import com.example.parcial_1_am_acn4bv_alegre_britez.models.Clase;
+import com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.ClasesViewModel;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;

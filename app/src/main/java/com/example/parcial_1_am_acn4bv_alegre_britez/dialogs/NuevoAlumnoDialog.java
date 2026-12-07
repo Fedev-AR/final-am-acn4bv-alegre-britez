@@ -1,4 +1,4 @@
-package com.example.parcial_1_am_acn4bv_alegre_britez;
+package com.example.parcial_1_am_acn4bv_alegre_britez.dialogs;
 
 import android.app.AlertDialog;
 import android.content.Context;
@@ -10,6 +10,9 @@ import android.widget.Toast;
 
 import androidx.lifecycle.ViewModelProvider;
 import androidx.fragment.app.FragmentActivity;
+
+import com.example.parcial_1_am_acn4bv_alegre_britez.models.Alumno;
+import com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.AlumnosViewModel;
 
 public class NuevoAlumnoDialog {
     private final Context context;

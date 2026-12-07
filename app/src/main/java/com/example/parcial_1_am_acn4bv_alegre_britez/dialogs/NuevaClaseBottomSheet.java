@@ -1,4 +1,4 @@
-package com.example.parcial_1_am_acn4bv_alegre_britez;
+package com.example.parcial_1_am_acn4bv_alegre_britez.dialogs;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -22,6 +22,11 @@ import java.util.Locale;
 import android.widget.Button;
 import android.widget.Toast;
 
+import com.example.parcial_1_am_acn4bv_alegre_britez.R;
+import com.example.parcial_1_am_acn4bv_alegre_britez.models.Alumno;
+import com.example.parcial_1_am_acn4bv_alegre_britez.models.Clase;
+import com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.AlumnosViewModel;
+import com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.ClasesViewModel;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 public class NuevaClaseBottomSheet extends BottomSheetDialogFragment {

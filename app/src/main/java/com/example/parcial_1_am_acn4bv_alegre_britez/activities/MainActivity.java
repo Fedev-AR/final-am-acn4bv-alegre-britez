@@ -1,4 +1,4 @@
-package com.example.parcial_1_am_acn4bv_alegre_britez;
+package com.example.parcial_1_am_acn4bv_alegre_britez.activities;
 
 import android.os.Bundle;
 
@@ -9,6 +9,11 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 
+import com.example.parcial_1_am_acn4bv_alegre_britez.R;
+import com.example.parcial_1_am_acn4bv_alegre_britez.fragments.FirstFragment;
+import com.example.parcial_1_am_acn4bv_alegre_britez.fragments.FourthFragment;
+import com.example.parcial_1_am_acn4bv_alegre_britez.fragments.SecondFragment;
+import com.example.parcial_1_am_acn4bv_alegre_britez.fragments.ThirdFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {

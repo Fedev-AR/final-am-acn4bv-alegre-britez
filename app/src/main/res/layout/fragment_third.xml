@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@android:color/white"
     android:orientation="vertical"
-    tools:context=".ThirdFragment">
+    tools:context=".fragments.ThirdFragment">
 
     <!-- titulo y boton para alta  nuevo alumno -->
     <LinearLayout

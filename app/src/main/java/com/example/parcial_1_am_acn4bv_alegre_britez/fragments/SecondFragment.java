@@ -1,4 +1,4 @@
-package com.example.parcial_1_am_acn4bv_alegre_britez;
+package com.example.parcial_1_am_acn4bv_alegre_britez.fragments;
 
 import android.app.DatePickerDialog;
 import android.os.Bundle;
@@ -24,9 +24,14 @@ import androidx.lifecycle.ViewModelProvider;
 import android.view.Gravity;
 import android.widget.FrameLayout;
 
+import com.example.parcial_1_am_acn4bv_alegre_britez.R;
+import com.example.parcial_1_am_acn4bv_alegre_britez.dialogs.NuevaClaseBottomSheet;
+import com.example.parcial_1_am_acn4bv_alegre_britez.models.Alumno;
+import com.example.parcial_1_am_acn4bv_alegre_britez.models.Clase;
+import com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.AlumnosViewModel;
+import com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.ClasesViewModel;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import android.widget.Button;
 
 import android.widget.ArrayAdapter;
 import android.widget.Spinner;

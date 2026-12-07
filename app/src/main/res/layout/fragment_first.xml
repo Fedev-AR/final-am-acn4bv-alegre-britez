@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="@android:color/white"
     android:fillViewport="true"
-    tools:context=".FirstFragment">
+    tools:context=".fragments.FirstFragment">
 
     <LinearLayout
         android:id="@+id/contenedorSecciones"
