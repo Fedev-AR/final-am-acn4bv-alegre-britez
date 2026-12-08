@@ -8,6 +8,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -129,7 +130,9 @@ public class ThirdFragment extends Fragment {
 
     private void actualizarEstiloChip(TextView chip, boolean activo) {
         GradientDrawable fondo = new GradientDrawable();
-        fondo.setCornerRadius(dpToPx(20));
+        fondo.setCornerRadius(
+                (int) getResources().getDimension(R.dimen.radio_borde_chip)
+        );
 
         if (activo) {
             fondo.setColor(ContextCompat.getColor(requireContext(), R.color.fondo_chip_activo));
@@ -172,13 +175,21 @@ public class ThirdFragment extends Fragment {
         LinearLayout fila = new LinearLayout(requireContext());
         fila.setOrientation(LinearLayout.HORIZONTAL);
         fila.setGravity(Gravity.CENTER_VERTICAL);
-        fila.setPadding(dpToPx(20), dpToPx(14), dpToPx(20), dpToPx(14));
+        fila.setPadding(
+                (int) getResources().getDimension(R.dimen.espacio_amplio),
+                (int) getResources().getDimension(R.dimen.espacio_medioL),
+                (int) getResources().getDimension(R.dimen.espacio_amplio),
+                (int) getResources().getDimension(R.dimen.espacio_medioL)
+        );
 
        //avatar
         TextView avatar = new TextView(requireContext());
         avatar.setText(obtenerIniciales(alumno.getNombre()));
         avatar.setTextColor(ContextCompat.getColor(requireContext(), R.color.white));
-        avatar.setTextSize(15);
+        avatar.setTextSize(
+                TypedValue.COMPLEX_UNIT_PX,
+                getResources().getDimension(R.dimen.texto_normal_intermedio)
+        );
         avatar.setTypeface(null, Typeface.BOLD);
         avatar.setGravity(Gravity.CENTER);
 
@@ -187,8 +198,14 @@ public class ThirdFragment extends Fragment {
         circulo.setColor(Color.parseColor(alumno.getColorAvatar()));
         avatar.setBackground(circulo);
 
-        LinearLayout.LayoutParams avatarParams = new LinearLayout.LayoutParams(dpToPx(46), dpToPx(46));
-        avatarParams.setMarginEnd(dpToPx(14));
+        LinearLayout.LayoutParams avatarParams =
+                new LinearLayout.LayoutParams(
+                        (int) getResources().getDimension(R.dimen.tamano_avatar_alumno),
+                        (int) getResources().getDimension(R.dimen.tamano_avatar_alumno)
+                );
+        avatarParams.setMarginEnd(
+                (int) getResources().getDimension(R.dimen.espacio_medioL)
+        );
         avatar.setLayoutParams(avatarParams);
 
         // datos de tarjeta almno
@@ -200,18 +217,27 @@ public class ThirdFragment extends Fragment {
         TextView tvNombre = new TextView(requireContext());
         tvNombre.setText(alumno.getNombre());
         tvNombre.setTextColor(ContextCompat.getColor(requireContext(), R.color.texto_oscuro));
-        tvNombre.setTextSize(15);
+        tvNombre.setTextSize(
+                TypedValue.COMPLEX_UNIT_PX,
+                getResources().getDimension(R.dimen.texto_normal_intermedio)
+        );
         tvNombre.setTypeface(null, Typeface.BOLD);
 
         TextView tvModalidad = new TextView(requireContext());
         tvModalidad.setText(alumno.getModalidad());
         tvModalidad.setTextColor(ContextCompat.getColor(requireContext(), R.color.texto_modalidad_alumno));
-        tvModalidad.setTextSize(13);
+        tvModalidad.setTextSize(
+                TypedValue.COMPLEX_UNIT_PX,
+                getResources().getDimension(R.dimen.texto_chip)
+        );
 
         TextView tvTelefono = new TextView(requireContext());
         tvTelefono.setText(alumno.getTelefono());
         tvTelefono.setTextColor(ContextCompat.getColor(requireContext(), R.color.texto_telefono_alumno));
-        tvTelefono.setTextSize(12);
+        tvTelefono.setTextSize(
+                TypedValue.COMPLEX_UNIT_PX,
+                getResources().getDimension(R.dimen.texto_chico)
+        );
 
         columnaDatos.addView(tvNombre);
         columnaDatos.addView(tvModalidad);
@@ -221,7 +247,10 @@ public class ThirdFragment extends Fragment {
         TextView tvFlecha = new TextView(requireContext());
         tvFlecha.setText(R.string.flecha_detalle_alumno);
         tvFlecha.setTextColor(ContextCompat.getColor(requireContext(), R.color.texto_atenuado));
-        tvFlecha.setTextSize(22);
+        tvFlecha.setTextSize(
+                TypedValue.COMPLEX_UNIT_PX,
+                getResources().getDimension(R.dimen.texto_flecha_detalle)
+        );
 
         fila.addView(avatar);
         fila.addView(columnaDatos);
@@ -247,10 +276,15 @@ public class ThirdFragment extends Fragment {
         View linea = new View(requireContext());
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
-                dpToPx(1)
+                (int) getResources().getDimension(R.dimen.grosor_borde_chico)
         );
-        params.setMarginStart(dpToPx(80));
-        params.setMarginEnd(dpToPx(20));
+        params.setMarginStart(
+                (int) getResources().getDimension(R.dimen.margen_inicio_separador_alumno)
+        );
+
+        params.setMarginEnd(
+                (int) getResources().getDimension(R.dimen.espacio_amplio)
+        );
         linea.setLayoutParams(params);
         linea.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.fondo_neutro));
         return linea;
@@ -266,7 +300,12 @@ public class ThirdFragment extends Fragment {
 
         LinearLayout layoutDialogo = new LinearLayout(requireContext());
         layoutDialogo.setOrientation(LinearLayout.VERTICAL);
-        layoutDialogo.setPadding(dpToPx(24), dpToPx(16), dpToPx(24), dpToPx(8));
+        layoutDialogo.setPadding(
+                (int) getResources().getDimension(R.dimen.espacio_grande),
+                (int) getResources().getDimension(R.dimen.espacio_base),
+                (int) getResources().getDimension(R.dimen.espacio_grande),
+                (int) getResources().getDimension(R.dimen.espacio_chico)
+        );
 
         final EditText inputNombre = new EditText(requireContext());
         inputNombre.setHint(R.string.hint_nombre_apellido);

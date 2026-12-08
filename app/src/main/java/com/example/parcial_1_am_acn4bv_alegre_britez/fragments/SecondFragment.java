@@ -39,6 +39,7 @@ import android.widget.AdapterView;
 import android.widget.Toast;
 
 import java.util.ArrayList;
+import android.util.TypedValue;
 
 public class SecondFragment extends Fragment {
     private Calendar fechaInicioVisible;
@@ -272,7 +273,11 @@ public class SecondFragment extends Fragment {
             LinearLayout.LayoutParams paramsFila =
                     new LinearLayout.LayoutParams(
                             LinearLayout.LayoutParams.MATCH_PARENT,
-                            dpToPx(hora == 20 ? 35 : 70)
+                            (int) getResources().getDimension(
+                                    hora == 20
+                                            ? R.dimen.alto_media_hora_agenda
+                                            : R.dimen.alto_hora_agenda
+                            )
                     );
 
             fila.setLayoutParams(paramsFila);
@@ -283,12 +288,15 @@ public class SecondFragment extends Fragment {
                     Locale.getDefault(), "%02d:00", hora
             ));
 
-            tvHora.setTextSize(12);
+            tvHora.setTextSize(
+                    TypedValue.COMPLEX_UNIT_PX,
+                    getResources().getDimension(R.dimen.texto_chico)
+            );
             tvHora.setTextColor(ContextCompat.getColor(requireContext(), R.color.gray));
 
             LinearLayout.LayoutParams paramsHora =
                     new LinearLayout.LayoutParams(
-                            dpToPx(58),
+                            (int) getResources().getDimension(R.dimen.ancho_columna_horarios),
                             LinearLayout.LayoutParams.WRAP_CONTENT
                     );
 
@@ -301,11 +309,12 @@ public class SecondFragment extends Fragment {
             LinearLayout.LayoutParams paramsLinea =
                     new LinearLayout.LayoutParams(
                             0,
-                            dpToPx(1),
+                            (int) getResources().getDimension(R.dimen.grosor_borde_chico),
                             1
                     );
 
-            paramsLinea.topMargin = dpToPx(8);
+            paramsLinea.topMargin = (int) getResources()
+                    .getDimension(R.dimen.espacio_chico);
 
             linea.setLayoutParams(paramsLinea);
             fila.addView(linea);
@@ -364,13 +373,21 @@ public class SecondFragment extends Fragment {
 
             int minutosDesdeInicio = (hora - 8) * 60 + minutos;
 
+            float altoHora = getResources()
+                    .getDimension(R.dimen.alto_hora_agenda);
+
+            float margenSuperior = getResources()
+                    .getDimension(R.dimen.espacio_chico);
+
             FrameLayout.LayoutParams params =
                     new FrameLayout.LayoutParams(
                             FrameLayout.LayoutParams.MATCH_PARENT,
-                            dpToPx(clase.getDuracion() * 70 / 60)
+                            (int) (clase.getDuracion() * altoHora / 60)
                     );
 
-            params.topMargin = dpToPx((minutosDesdeInicio * 70 / 60) + 8);
+            params.topMargin = (int) (
+                    minutosDesdeInicio * altoHora / 60 + margenSuperior
+            );
 
             tarjetaClase.setLayoutParams(params);
 

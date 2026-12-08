@@ -297,7 +297,7 @@
                     android:id="@+id/contenedorClases"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingStart="@dimen/espacio_grandeXXL" />
+                    android:paddingStart="@dimen/ancho_columna_horarios" />
 
             </FrameLayout>
 

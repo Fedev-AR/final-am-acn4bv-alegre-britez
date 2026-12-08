@@ -37,7 +37,12 @@ public class NuevoAlumnoDialog {
 
         LinearLayout layoutDialogo = new LinearLayout(context);
         layoutDialogo.setOrientation(LinearLayout.VERTICAL);
-        layoutDialogo.setPadding(24, 16, 24, 8);
+        layoutDialogo.setPadding(
+                (int) context.getResources().getDimension(R.dimen.espacio_grande),
+                (int) context.getResources().getDimension(R.dimen.espacio_base),
+                (int) context.getResources().getDimension(R.dimen.espacio_grande),
+                (int) context.getResources().getDimension(R.dimen.espacio_chico)
+        );
 
         final EditText inputNombre = new EditText(context);
         inputNombre.setHint(R.string.hint_nombre_apellido);

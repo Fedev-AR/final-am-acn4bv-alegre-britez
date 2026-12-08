@@ -5,8 +5,8 @@
     <solid android:color="@color/white" />
 
     <corners
-        android:topLeftRadius="24dp"
-        android:topRightRadius="24dp"
+        android:topLeftRadius="@dimen/radio_borde_medio"
+        android:topRightRadius="@dimen/radio_borde_medio"
         android:bottomLeftRadius="0dp"
         android:bottomRightRadius="0dp" />
 </shape>

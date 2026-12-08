@@ -90,7 +90,7 @@
                 <TextView
                     android:id="@+id/tvFechaClase"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="@dimen/espacio_grandeXL"
                     android:gravity="center"
                     android:text="@string/seleccionar"
                     android:textSize="@dimen/texto_normal"

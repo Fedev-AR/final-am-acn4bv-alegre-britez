@@ -5,8 +5,8 @@
     android:layout_height="match_parent"
     android:orientation="horizontal"
     android:gravity="center_vertical"
-    android:paddingStart="12dp"
-    android:paddingEnd="12dp"
+    android:paddingStart="@dimen/espacio_medio"
+    android:paddingEnd="@dimen/espacio_medio"
     android:background="@drawable/bg_tarjeta_clase">
 
     <LinearLayout

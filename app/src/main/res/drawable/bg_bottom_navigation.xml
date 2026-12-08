@@ -6,7 +6,7 @@
         </shape>
     </item>
 
-    <item android:top="2dp">
+    <item android:top="@dimen/grosor_borde_medio">
         <shape>
             <solid android:color="@color/white"/>
         </shape>

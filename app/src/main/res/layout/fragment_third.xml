@@ -68,7 +68,7 @@
         <TextView
             android:id="@+id/chipTodos"
             android:layout_width="wrap_content"
-            android:layout_height="@dimen/espacio_grandeM"
+            android:layout_height="@dimen/alto_chip"
             android:layout_marginEnd="@dimen/espacio_chico"
             android:background="@drawable/bg_chip_inactivo"
             android:gravity="center"
@@ -82,7 +82,7 @@
         <TextView
             android:id="@+id/chipIndividuales"
             android:layout_width="wrap_content"
-            android:layout_height="@dimen/espacio_grandeM"
+            android:layout_height="@dimen/alto_chip"
             android:layout_marginEnd="@dimen/espacio_chico"
             android:background="@drawable/bg_chip_inactivo"
             android:gravity="center"
@@ -95,7 +95,7 @@
         <TextView
             android:id="@+id/chipGrupales"
             android:layout_width="wrap_content"
-            android:layout_height="@dimen/espacio_grandeM"
+            android:layout_height="@dimen/alto_chip"
             android:background="@drawable/bg_chip_inactivo"
             android:gravity="center"
             android:paddingStart="@dimen/espacio_baseM"

@@ -5,9 +5,9 @@
     <solid android:color="@android:color/transparent" />
 
     <stroke
-        android:width="2dp"
+        android:width="@dimen/grosor_borde_medio"
         android:color="@color/primary" />
 
-    <corners android:radius="30dp" />
+    <corners android:radius="@dimen/radio_borde_grande" />
 
 </shape>
