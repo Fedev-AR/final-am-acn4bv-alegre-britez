@@ -155,7 +155,7 @@
                             android:layout_width="@dimen/espacio_grande"
                             android:layout_height="@dimen/espacio_grande"
                             android:src="@drawable/ic_people_24"
-                            android:contentDescription="@string/alumnos" />
+                            android:contentDescription="@string/nav_alumnos" />
 
                         <TextView
                             android:id="@+id/tvCantidadAlumnos"
@@ -173,7 +173,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/espacio_chico"
-                        android:text="@string/alumnos"
+                        android:text="@string/nav_alumnos"
                         android:textSize="@dimen/texto_chico" />
 
                 </LinearLayout>

@@ -92,7 +92,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
                     android:gravity="center"
-                    android:text="@string/seleccionar_fecha"
+                    android:text="@string/seleccionar"
                     android:textSize="@dimen/texto_normal"
                     android:textColor="@color/form_text"
                     android:background="@drawable/bg_selector_modal"

@@ -56,7 +56,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/espacio_minimo"
             android:textColor="@color/secondary_text"
-            android:textSize="@dimen/texto_normal" />
+            android:textSize="@dimen/texto_chico" />
 
     </LinearLayout>
 

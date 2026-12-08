@@ -2,21 +2,21 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/inicio"
-        android:title="Inicio"
+        android:title="@string/nav_inicio"
         android:icon="@drawable/ic_inicio_24" />
 
     <item
         android:id="@+id/agenda"
-        android:title="Agenda"
+        android:title="@string/nav_agenda"
         android:icon="@drawable/ic_agenda_24" />
 
     <item
         android:id="@+id/alumnos"
-        android:title="Alumnos"
+        android:title="@string/nav_alumnos"
         android:icon="@drawable/ic_alumnos_24" />
 
     <item
         android:id="@+id/ingresos"
-        android:title="Ingresos"
+        android:title="@string/nav_ingresos"
         android:icon="@drawable/ic_ingresos_24" />
 </menu>

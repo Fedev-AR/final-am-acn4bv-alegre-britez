@@ -166,8 +166,13 @@ public class SecondFragment extends Fragment {
         };
 
         String[] nombresSemana = {
-                "Dom", "Lun", "Mar", "Mié",
-                "Jue", "Vie", "Sáb"
+                getString(R.string.dia_dom),
+                getString(R.string.dia_lun),
+                getString(R.string.dia_mar),
+                getString(R.string.dia_mie),
+                getString(R.string.dia_jue),
+                getString(R.string.dia_vie),
+                getString(R.string.dia_sab)
         };
 
         Calendar semana = (Calendar) fechaInicioVisible.clone();
@@ -342,8 +347,15 @@ public class SecondFragment extends Fragment {
             TextView tvCancha = tarjetaClase.findViewById(R.id.tvCanchaClase);
 
             tvAlumno.setText(clase.getAlumno());
-            tvTipo.setText("Clase " + clase.getTipoClase().toLowerCase());
-            tvDuracion.setText(clase.getDuracion() + " min");
+            tvTipo.setText(getString(
+                    R.string.formato_tipo_clase,
+                    clase.getTipoClase().toLowerCase()
+            ));
+
+            tvDuracion.setText(getString(
+                    R.string.formato_duracion_clase,
+                    clase.getDuracion()
+            ));
             tvCancha.setText(clase.getCancha());
 
             String[] partesHora = clase.getHora().split(":");
@@ -409,7 +421,7 @@ public class SecondFragment extends Fragment {
 
         ArrayList<String> nombresAlumnos = new ArrayList<>();
 
-        nombresAlumnos.add("Seleccionar");
+        nombresAlumnos.add(getString(R.string.seleccionar));
 
         for (Alumno alumno : alumnosViewModel.getAlumnos().getValue()) {
             nombresAlumnos.add(alumno.getNombre());
@@ -418,7 +430,7 @@ public class SecondFragment extends Fragment {
         String[] alumnos = nombresAlumnos.toArray(new String[0]);
 
         String[] horarios = {
-                "Seleccionar",
+                getString(R.string.seleccionar),
                 "08:00", "08:30", "09:00", "09:30",
                 "10:00", "10:30", "11:00", "11:30",
                 "12:00", "12:30", "13:00", "13:30",
@@ -428,25 +440,25 @@ public class SecondFragment extends Fragment {
         };
 
         String[] duraciones = {
-                "Seleccionar",
-                "30 minutos",
-                "60 minutos",
-                "90 minutos",
-                "120 minutos"
+                getString(R.string.seleccionar),
+                getString(R.string.duracion_30),
+                getString(R.string.duracion_60),
+                getString(R.string.duracion_90),
+                getString(R.string.duracion_120)
         };
 
         String[] tiposClase = {
-                "Seleccionar",
-                "Individual",
-                "Grupal"
+                getString(R.string.seleccionar),
+                getString(R.string.tipo_individual),
+                getString(R.string.tipo_grupal)
         };
 
         String[] canchas = {
-                "Seleccionar",
-                "Cancha 1",
-                "Cancha 2",
-                "Cancha 3",
-                "Cancha 4"
+                getString(R.string.seleccionar),
+                getString(R.string.cancha_1),
+                getString(R.string.cancha_2),
+                getString(R.string.cancha_3),
+                getString(R.string.cancha_4)
         };
 
         configurarSpinner(spAlumno, alumnos);
@@ -464,7 +476,7 @@ public class SecondFragment extends Fragment {
                 new Locale("es", "AR")
         );
 
-        tvFechaClase.setText("Seleccionar");
+        tvFechaClase.setText(R.string.seleccionar);
         tvFechaClase.setTextColor(Color.GRAY);
         tvFechaClase.setBackgroundResource(R.drawable.bg_selector_modal);
 
@@ -505,42 +517,42 @@ public class SecondFragment extends Fragment {
 
             if (spAlumno.getSelectedItemPosition() == 0) {
                 Toast.makeText(requireContext(),
-                        "Seleccioná un alumno",
+                        R.string.error_seleccionar_alumno,
                         Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            if (tvFechaClase.getText().toString().equals("Seleccionar")) {
+            if (tvFechaClase.getText().toString().equals(getString(R.string.seleccionar))) {
                 Toast.makeText(requireContext(),
-                        "Seleccioná una fecha",
+                        R.string.error_seleccionar_fecha,
                         Toast.LENGTH_SHORT).show();
                 return;
             }
 
             if (spHora.getSelectedItemPosition() == 0) {
                 Toast.makeText(requireContext(),
-                        "Seleccioná una hora",
+                       R.string.error_seleccionar_hora,
                         Toast.LENGTH_SHORT).show();
                 return;
             }
 
             if (spDuracion.getSelectedItemPosition() == 0) {
                 Toast.makeText(requireContext(),
-                        "Seleccioná una duración",
+                        R.string.error_seleccionar_duracion,
                         Toast.LENGTH_SHORT).show();
                 return;
             }
 
             if (spTipoClase.getSelectedItemPosition() == 0) {
                 Toast.makeText(requireContext(),
-                        "Seleccioná un tipo de clase",
+                        R.string.error_seleccionar_tipo_clase,
                         Toast.LENGTH_SHORT).show();
                 return;
             }
 
             if (spCancha.getSelectedItemPosition() == 0) {
                 Toast.makeText(requireContext(),
-                        "Seleccioná una cancha",
+                        R.string.error_seleccionar_cancha,
                         Toast.LENGTH_SHORT).show();
                 return;
             }
@@ -568,7 +580,7 @@ public class SecondFragment extends Fragment {
 
                 Toast.makeText(
                         requireContext(),
-                        "La clase no puede finalizar después de las 20:00",
+                        R.string.error_horario_limite,
                         Toast.LENGTH_SHORT
                 ).show();
 
@@ -579,7 +591,7 @@ public class SecondFragment extends Fragment {
 
                 Toast.makeText(
                         requireContext(),
-                        "Ya tenés una clase programada en ese horario",
+                        R.string.error_superposicion_clase,
                         Toast.LENGTH_SHORT
                 ).show();
 
@@ -594,7 +606,7 @@ public class SecondFragment extends Fragment {
 
             Toast.makeText(
                     requireContext(),
-                    "Clase creada: " + nuevaClase.getAlumno(),
+                    getString(R.string.clase_creada, nuevaClase.getAlumno()),
                     Toast.LENGTH_SHORT
             ).show();
         });

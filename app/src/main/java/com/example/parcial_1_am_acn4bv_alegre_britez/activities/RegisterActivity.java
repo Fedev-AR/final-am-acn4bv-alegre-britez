@@ -56,12 +56,12 @@ public class RegisterActivity extends AppCompatActivity {
         String password = passwordTextView.getText().toString().trim();
 
         if (email.isEmpty() || password.isEmpty()) {
-            Toast.makeText(this, "¡Debe ingresar email y contraseña!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.error_credenciales_vacias, Toast.LENGTH_SHORT).show();
             return;
         }
         // valida logitud de passw
         if (password.length() < 6) {
-            passwordTextView.setError("La contraseña debe tener al menos 6 caracteres");
+            passwordTextView.setError(getString(R.string.error_password_longitud));
             passwordTextView.requestFocus();
             return;
         }
@@ -71,12 +71,12 @@ public class RegisterActivity extends AppCompatActivity {
                     @Override
                     public void onComplete(@NonNull Task<AuthResult> task) {
                         if (task.isSuccessful()) {
-                            Toast.makeText(RegisterActivity.this, "¡El registro se ha realizado correctamente!", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(RegisterActivity.this, R.string.registro_exitoso, Toast.LENGTH_SHORT).show();
                             startActivity(new Intent(RegisterActivity.this, LoginActivity.class));
                             finish();
                         } else {
-                            String errorMsg = task.getException() != null ? task.getException().getMessage() : "Error desconocido";
-                            Toast.makeText(RegisterActivity.this, "Error al registrarse: " + errorMsg, Toast.LENGTH_LONG).show();
+                            String errorMsg = task.getException() != null ? task.getException().getMessage() : getString(R.string.error_desconocido);
+                            Toast.makeText(RegisterActivity.this, getString(R.string.error_registro, errorMsg), Toast.LENGTH_LONG).show();
                         }
                     }
                 });

@@ -1,5 +1,7 @@
 package com.example.parcial_1_am_acn4bv_alegre_britez.dialogs;
 
+import com.example.parcial_1_am_acn4bv_alegre_britez.R;
+
 import android.app.AlertDialog;
 import android.content.Context;
 import android.widget.ArrayAdapter;
@@ -36,23 +38,26 @@ public class NuevoAlumnoDialog {
 
     public void mostrar() {
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
-        builder.setTitle("Nuevo Alumno");
+        builder.setTitle(R.string.modal_nuevo_alumno_titulo);
 
         LinearLayout layoutDialogo = new LinearLayout(context);
         layoutDialogo.setOrientation(LinearLayout.VERTICAL);
         layoutDialogo.setPadding(24, 16, 24, 8);
 
         final EditText inputNombre = new EditText(context);
-        inputNombre.setHint("Nombre y apellido (ej. Juan Pérez)");
+        inputNombre.setHint(R.string.hint_nombre_apellido);
         layoutDialogo.addView(inputNombre);
 
         final EditText inputTelefono = new EditText(context);
-        inputTelefono.setHint("Teléfono (ej. 11 4455-6677)");
+        inputTelefono.setHint(R.string.hint_telefono_alumno);
         layoutDialogo.addView(inputTelefono);
 
         final Spinner spinnerModalidad = new Spinner(context);
 
-        String[] opciones = {"Individual", "Grupal"};
+        String[] opciones = {
+                context.getString(R.string.tipo_individual),
+                context.getString(R.string.tipo_grupal)
+        };
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 context,
@@ -65,9 +70,8 @@ public class NuevoAlumnoDialog {
 
         builder.setView(layoutDialogo);
 
-        builder.setPositiveButton("Guardar", null);
-
-        builder.setNegativeButton("Cancelar", null);
+        builder.setPositiveButton(R.string.guardar, null);
+        builder.setNegativeButton(R.string.cancelar, null);
         AlertDialog dialog = builder.create();
 
         dialog.setOnShowListener(v -> {
@@ -77,7 +81,7 @@ public class NuevoAlumnoDialog {
                 String nombre = inputNombre.getText().toString().trim();
 
                 if (nombre.isEmpty()) {
-                    inputNombre.setError("El nombre es obligatorio");
+                    inputNombre.setError(context.getString(R.string.error_nombre_obligatorio));
                     return;
                 }
 
@@ -85,7 +89,7 @@ public class NuevoAlumnoDialog {
                 String modalidad = spinnerModalidad.getSelectedItem().toString();
 
                 if (telefono.isEmpty()) {
-                    telefono = "Sin teléfono";
+                    telefono = context.getString(R.string.sin_telefono);
                 }
 
                 int cantidadAlumnos = alumnosViewModel.getAlumnos().getValue().size();
@@ -101,7 +105,7 @@ public class NuevoAlumnoDialog {
 
                 Toast.makeText(
                         context,
-                        "Alumno agregado correctamente",
+                        R.string.alumno_agregado_correctamente,
                         Toast.LENGTH_SHORT
                 ).show();
 

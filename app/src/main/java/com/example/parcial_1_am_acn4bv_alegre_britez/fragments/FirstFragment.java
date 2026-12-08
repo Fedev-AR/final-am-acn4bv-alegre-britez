@@ -42,7 +42,7 @@ public class FirstFragment extends Fragment {
         TextView tvSaludo = view.findViewById(R.id.tvSaludo);
         TextView tvFechaResumen = view.findViewById(R.id.tvFechaResumen);
 
-        tvSaludo.setText("¡Bienvenido!");
+        tvSaludo.setText(R.string.bienvenida);
 
         Calendar calendario = Calendar.getInstance();
 
@@ -255,7 +255,12 @@ public class FirstFragment extends Fragment {
             ivFlecha.setVisibility(View.VISIBLE);
 
             tvNombre.setText(proximaClase.getAlumno());
-            tvTipo.setText("Clase " + proximaClase.getTipoClase().toLowerCase(Locale.getDefault()));
+            tvTipo.setText(
+                    getString(
+                            R.string.formato_tipo_clase,
+                            proximaClase.getTipoClase().toLowerCase(Locale.getDefault())
+                    )
+            );
             tvCancha.setText(proximaClase.getCancha());
 
             String horaInicio = proximaClase.getHora();
@@ -289,13 +294,13 @@ public class FirstFragment extends Fragment {
 
                 String horaFin = formatoHora.format(calendario.getTime());
 
-                tvHorario.setText(horaInicio + " - " + horaFin);
+                tvHorario.setText(getString(R.string.formato_rango_horario, horaInicio, horaFin));
             } catch (ParseException e) {
                 Log.e("FirstFragment", "Error al calcular horario", e);
                 tvHorario.setText("");
             }
         } else {
-            tvNombre.setText("Sin próximas clases");
+            tvNombre.setText(R.string.sin_proximas_clases);
             tvTipo.setText("");
             tvHorario.setText("");
             tvCancha.setText("");

@@ -59,7 +59,7 @@ public class LoginActivity extends AppCompatActivity {
         String password = passwordTextView.getText().toString().trim();
 
         if (email.isEmpty() || password.isEmpty()) {
-            Toast.makeText(this, "¡Debe ingresar email y contraseña!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.error_credenciales_vacias, Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -68,11 +68,11 @@ public class LoginActivity extends AppCompatActivity {
                     @Override
                     public void onComplete(@NonNull Task<AuthResult> task) {
                         if (task.isSuccessful()) {
-                            Toast.makeText(LoginActivity.this, "¡Inicio de sesión realizado con éxito!", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(LoginActivity.this, R.string.login_exitoso, Toast.LENGTH_SHORT).show();
                             startActivity(new Intent(LoginActivity.this, MainActivity.class));
                             finish();
                         } else {
-                            Toast.makeText(LoginActivity.this, "¡Error al iniciar sesión! Intentelo de nuevo más tarde.", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(LoginActivity.this, R.string.error_login, Toast.LENGTH_SHORT).show();
                         }
                     }
                 });

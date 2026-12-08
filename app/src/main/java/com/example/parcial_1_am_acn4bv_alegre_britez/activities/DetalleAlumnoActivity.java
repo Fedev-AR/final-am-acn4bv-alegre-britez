@@ -65,14 +65,14 @@ public class DetalleAlumnoActivity extends AppCompatActivity {
                     );
 
                 } else {
-                    tvContenidoApi.setText("Error al obtener contenido");
+                    tvContenidoApi.setText(R.string.error_obtener_contenido);
                 }
             }
 
             @Override
             public void onFailure(Call<Post> call, Throwable t) {
 
-                tvContenidoApi.setText("Error de conexión");
+                tvContenidoApi.setText(R.string.error_conexion);
                 Log.e("RETROFIT", "Error al consultar la API", t);
             }
         });

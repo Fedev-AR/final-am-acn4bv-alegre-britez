@@ -217,7 +217,7 @@ public class ThirdFragment extends Fragment {
 
         // 3. Flecha indicadora derecha
         TextView tvFlecha = new TextView(requireContext());
-        tvFlecha.setText("›");
+        tvFlecha.setText(R.string.flecha_detalle_alumno);
         tvFlecha.setTextColor(Color.parseColor("#9CA3AF"));
         tvFlecha.setTextSize(22);
 
@@ -260,39 +260,42 @@ public class ThirdFragment extends Fragment {
      */
     private void mostrarDialogoNuevoAlumno() {
         AlertDialog.Builder builder = new AlertDialog.Builder(requireContext());
-        builder.setTitle("Nuevo Alumno");
+        builder.setTitle(R.string.modal_nuevo_alumno_titulo);
 
         LinearLayout layoutDialogo = new LinearLayout(requireContext());
         layoutDialogo.setOrientation(LinearLayout.VERTICAL);
         layoutDialogo.setPadding(dpToPx(24), dpToPx(16), dpToPx(24), dpToPx(8));
 
         final EditText inputNombre = new EditText(requireContext());
-        inputNombre.setHint("Nombre y apellido (ej. Juan Pérez)");
+        inputNombre.setHint(R.string.hint_nombre_apellido);
         layoutDialogo.addView(inputNombre);
 
         final EditText inputTelefono = new EditText(requireContext());
-        inputTelefono.setHint("Teléfono (ej. 11 4455-6677)");
+        inputTelefono.setHint(R.string.hint_telefono_alumno);
         layoutDialogo.addView(inputTelefono);
 
         final Spinner spinnerModalidad = new Spinner(requireContext());
-        String[] opciones = {"Individual", "Grupal"};
+        String[] opciones = {
+                getString(R.string.tipo_individual),
+                getString(R.string.tipo_grupal)
+        };
         ArrayAdapter<String> adapter = new ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_dropdown_item, opciones);
         spinnerModalidad.setAdapter(adapter);
         layoutDialogo.addView(spinnerModalidad);
 
         builder.setView(layoutDialogo);
 
-        builder.setPositiveButton("Guardar", (dialog, which) -> {
+        builder.setPositiveButton(R.string.guardar, (dialog, which) -> {
             String nombre = inputNombre.getText().toString().trim();
             String telefono = inputTelefono.getText().toString().trim();
             String modalidad = spinnerModalidad.getSelectedItem().toString();
 
             if (nombre.isEmpty()) {
-                Toast.makeText(requireContext(), "El nombre es obligatorio", Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), R.string.error_nombre_obligatorio, Toast.LENGTH_SHORT).show();
                 return;
             }
             if (telefono.isEmpty()) {
-                telefono = "Sin teléfono";
+                telefono = getString(R.string.sin_telefono);
             }
 
             //color aleatorio de la paleta
@@ -300,10 +303,10 @@ public class ThirdFragment extends Fragment {
             alumnosViewModel.agregarAlumno(new Alumno(nombre, modalidad, telefono, color));
 
             renderizarListaAlumnos();
-            Toast.makeText(requireContext(), "Alumno agregado correctamente", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), R.string.alumno_agregado_correctamente, Toast.LENGTH_SHORT).show();
         });
 
-        builder.setNegativeButton("Cancelar", null);
+        builder.setNegativeButton(R.string.cancelar, null);
         builder.show();
     }
 
