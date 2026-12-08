@@ -19,14 +19,7 @@ import com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.AlumnosViewModel
 public class NuevoAlumnoDialog {
     private final Context context;
     private final AlumnosViewModel alumnosViewModel;
-    private final String[] paletaColores = {
-            "#4DD0E1",
-            "#FFD54F",
-            "#FF8A80",
-            "#81D4FA",
-            "#7986CB",
-            "#81C784"
-    };
+    private final String[] paletaColores;
     private final Runnable onAlumnoGuardado;
 
     public NuevoAlumnoDialog(FragmentActivity activity, Runnable onAlumnoGuardado) {
@@ -34,6 +27,8 @@ public class NuevoAlumnoDialog {
         this.alumnosViewModel = new ViewModelProvider(activity)
                 .get(AlumnosViewModel.class);
         this.onAlumnoGuardado = onAlumnoGuardado;
+        this.paletaColores = context.getResources()
+                .getStringArray(R.array.paleta_colores_avatar);
     }
 
     public void mostrar() {

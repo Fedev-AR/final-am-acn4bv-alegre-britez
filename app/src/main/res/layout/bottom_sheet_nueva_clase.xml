@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:fillViewport="true"
-    android:background="#FFFFFF">
+    android:background="@color/white">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -20,7 +20,7 @@
             android:layout_width="@dimen/espacio_grandeM"
             android:layout_height="@dimen/espacio_minimo"
             android:layout_gravity="center_horizontal"
-            android:background="#C6C6C6"/>
+            android:background="@color/indicador_modal"/>
 
         <!-- Encabezado -->
         <LinearLayout
@@ -56,7 +56,7 @@
             android:layout_height="wrap_content"
             android:text="@string/alumno"
             android:textSize="@dimen/texto_normal"
-            android:textColor="@color/form_text"
+            android:textColor="@color/black"
             android:layout_marginBottom="@dimen/espacio_chicoXS"/>
 
         <Spinner
@@ -84,7 +84,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/fecha"
                     android:textSize="@dimen/texto_normal"
-                    android:textColor="@color/form_text"
+                    android:textColor="@color/black"
                     android:layout_marginBottom="@dimen/espacio_chico"/>
 
                 <TextView
@@ -94,7 +94,7 @@
                     android:gravity="center"
                     android:text="@string/seleccionar"
                     android:textSize="@dimen/texto_normal"
-                    android:textColor="@color/form_text"
+                    android:textColor="@color/black"
                     android:background="@drawable/bg_selector_modal"
                     android:clickable="true"
                     android:focusable="true"/>
@@ -112,7 +112,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/hora"
                     android:textSize="@dimen/texto_normal"
-                    android:textColor="@color/form_text"
+                    android:textColor="@color/black"
                     android:layout_marginBottom="@dimen/espacio_chico" />
 
                 <Spinner
@@ -142,7 +142,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/duracion"
                     android:textSize="@dimen/texto_normal"
-                    android:textColor="@color/form_text"
+                    android:textColor="@color/black"
                     android:layout_marginBottom="@dimen/espacio_chico"/>
 
                 <Spinner
@@ -164,7 +164,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/tipo_clase"
                     android:textSize="@dimen/texto_normal"
-                    android:textColor="@color/form_text"
+                    android:textColor="@color/black"
                     android:layout_marginBottom="@dimen/espacio_chico"/>
 
                 <Spinner
@@ -183,7 +183,7 @@
             android:layout_marginBottom="@dimen/espacio_chico"
             android:text="@string/cancha"
             android:textSize="@dimen/texto_normal"
-            android:textColor="@color/form_text"/>
+            android:textColor="@color/black"/>
 
         <Spinner
             android:id="@+id/spCancha"
@@ -213,7 +213,7 @@
             android:text="@string/cancelar"
             android:textAllCaps="false"
             android:textSize="@dimen/texto_normal"
-            android:textColor="@color/form_text"
+            android:textColor="@color/black"
             android:backgroundTint="@color/form_cancelar"/>
 
     </LinearLayout>

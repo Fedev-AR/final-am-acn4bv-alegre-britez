@@ -16,7 +16,6 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Locale;
 
-import android.graphics.Color;
 import android.widget.LinearLayout;
 import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
@@ -203,8 +202,8 @@ public class SecondFragment extends Fragment {
                         R.drawable.bg_dia_seleccionado
                 );
 
-                numero.setTextColor(Color.WHITE);
-                nombre.setTextColor(Color.WHITE);
+                numero.setTextColor(ContextCompat.getColor(requireContext(), R.color.white));
+                nombre.setTextColor(ContextCompat.getColor(requireContext(), R.color.white));
             } else {
                 dia.setBackground(null);
 
@@ -285,7 +284,7 @@ public class SecondFragment extends Fragment {
             ));
 
             tvHora.setTextSize(12);
-            tvHora.setTextColor(Color.GRAY);
+            tvHora.setTextColor(ContextCompat.getColor(requireContext(), R.color.gray));
 
             LinearLayout.LayoutParams paramsHora =
                     new LinearLayout.LayoutParams(
@@ -297,7 +296,7 @@ public class SecondFragment extends Fragment {
             fila.addView(tvHora);
 
             View linea = new View(requireContext());
-            linea.setBackgroundColor(Color.LTGRAY);
+            linea.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.light_gray));
 
             LinearLayout.LayoutParams paramsLinea =
                     new LinearLayout.LayoutParams(
@@ -477,7 +476,7 @@ public class SecondFragment extends Fragment {
         );
 
         tvFechaClase.setText(R.string.seleccionar);
-        tvFechaClase.setTextColor(Color.GRAY);
+        tvFechaClase.setTextColor(ContextCompat.getColor(requireContext(), R.color.gray));
         tvFechaClase.setBackgroundResource(R.drawable.bg_selector_modal);
 
         tvFechaClase.setOnClickListener(v -> {
@@ -493,7 +492,7 @@ public class SecondFragment extends Fragment {
                         );
 
                         // Cambiar apariencia al seleccionar fecha
-                        tvFechaClase.setTextColor(Color.BLACK);
+                        tvFechaClase.setTextColor(ContextCompat.getColor(requireContext(), R.color.black));
 
                         tvFechaClase.setBackgroundResource(
                                 R.drawable.bg_selector_seleccionado
@@ -656,13 +655,13 @@ public class SecondFragment extends Fragment {
                             spinner.setBackgroundResource(
                                     R.drawable.bg_selector_modal
                             );
-                            texto.setTextColor(Color.GRAY);
+                            texto.setTextColor(ContextCompat.getColor(requireContext(), R.color.gray));
 
                         } else {
                             spinner.setBackgroundResource(
                                     R.drawable.bg_selector_seleccionado
                             );
-                            texto.setTextColor(Color.BLACK);
+                            texto.setTextColor(ContextCompat.getColor(requireContext(), R.color.black));
                         }
                     }
 

@@ -1,31 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- COLORES BASE -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="gray">#888888</color>
+    <color name="light_gray">#CCCCCC</color>
+
+    <!-- IDENTIDAD VISUAL -->
     <color name="primary">#44BA64</color>
     <color name="primary_variant">#E6F5EA</color>
+
+    <!-- COLORES DE TEXTO -->
     <color name="primary_text">#0F172A</color>
     <color name="secondary_text">#64748B</color>
-    <color name="form_text">#000000</color>
-    <color name="divider">#E1E1E1</color>
+
+    <!-- NAVEGACIÓN PRINCIPAL -->
     <color name="nav_activo">#333333</color>
     <color name="nav_inactivo">#9E9E9E</color>
+
+    <!-- COMPONENTES GENERALES -->
+    <color name="divider">#E1E1E1</color>
+    <color name="icono">#969696</color>
+    <color name="bg_button_add">#40B963</color>
+    <color name="borde_tarjeta">#E8E8E8</color>
+
+    <!-- FORMULARIOS Y MODALES -->
     <color name="barra_modal">#BDBDBD</color>
     <color name="cancelar">#F0F0F0</color>
     <color name="selector">#616161</color>
-    <color name="backgroud_modal">#66000000</color>
-    <color name="icono">#969696</color>
+    <color name="fondo_modal">#66000000</color>
+    <color name="form_cancelar">#EEEEEE</color>
+    <color name="indicador_modal">#C6C6C6</color>
+    <color name="borde_campo_modal">#DDDDDD</color>
+    <color name="fondo_selector_modal">#F3F3F3</color>
+    <color name="borde_selector_modal">#E0E0E0</color>
+
+    <!-- PANTALLA DE INICIO -->
     <color name="proxima_clase">#E7F6ED</color>
+
+    <!-- ACCESOS RÁPIDOS - FONDOS -->
     <color name="nueva_clase">#EAF7F8</color>
     <color name="agregar_alumno">#E8F2FF</color>
     <color name="ver_ingresos">#FFF6E6</color>
-    <color name="bg_button_add">#40B963</color>
     <color name="mis_alumnos">#F2ECFA</color>
+
+    <!-- ACCESOS RÁPIDOS - ACENTOS -->
     <color name="acceso_nueva_clase">#099875</color>
     <color name="acceso_agregar_alumno">#2379E8</color>
     <color name="acceso_ver_ingresos">#F5A000</color>
     <color name="acceso_mis_alumnos">#8955C6</color>
-    <color name="hint_buscador">#9CA3AF</color>
-    <color name="form_cancelar">#EEEEEE</color>
-    <color name="texto_buscador">#111827</color>
+
+    <!-- BUSCADOR -->
+    <color name="texto_atenuado">#9CA3AF</color>
+    <color name="texto_oscuro">#111827</color>
+    <color name="fondo_neutro">#F3F4F6</color>
+
+    <!-- FILTROS DE ALUMNOS -->
+    <color name="fondo_chip_activo">#1E8E5A</color>
+    <color name="texto_chip_inactivo">#4B5563</color>
+
+    <!-- LISTADO DE ALUMNOS -->
+    <color name="texto_modalidad_alumno">#374151</color>
+    <color name="texto_telefono_alumno">#6B7280</color>
+
+    <!-- PALETA DE AVATARES -->
+    <string-array name="paleta_colores_avatar">
+        <item>#4DD0E1</item>
+        <item>#FFD54F</item>
+        <item>#FF8A80</item>
+        <item>#81D4FA</item>
+        <item>#7986CB</item>
+        <item>#81C784</item>
+    </string-array>
+
 </resources>

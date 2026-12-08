@@ -19,6 +19,7 @@ import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.core.content.ContextCompat;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -42,9 +43,7 @@ public class ThirdFragment extends Fragment {
     private AlumnosViewModel alumnosViewModel;
     private String filtroModalidadActual = "Todos";
     private String textoBusquedaActual = "";
-
-    // colores  para las iniciales
-    private final String[] paletaColores = {"#4DD0E1", "#FFD54F", "#FF8A80", "#81D4FA", "#7986CB", "#81C784"};
+    private String[] paletaColores;
 
     @Nullable
     @Override
@@ -53,6 +52,8 @@ public class ThirdFragment extends Fragment {
                              @Nullable Bundle savedInstanceState) {
 
         View view = inflater.inflate(R.layout.fragment_third, container, false);
+
+        paletaColores = getResources().getStringArray(R.array.paleta_colores_avatar);
 
         // OK
         alumnosViewModel = new ViewModelProvider(requireActivity()).get(AlumnosViewModel.class);
@@ -131,14 +132,15 @@ public class ThirdFragment extends Fragment {
         fondo.setCornerRadius(dpToPx(20));
 
         if (activo) {
-            fondo.setColor(Color.parseColor("#1E8E5A"));
-            chip.setTextColor(Color.WHITE);
+            fondo.setColor(ContextCompat.getColor(requireContext(), R.color.fondo_chip_activo));
+            chip.setTextColor(ContextCompat.getColor(requireContext(), R.color.white));
             chip.setTypeface(null, Typeface.BOLD);
         } else {
-            fondo.setColor(Color.parseColor("#F3F4F6")); //
-            chip.setTextColor(Color.parseColor("#4B5563"));
+            fondo.setColor(ContextCompat.getColor(requireContext(), R.color.fondo_neutro));
+            chip.setTextColor(ContextCompat.getColor(requireContext(), R.color.texto_chip_inactivo));
             chip.setTypeface(null, Typeface.NORMAL);
         }
+
         chip.setBackground(fondo);
     }
 
@@ -175,7 +177,7 @@ public class ThirdFragment extends Fragment {
        //avatar
         TextView avatar = new TextView(requireContext());
         avatar.setText(obtenerIniciales(alumno.getNombre()));
-        avatar.setTextColor(Color.WHITE);
+        avatar.setTextColor(ContextCompat.getColor(requireContext(), R.color.white));
         avatar.setTextSize(15);
         avatar.setTypeface(null, Typeface.BOLD);
         avatar.setGravity(Gravity.CENTER);
@@ -197,18 +199,18 @@ public class ThirdFragment extends Fragment {
 
         TextView tvNombre = new TextView(requireContext());
         tvNombre.setText(alumno.getNombre());
-        tvNombre.setTextColor(Color.parseColor("#111827"));
+        tvNombre.setTextColor(ContextCompat.getColor(requireContext(), R.color.texto_oscuro));
         tvNombre.setTextSize(15);
         tvNombre.setTypeface(null, Typeface.BOLD);
 
         TextView tvModalidad = new TextView(requireContext());
         tvModalidad.setText(alumno.getModalidad());
-        tvModalidad.setTextColor(Color.parseColor("#374151"));
+        tvModalidad.setTextColor(ContextCompat.getColor(requireContext(), R.color.texto_modalidad_alumno));
         tvModalidad.setTextSize(13);
 
         TextView tvTelefono = new TextView(requireContext());
         tvTelefono.setText(alumno.getTelefono());
-        tvTelefono.setTextColor(Color.parseColor("#6B7280"));
+        tvTelefono.setTextColor(ContextCompat.getColor(requireContext(), R.color.texto_telefono_alumno));
         tvTelefono.setTextSize(12);
 
         columnaDatos.addView(tvNombre);
@@ -218,7 +220,7 @@ public class ThirdFragment extends Fragment {
         // 3. Flecha indicadora derecha
         TextView tvFlecha = new TextView(requireContext());
         tvFlecha.setText(R.string.flecha_detalle_alumno);
-        tvFlecha.setTextColor(Color.parseColor("#9CA3AF"));
+        tvFlecha.setTextColor(ContextCompat.getColor(requireContext(), R.color.texto_atenuado));
         tvFlecha.setTextSize(22);
 
         fila.addView(avatar);
@@ -250,7 +252,7 @@ public class ThirdFragment extends Fragment {
         params.setMarginStart(dpToPx(80));
         params.setMarginEnd(dpToPx(20));
         linea.setLayoutParams(params);
-        linea.setBackgroundColor(Color.parseColor("#F3F4F6"));
+        linea.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.fondo_neutro));
         return linea;
     }
 

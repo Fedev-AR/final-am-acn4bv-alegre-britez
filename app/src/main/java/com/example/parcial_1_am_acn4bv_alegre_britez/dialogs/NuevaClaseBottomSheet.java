@@ -8,13 +8,13 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
 import java.util.ArrayList;
 import android.widget.Spinner;
 import android.widget.ArrayAdapter;
 import android.widget.AdapterView;
 import android.widget.TextView;
-import android.graphics.Color;
 import android.app.DatePickerDialog;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -108,7 +108,7 @@ public class NuevaClaseBottomSheet extends BottomSheetDialogFragment {
         );
 
         tvFechaClase.setText(R.string.seleccionar);
-        tvFechaClase.setTextColor(Color.GRAY);
+        tvFechaClase.setTextColor(ContextCompat.getColor(requireContext(), R.color.gray));
         tvFechaClase.setBackgroundResource(R.drawable.bg_selector_modal);
 
         tvFechaClase.setOnClickListener(v -> {
@@ -123,7 +123,7 @@ public class NuevaClaseBottomSheet extends BottomSheetDialogFragment {
                                 formatoFechaClase.format(fechaClase.getTime())
                         );
 
-                        tvFechaClase.setTextColor(Color.BLACK);
+                        tvFechaClase.setTextColor(ContextCompat.getColor(requireContext(), R.color.black));
 
                         tvFechaClase.setBackgroundResource(
                                 R.drawable.bg_selector_seleccionado
@@ -283,13 +283,13 @@ public class NuevaClaseBottomSheet extends BottomSheetDialogFragment {
                             spinner.setBackgroundResource(
                                     R.drawable.bg_selector_modal
                             );
-                            texto.setTextColor(Color.GRAY);
+                            texto.setTextColor(ContextCompat.getColor(requireContext(), R.color.gray));
 
                         } else {
                             spinner.setBackgroundResource(
                                     R.drawable.bg_selector_seleccionado
                             );
-                            texto.setTextColor(Color.BLACK);
+                            texto.setTextColor(ContextCompat.getColor(requireContext(), R.color.black));
                         }
                     }
 
