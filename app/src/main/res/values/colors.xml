@@ -15,10 +15,6 @@
     <color name="primary_text">#0F172A</color>
     <color name="secondary_text">#64748B</color>
 
-    <!-- NAVEGACIÓN PRINCIPAL -->
-    <color name="nav_activo">#333333</color>
-    <color name="nav_inactivo">#9E9E9E</color>
-
     <!-- COMPONENTES GENERALES -->
     <color name="divider">#E1E1E1</color>
     <color name="icono">#969696</color>
@@ -26,13 +22,8 @@
     <color name="borde_tarjeta">#E8E8E8</color>
 
     <!-- FORMULARIOS Y MODALES -->
-    <color name="barra_modal">#BDBDBD</color>
-    <color name="cancelar">#F0F0F0</color>
-    <color name="selector">#616161</color>
-    <color name="fondo_modal">#66000000</color>
     <color name="form_cancelar">#EEEEEE</color>
     <color name="indicador_modal">#C6C6C6</color>
-    <color name="borde_campo_modal">#DDDDDD</color>
     <color name="fondo_selector_modal">#F3F3F3</color>
     <color name="borde_selector_modal">#E0E0E0</color>
 
