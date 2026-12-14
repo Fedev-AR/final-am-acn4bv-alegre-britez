@@ -21,6 +21,9 @@ public class NuevoAlumnoDialog {
     private final AlumnosViewModel alumnosViewModel;
     private final String[] paletaColores;
     private final Runnable onAlumnoGuardado;
+    private EditText inputNombre;
+    private EditText inputTelefono;
+    private Spinner spinnerModalidad;
 
     public NuevoAlumnoDialog(FragmentActivity activity, Runnable onAlumnoGuardado) {
         this.context = activity;
@@ -32,11 +35,27 @@ public class NuevoAlumnoDialog {
     }
 
     public void mostrar() {
+
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
+
         builder.setTitle(R.string.modal_nuevo_alumno_titulo);
+        builder.setView(crearFormulario());
+
+        builder.setPositiveButton(R.string.guardar, null);
+        builder.setNegativeButton(R.string.cancelar, null);
+
+        AlertDialog dialog = builder.create();
+
+        configurarEventos(dialog);
+
+        dialog.show();
+    }
+
+    private LinearLayout crearFormulario() {
 
         LinearLayout layoutDialogo = new LinearLayout(context);
         layoutDialogo.setOrientation(LinearLayout.VERTICAL);
+
         layoutDialogo.setPadding(
                 (int) context.getResources().getDimension(R.dimen.espacio_grande),
                 (int) context.getResources().getDimension(R.dimen.espacio_base),
@@ -44,15 +63,22 @@ public class NuevoAlumnoDialog {
                 (int) context.getResources().getDimension(R.dimen.espacio_chico)
         );
 
-        final EditText inputNombre = new EditText(context);
+        inputNombre = new EditText(context);
         inputNombre.setHint(R.string.hint_nombre_apellido);
         layoutDialogo.addView(inputNombre);
 
-        final EditText inputTelefono = new EditText(context);
+        inputTelefono = new EditText(context);
         inputTelefono.setHint(R.string.hint_telefono_alumno);
         layoutDialogo.addView(inputTelefono);
 
-        final Spinner spinnerModalidad = new Spinner(context);
+        spinnerModalidad = new Spinner(context);
+        configurarSpinnerModalidad();
+        layoutDialogo.addView(spinnerModalidad);
+
+        return layoutDialogo;
+    }
+
+    private void configurarSpinnerModalidad() {
 
         String[] opciones = {
                 context.getString(R.string.tipo_individual),
@@ -66,54 +92,56 @@ public class NuevoAlumnoDialog {
         );
 
         spinnerModalidad.setAdapter(adapter);
-        layoutDialogo.addView(spinnerModalidad);
+    }
 
-        builder.setView(layoutDialogo);
-
-        builder.setPositiveButton(R.string.guardar, null);
-        builder.setNegativeButton(R.string.cancelar, null);
-        AlertDialog dialog = builder.create();
+    private void configurarEventos(AlertDialog dialog) {
 
         dialog.setOnShowListener(v -> {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                    .setOnClickListener(boton -> guardarAlumno(dialog));
 
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(boton -> {
-
-                String nombre = inputNombre.getText().toString().trim();
-
-                if (nombre.isEmpty()) {
-                    inputNombre.setError(context.getString(R.string.error_nombre_obligatorio));
-                    return;
-                }
-
-                String telefono = inputTelefono.getText().toString().trim();
-                String modalidad = spinnerModalidad.getSelectedItem().toString();
-
-                if (telefono.isEmpty()) {
-                    telefono = context.getString(R.string.sin_telefono);
-                }
-
-                int cantidadAlumnos = alumnosViewModel.getAlumnos().getValue().size();
-                String color = paletaColores[cantidadAlumnos % paletaColores.length];
-
-                Alumno nuevoAlumno = new Alumno(nombre, modalidad, telefono, color);
-
-                alumnosViewModel.agregarAlumno(nuevoAlumno);
-
-                if (onAlumnoGuardado != null) {
-                    onAlumnoGuardado.run();
-                }
-
-                Toast.makeText(
-                        context,
-                        R.string.alumno_agregado_correctamente,
-                        Toast.LENGTH_SHORT
-                ).show();
-
-                dialog.dismiss();
-
-            });
         });
+    }
 
-        dialog.show();
+    private void guardarAlumno(AlertDialog dialog) {
+
+        String nombre = inputNombre.getText().toString().trim();
+
+        if (nombre.isEmpty()) {
+            inputNombre.setError(context.getString(R.string.error_nombre_obligatorio));
+            return;
+        }
+
+        String telefono = inputTelefono.getText().toString().trim();
+        String modalidad = spinnerModalidad.getSelectedItem().toString();
+
+        if (telefono.isEmpty()) {
+            telefono = context.getString(R.string.sin_telefono);
+        }
+
+        String color = obtenerColorAvatar();
+
+        Alumno nuevoAlumno = new Alumno(nombre, modalidad, telefono, color);
+
+        alumnosViewModel.agregarAlumno(nuevoAlumno);
+
+        if (onAlumnoGuardado != null) {
+            onAlumnoGuardado.run();
+        }
+
+        Toast.makeText(
+                context,
+                R.string.alumno_agregado_correctamente,
+                Toast.LENGTH_SHORT
+        ).show();
+
+        dialog.dismiss();
+    }
+
+    private String obtenerColorAvatar() {
+
+        int cantidadAlumnos = alumnosViewModel.getAlumnos().getValue().size();
+
+        return paletaColores[cantidadAlumnos % paletaColores.length];
     }
 }

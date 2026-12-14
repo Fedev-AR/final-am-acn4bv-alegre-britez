@@ -30,8 +30,19 @@ import com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.ClasesViewModel;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 public class NuevaClaseBottomSheet extends BottomSheetDialogFragment {
+    private static final int HORA_INICIO_AGENDA = 8;
+    private static final int HORA_FIN_AGENDA = 20;
+    private static final int MINUTOS_POR_HORA = 60;
+    private static final int INTERVALO_HORARIO = 30;
+    private static final int[] DURACIONES_MINUTOS = {30, 60, 90, 120};
     private ClasesViewModel clasesViewModel;
     private AlumnosViewModel alumnosViewModel;
+    private Spinner spAlumno;
+    private Spinner spHora;
+    private Spinner spDuracion;
+    private Spinner spTipoClase;
+    private Spinner spCancha;
+    private TextView tvFechaClase;
 
     @Nullable
     @Override
@@ -44,11 +55,26 @@ public class NuevaClaseBottomSheet extends BottomSheetDialogFragment {
 
         View view = inflater.inflate(R.layout.bottom_sheet_nueva_clase, container,false);
 
-        Spinner spAlumno = view.findViewById(R.id.spAlumno);
-        Spinner spHora = view.findViewById(R.id.spHora);
-        Spinner spDuracion = view.findViewById(R.id.spDuracion);
-        Spinner spTipoClase = view.findViewById(R.id.spTipoClase);
-        Spinner spCancha = view.findViewById(R.id.spCancha);
+        inicializarComponentes(view);
+        configurarSpinners();
+        configurarSelectorFecha();
+        configurarEventos(view);
+
+        return view;
+    }
+
+    private void inicializarComponentes(View view) {
+
+        spAlumno = view.findViewById(R.id.spAlumno);
+        spHora = view.findViewById(R.id.spHora);
+        spDuracion = view.findViewById(R.id.spDuracion);
+        spTipoClase = view.findViewById(R.id.spTipoClase);
+        spCancha = view.findViewById(R.id.spCancha);
+
+        tvFechaClase = view.findViewById(R.id.tvFechaClase);
+    }
+
+    private void configurarSpinners() {
 
         ArrayList<String> nombresAlumnos = new ArrayList<>();
 
@@ -60,15 +86,7 @@ public class NuevaClaseBottomSheet extends BottomSheetDialogFragment {
 
         String[] alumnos = nombresAlumnos.toArray(new String[0]);
 
-        String[] horarios = {
-                getString(R.string.seleccionar),
-                "08:00", "08:30", "09:00", "09:30",
-                "10:00", "10:30", "11:00", "11:30",
-                "12:00", "12:30", "13:00", "13:30",
-                "14:00", "14:30", "15:00", "15:30",
-                "16:00", "16:30", "17:00", "17:30",
-                "18:00", "18:30", "19:00", "19:30"
-        };
+        String[] horarios = generarHorarios();
 
         String[] duraciones = {
                 getString(R.string.seleccionar),
@@ -92,168 +110,206 @@ public class NuevaClaseBottomSheet extends BottomSheetDialogFragment {
                 getString(R.string.cancha_4)
         };
 
-        configurarSpinner(spAlumno, alumnos);
-        configurarSpinner(spHora, horarios);
-        configurarSpinner(spDuracion, duraciones);
-        configurarSpinner(spTipoClase, tiposClase);
-        configurarSpinner(spCancha, canchas);
+        configurarSpinnerIndividual(spAlumno, alumnos);
+        configurarSpinnerIndividual(spHora, horarios);
+        configurarSpinnerIndividual(spDuracion, duraciones);
+        configurarSpinnerIndividual(spTipoClase, tiposClase);
+        configurarSpinnerIndividual(spCancha, canchas);
+    }
 
-        TextView tvFechaClase = view.findViewById(R.id.tvFechaClase);
+    private String[] generarHorarios() {
+
+        ArrayList<String> horarios = new ArrayList<>();
+
+        horarios.add(getString(R.string.seleccionar));
+
+        for (int hora = HORA_INICIO_AGENDA; hora < HORA_FIN_AGENDA; hora++) {
+
+            for (int minuto = 0; minuto < MINUTOS_POR_HORA; minuto += INTERVALO_HORARIO) {
+
+                horarios.add(
+                        String.format(Locale.US, "%02d:%02d", hora, minuto)
+                );
+            }
+        }
+
+        return horarios.toArray(new String[0]);
+    }
+
+    private void configurarSelectorFecha() {
 
         Calendar fechaClase = Calendar.getInstance();
+
+        tvFechaClase.setText(R.string.seleccionar);
+
+        tvFechaClase.setTextColor(
+                ContextCompat.getColor(requireContext(), R.color.gray)
+        );
+
+        tvFechaClase.setBackgroundResource(R.drawable.bg_selector_modal);
+
+        tvFechaClase.setOnClickListener(v -> mostrarCalendario(fechaClase));
+    }
+
+    private void mostrarCalendario(Calendar fechaClase) {
 
         SimpleDateFormat formatoFechaClase = new SimpleDateFormat(
                 "dd/MM/yyyy",
                 new Locale("es", "AR")
         );
 
-        tvFechaClase.setText(R.string.seleccionar);
-        tvFechaClase.setTextColor(ContextCompat.getColor(requireContext(), R.color.gray));
-        tvFechaClase.setBackgroundResource(R.drawable.bg_selector_modal);
+        DatePickerDialog datePicker = new DatePickerDialog(
+                requireContext(),
+                (datePickerView, anio, mes, dia) -> {
 
-        tvFechaClase.setOnClickListener(v -> {
+                    fechaClase.set(anio, mes, dia);
 
-            DatePickerDialog datePicker = new DatePickerDialog(
-                    requireContext(),
-                    (datePickerView, anio, mes, dia) -> {
+                    tvFechaClase.setText(
+                            formatoFechaClase.format(fechaClase.getTime())
+                    );
 
-                        fechaClase.set(anio, mes, dia);
+                    tvFechaClase.setTextColor(
+                            ContextCompat.getColor(requireContext(), R.color.black)
+                    );
 
-                        tvFechaClase.setText(
-                                formatoFechaClase.format(fechaClase.getTime())
-                        );
+                    tvFechaClase.setBackgroundResource(
+                            R.drawable.bg_selector_seleccionado
+                    );
+                },
+                fechaClase.get(Calendar.YEAR),
+                fechaClase.get(Calendar.MONTH),
+                fechaClase.get(Calendar.DAY_OF_MONTH)
+        );
 
-                        tvFechaClase.setTextColor(ContextCompat.getColor(requireContext(), R.color.black));
+        datePicker.show();
+    }
 
-                        tvFechaClase.setBackgroundResource(
-                                R.drawable.bg_selector_seleccionado
-                        );
-                    },
-                    fechaClase.get(Calendar.YEAR),
-                    fechaClase.get(Calendar.MONTH),
-                    fechaClase.get(Calendar.DAY_OF_MONTH)
-            );
-
-            datePicker.show();
-        });
-
+    private void configurarEventos(View view) {
         TextView btnCerrar = view.findViewById(R.id.btnCerrarModal);
         Button btnCancelar = view.findViewById(R.id.btnCancelarClase);
         Button btnGuardarClase = view.findViewById(R.id.btnGuardarClase);
 
         btnCerrar.setOnClickListener(v -> dismiss());
         btnCancelar.setOnClickListener(v -> dismiss());
+        btnGuardarClase.setOnClickListener(v -> guardarClase());
+    }
 
-        btnGuardarClase.setOnClickListener(v -> {
+    private void guardarClase() {
 
-            if (spAlumno.getSelectedItemPosition() == 0) {
-                Toast.makeText(requireContext(),
-                        R.string.error_seleccionar_alumno,
-                        Toast.LENGTH_SHORT).show();
-                return;
-            }
+        if (!validarCampos()) {
+            return;
+        }
 
-            if (tvFechaClase.getText().toString().equals(getString(R.string.seleccionar))) {
-                Toast.makeText(requireContext(),
-                        R.string.error_seleccionar_fecha,
-                        Toast.LENGTH_SHORT).show();
-                return;
-            }
+        String alumno = spAlumno.getSelectedItem().toString();
+        String fecha = tvFechaClase.getText().toString();
+        String hora = spHora.getSelectedItem().toString();
 
-            if (spHora.getSelectedItemPosition() == 0) {
-                Toast.makeText(requireContext(),
-                        R.string.error_seleccionar_hora,
-                        Toast.LENGTH_SHORT).show();
-                return;
-            }
+        int duracion = DURACIONES_MINUTOS[
+                spDuracion.getSelectedItemPosition() - 1
+                ];
 
-            if (spDuracion.getSelectedItemPosition() == 0) {
-                Toast.makeText(requireContext(),
-                        R.string.error_seleccionar_duracion,
-                        Toast.LENGTH_SHORT).show();
-                return;
-            }
+        String tipoClase = spTipoClase.getSelectedItem().toString();
+        String cancha = spCancha.getSelectedItem().toString();
 
-            if (spTipoClase.getSelectedItemPosition() == 0) {
-                Toast.makeText(requireContext(),
-                        R.string.error_seleccionar_tipo_clase,
-                        Toast.LENGTH_SHORT).show();
-                return;
-            }
+        Clase nuevaClase = new Clase(
+                alumno,
+                fecha,
+                hora,
+                duracion,
+                tipoClase,
+                cancha
+        );
 
-            if (spCancha.getSelectedItemPosition() == 0) {
-                Toast.makeText(requireContext(),
-                        R.string.error_seleccionar_cancha,
-                        Toast.LENGTH_SHORT).show();
-                return;
-            }
+        int inicio = convertirHoraAMinutos(hora);
+        int fin = inicio + duracion;
 
-            String alumno = spAlumno.getSelectedItem().toString();
-            String fecha = tvFechaClase.getText().toString();
-            String hora = spHora.getSelectedItem().toString();
-
-            String duracionTexto = spDuracion.getSelectedItem().toString();
-            int duracion = Integer.parseInt(
-                    duracionTexto.replace(" minutos", "")
-            );
-
-            String tipoClase = spTipoClase.getSelectedItem().toString();
-            String cancha = spCancha.getSelectedItem().toString();
-
-            Clase nuevaClase = new Clase(
-                    alumno,
-                    fecha,
-                    hora,
-                    duracion,
-                    tipoClase,
-                    cancha
-            );
-
-            String[] partesHora = hora.split(":");
-
-            int inicio = Integer.parseInt(partesHora[0]) * 60
-                    + Integer.parseInt(partesHora[1]);
-
-            int fin = inicio + duracion;
-
-            if (fin > 20 * 60) {
-
-                Toast.makeText(
-                        requireContext(),
-                        R.string.error_horario_limite,
-                        Toast.LENGTH_SHORT
-                ).show();
-
-                return;
-            }
-
-            if (haySuperposicion(nuevaClase)) {
-
-                Toast.makeText(
-                        requireContext(),
-                        R.string.error_superposicion_clase,
-                        Toast.LENGTH_SHORT
-                ).show();
-
-                return;
-            }
-
-            clasesViewModel.agregarClase(nuevaClase);
-
-            dismiss();
-
+        if (fin > HORA_FIN_AGENDA * MINUTOS_POR_HORA) {
             Toast.makeText(
                     requireContext(),
-                    getString(R.string.clase_creada, nuevaClase.getAlumno()),
+                    R.string.error_horario_limite,
                     Toast.LENGTH_SHORT
             ).show();
 
-        });
+            return;
+        }
 
-        return view;
+        if (haySuperposicion(nuevaClase)) {
+            Toast.makeText(
+                    requireContext(),
+                    R.string.error_superposicion_clase,
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            return;
+        }
+
+        clasesViewModel.agregarClase(nuevaClase);
+
+        dismiss();
+
+        Toast.makeText(
+                requireContext(),
+                getString(R.string.clase_creada, nuevaClase.getAlumno()),
+                Toast.LENGTH_SHORT
+        ).show();
     }
 
-    private void configurarSpinner(Spinner spinner, String[] opciones) {
+    private boolean validarCampos() {
+
+        if (spAlumno.getSelectedItemPosition() == 0) {
+            Toast.makeText(requireContext(),
+                    R.string.error_seleccionar_alumno,
+                    Toast.LENGTH_SHORT).show();
+            return false;
+        }
+
+        if (tvFechaClase.getText().toString().equals(getString(R.string.seleccionar))) {
+            Toast.makeText(requireContext(),
+                    R.string.error_seleccionar_fecha,
+                    Toast.LENGTH_SHORT).show();
+            return false;
+        }
+
+        if (spHora.getSelectedItemPosition() == 0) {
+            Toast.makeText(requireContext(),
+                    R.string.error_seleccionar_hora,
+                    Toast.LENGTH_SHORT).show();
+            return false;
+        }
+
+        if (spDuracion.getSelectedItemPosition() == 0) {
+            Toast.makeText(requireContext(),
+                    R.string.error_seleccionar_duracion,
+                    Toast.LENGTH_SHORT).show();
+            return false;
+        }
+
+        if (spTipoClase.getSelectedItemPosition() == 0) {
+            Toast.makeText(requireContext(),
+                    R.string.error_seleccionar_tipo_clase,
+                    Toast.LENGTH_SHORT).show();
+            return false;
+        }
+
+        if (spCancha.getSelectedItemPosition() == 0) {
+            Toast.makeText(requireContext(),
+                    R.string.error_seleccionar_cancha,
+                    Toast.LENGTH_SHORT).show();
+            return false;
+        }
+
+        return true;
+    }
+
+    private int convertirHoraAMinutos(String hora) {
+
+        String[] partesHora = hora.split(":");
+
+        return Integer.parseInt(partesHora[0]) * MINUTOS_POR_HORA
+                + Integer.parseInt(partesHora[1]);
+    }
+
+    private void configurarSpinnerIndividual(Spinner spinner, String[] opciones) {
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 requireContext(),
@@ -302,20 +358,14 @@ public class NuevaClaseBottomSheet extends BottomSheetDialogFragment {
 
     private boolean haySuperposicion(Clase nuevaClase) {
 
+        int inicioNueva = convertirHoraAMinutos(nuevaClase.getHora());
+        int finNueva = inicioNueva + nuevaClase.getDuracion();
+
         for (Clase clase : clasesViewModel.getClases().getValue()) {
 
             if (clase.getFecha().equals(nuevaClase.getFecha())) {
 
-                String[] horaNueva = nuevaClase.getHora().split(":");
-                String[] horaExistente = clase.getHora().split(":");
-
-                int inicioNueva = Integer.parseInt(horaNueva[0]) * 60
-                        + Integer.parseInt(horaNueva[1]);
-
-                int inicioExistente = Integer.parseInt(horaExistente[0]) * 60
-                        + Integer.parseInt(horaExistente[1]);
-
-                int finNueva = inicioNueva + nuevaClase.getDuracion();
+                int inicioExistente = convertirHoraAMinutos(clase.getHora());
                 int finExistente = inicioExistente + clase.getDuracion();
 
                 if (inicioNueva < finExistente && finNueva > inicioExistente) {
