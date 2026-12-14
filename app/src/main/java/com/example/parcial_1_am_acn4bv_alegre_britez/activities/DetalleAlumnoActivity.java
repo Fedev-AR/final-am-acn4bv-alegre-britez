@@ -24,29 +24,57 @@ import retrofit2.Response;
 
 public class DetalleAlumnoActivity extends AppCompatActivity {
 
+    private TextView tvNombre;
+    private TextView tvTelefono;
+    private TextView tvModalidad;
+    private TextView tvContenidoApi;
+    private ImageView imgAlumno;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_detalle_alumno);
 
+        inicializarComponentes();
+        cargarDatosAlumno();
+        cargarImagenAlumno();
+        cargarContenidoApi();
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+    }
+
+    private void inicializarComponentes() {
+        tvNombre = findViewById(R.id.tvDetalleNombre);
+        tvTelefono = findViewById(R.id.tvDetalleTelefono);
+        tvModalidad = findViewById(R.id.tvDetalleModalidad);
+        tvContenidoApi = findViewById(R.id.tvContenidoApi);
+        imgAlumno = findViewById(R.id.imgDetalleAlumno);
+    }
+
+    private void cargarDatosAlumno() {
         String nombre = getIntent().getStringExtra("nombre");
         String telefono = getIntent().getStringExtra("telefono");
         String modalidad = getIntent().getStringExtra("modalidad");
 
-        TextView tvNombre = findViewById(R.id.tvDetalleNombre);
-        TextView tvTelefono = findViewById(R.id.tvDetalleTelefono);
-        TextView tvModalidad = findViewById(R.id.tvDetalleModalidad);
+        tvNombre.setText(nombre);
+        tvTelefono.setText(telefono);
+        tvModalidad.setText(modalidad);
+    }
 
-        ImageView imgAlumno = findViewById(R.id.imgDetalleAlumno);
-
+    private void cargarImagenAlumno() {
         String urlImagen = "https://picsum.photos/300/300";
 
         Glide.with(this)
                 .load(urlImagen)
                 .into(imgAlumno);
+    }
 
-        TextView tvContenidoApi = findViewById(R.id.tvContenidoApi);
+    private void cargarContenidoApi() {
 
         ApiService apiService = RetrofitClient.getClient()
                 .create(ApiService.class);
@@ -71,20 +99,9 @@ public class DetalleAlumnoActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<Post> call, Throwable t) {
-
                 tvContenidoApi.setText(R.string.error_conexion);
                 Log.e("RETROFIT", "Error al consultar la API", t);
             }
-        });
-
-        tvNombre.setText(nombre);
-        tvTelefono.setText(telefono);
-        tvModalidad.setText(modalidad);
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
         });
     }
 }

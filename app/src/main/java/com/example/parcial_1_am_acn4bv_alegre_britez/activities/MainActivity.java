@@ -24,7 +24,25 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNavigationView);
+        configurarNavegacion();
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(
+                    systemBars.left,
+                    systemBars.top,
+                    systemBars.right,
+                    systemBars.bottom
+            );
+
+            return insets;
+        });
+    }
+
+    private void configurarNavegacion() {
+
+        BottomNavigationView bottomNavigationView =
+                findViewById(R.id.bottomNavigationView);
 
         Fragment firstFragment = new FirstFragment();
         Fragment secondFragment = new SecondFragment();
@@ -33,7 +51,7 @@ public class MainActivity extends AppCompatActivity {
 
         setCurrentFragment(firstFragment);
 
-        bottomNavigationView.setOnNavigationItemSelectedListener(menuItem -> {
+        bottomNavigationView.setOnItemSelectedListener(menuItem -> {
             int id = menuItem.getItemId();
 
             if (id == R.id.inicio) {
@@ -47,12 +65,6 @@ public class MainActivity extends AppCompatActivity {
             }
 
             return true;
-        });
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
         });
     }
 
