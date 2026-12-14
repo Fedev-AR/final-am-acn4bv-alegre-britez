@@ -10,6 +10,10 @@ public class RetrofitClient {
 
     private static Retrofit retrofit;
 
+    private RetrofitClient() {
+
+    }
+
     public static Retrofit getClient() {
 
         if (retrofit == null) {
