@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Espaciados y paddings -->
+
+    <!-- ESPACIADOS -->
     <dimen name="espacio_minimo">4dp</dimen>
     <dimen name="espacio_chicoXS">6dp</dimen>
     <dimen name="espacio_chico">8dp</dimen>
@@ -16,22 +17,46 @@
     <dimen name="espacio_grandeXL">52dp</dimen>
     <dimen name="espacio_grandeXXL">58dp</dimen>
     <dimen name="espacio_muygrande">70dp</dimen>
+    <dimen name="margen_inicio_separador_alumno">80dp</dimen>
     <dimen name="espacio_extragrande">120dp</dimen>
     <dimen name="espacio_extragrandeM">280dp</dimen>
 
-    <!-- Altos y tamaños de controles -->
+    <!-- TAMAÑOS DE COMPONENTES -->
     <dimen name="alto_chip">34dp</dimen>
-    <dimen name="tamano_icono_accion">44dp</dimen>
     <dimen name="alto_buscador">46dp</dimen>
-    <dimen name="tamano_boton_accion">48dp</dimen>
+    <dimen name="tamano_avatar_alumno">46dp</dimen>
 
-    <!-- Tamaños de texto -->
+    <!-- TAMAÑOS DE ICONOS -->
+    <dimen name="tamano_icono_selector">18dp</dimen>
+    <dimen name="tamano_icono_normal">24dp</dimen>
+    <dimen name="tamano_icono_accion">44dp</dimen>
+
+    <!-- RADIOS DE BORDES -->
+    <dimen name="radio_borde_chico">8dp</dimen>
+    <dimen name="radio_borde_normal">12dp</dimen>
+    <dimen name="radio_borde_selector">10dp</dimen>
+    <dimen name="radio_borde_chip">20dp</dimen>
+    <dimen name="radio_borde_grande">30dp</dimen>
+
+    <!-- GROSORES DE BORDES -->
+    <dimen name="grosor_borde_chico">1dp</dimen>
+    <dimen name="grosor_borde_medio">2dp</dimen>
+
+    <!-- TAMAÑOS DE TEXTO -->
     <dimen name="texto_chico">12sp</dimen>
     <dimen name="texto_chip">13sp</dimen>
     <dimen name="texto_normal">14sp</dimen>
+    <dimen name="texto_normal_intermedio">15sp</dimen>
     <dimen name="texto_normalM">16sp</dimen>
     <dimen name="texto_normalL">18sp</dimen>
+    <dimen name="texto_flecha_detalle">22sp</dimen>
     <dimen name="texto_titulo">24sp</dimen>
     <dimen name="texto_tituloL">28sp</dimen>
     <dimen name="texto_tituloXL">32sp</dimen>
+
+    <!-- DIMENSIONES DE LA AGENDA -->
+    <dimen name="alto_hora_agenda">70dp</dimen>
+    <dimen name="alto_media_hora_agenda">35dp</dimen>
+    <dimen name="ancho_columna_horarios">58dp</dimen>
+
 </resources>

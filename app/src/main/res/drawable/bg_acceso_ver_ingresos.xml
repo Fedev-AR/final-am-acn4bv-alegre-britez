@@ -4,6 +4,6 @@
 
     <solid android:color="@color/ver_ingresos" />
 
-    <corners android:radius="8dp" />
+    <corners android:radius="@dimen/radio_borde_chico" />
 
 </shape>

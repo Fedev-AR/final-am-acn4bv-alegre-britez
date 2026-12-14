@@ -5,8 +5,8 @@
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
-    android:background="@android:color/white"
-    tools:context=".SecondFragment">
+    android:background="@color/white"
+    tools:context=".fragments.SecondFragment">
 
     <!-- TODO: Seccion 1 -->
     <LinearLayout
@@ -31,7 +31,7 @@
                 android:id="@+id/tvTituloAgenda"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/agenda_titulo"
+                android:text="@string/nav_agenda"
                 android:textColor="@color/black"
                 android:textSize="@dimen/texto_titulo" />
 
@@ -297,7 +297,7 @@
                     android:id="@+id/contenedorClases"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingStart="@dimen/espacio_grandeXXL" />
+                    android:paddingStart="@dimen/ancho_columna_horarios" />
 
             </FrameLayout>
 
@@ -314,7 +314,7 @@
             android:src="@drawable/ic_add_24"
             app:fabCustomSize="@dimen/espacio_muygrande"
             app:backgroundTint="@color/primary"
-            app:tint="@android:color/white"
+            app:tint="@color/white"
             app:shapeAppearanceOverlay="@style/BotonCircular" />
 
     </FrameLayout>

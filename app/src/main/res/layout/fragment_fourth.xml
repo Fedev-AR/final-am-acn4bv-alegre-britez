@@ -5,15 +5,15 @@
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
-    android:background="@android:color/white"
-    tools:context=".FourthFragment">
+    android:background="@color/white"
+    tools:context=".fragments.FourthFragment">
 
     <!-- TODO: Update blank fragment layout -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:gravity="center"
-        android:text="@string/ingresos"
+        android:text="@string/nav_ingresos"
         android:textSize="@dimen/texto_tituloL" />
 
 

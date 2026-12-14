@@ -1,4 +1,4 @@
-package com.example.parcial_1_am_acn4bv_alegre_britez;
+package com.example.parcial_1_am_acn4bv_alegre_britez.activities;
 
 import android.os.Bundle;
 
@@ -9,6 +9,11 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 
+import com.example.parcial_1_am_acn4bv_alegre_britez.R;
+import com.example.parcial_1_am_acn4bv_alegre_britez.fragments.FirstFragment;
+import com.example.parcial_1_am_acn4bv_alegre_britez.fragments.FourthFragment;
+import com.example.parcial_1_am_acn4bv_alegre_britez.fragments.SecondFragment;
+import com.example.parcial_1_am_acn4bv_alegre_britez.fragments.ThirdFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {
@@ -19,7 +24,25 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNavigationView);
+        configurarNavegacion();
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(
+                    systemBars.left,
+                    systemBars.top,
+                    systemBars.right,
+                    systemBars.bottom
+            );
+
+            return insets;
+        });
+    }
+
+    private void configurarNavegacion() {
+
+        BottomNavigationView bottomNavigationView =
+                findViewById(R.id.bottomNavigationView);
 
         Fragment firstFragment = new FirstFragment();
         Fragment secondFragment = new SecondFragment();
@@ -28,7 +51,7 @@ public class MainActivity extends AppCompatActivity {
 
         setCurrentFragment(firstFragment);
 
-        bottomNavigationView.setOnNavigationItemSelectedListener(menuItem -> {
+        bottomNavigationView.setOnItemSelectedListener(menuItem -> {
             int id = menuItem.getItemId();
 
             if (id == R.id.inicio) {
@@ -42,12 +65,6 @@ public class MainActivity extends AppCompatActivity {
             }
 
             return true;
-        });
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
         });
     }
 

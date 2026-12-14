@@ -1,88 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- INFORMACIÓN DE LA APLICACIÓN -->
     <string name="app_name">parcial-1-am-acn4bv-alegre-britez</string>
-    <string name="agenda_titulo">Agenda</string>
+
+    <!-- TEXTOS GENERALES Y ACCIONES -->
+    <string name="guardar">Guardar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="cerrar">×</string>
+    <string name="seleccionar">Seleccionar</string>
+    <string name="cargando_contenido">Cargando contenido...</string>
+
+    <!-- NAVEGACIÓN PRINCIPAL -->
     <string name="nav_inicio">Inicio</string>
     <string name="nav_agenda">Agenda</string>
     <string name="nav_alumnos">Alumnos</string>
     <string name="nav_ingresos">Ingresos</string>
-    <string name="abrir_calendario">Abrir calendario</string>
-    <string name="hora_08">08:00</string>
-    <string name="hora_09">09:00</string>
-    <string name="hora_10">10:00</string>
-    <string name="hora_11">11:00</string>
-    <string name="hora_12">12:00</string>
-    <string name="hora_13">13:00</string>
-    <string name="hora_14">14:00</string>
-    <string name="hora_15">15:00</string>
-    <string name="hora_16">16:00</string>
-    <string name="hora_17">17:00</string>
-    <string name="hora_18">18:00</string>
-    <string name="hora_19">19:00</string>
-    <string name="hora_20">20:00</string>
-    <string name="agregar_clase">+</string>
-    <string name="nueva_clase">Nueva clase</string>
-    <string name="cerrar_modal">x</string>
-    <string name="alumno">Alumno</string>
-    <string name="fecha">Fecha</string>
-    <string name="hora">Hora</string>
-    <string name="duracion">Duración</string>
-    <string name="tipo_clase">Tipo de clase</string>
-    <string name="cancha">Cancha</string>
-    <string name="agregar_clase_texto">Agregar clase</string>
-    <string name="cancelar">Cancelar</string>
-    <string name="seleccionar_fecha">Seleccionar</string>
-    <string name="seleccionar_hora">Seleccionar</string>
-    <string-array name="opciones_alumno">
-        <item>Seleccionar alumno</item>
-    </string-array>
-    <string-array name="opciones_duracion">
-        <item>Seleccionar duración</item>
-    </string-array>
-    <string-array name="opciones_tipo">
-        <item>Seleccionar tipo de clase</item>
-    </string-array>
-    <string-array name="opciones_cancha">
-        <item>Seleccionar cancha</item>
-    </string-array>
-    <!-- TODO: Remove or change this placeholder text -->
 
-    <string name="saludo">Hola</string>
+    <!-- AUTENTICACIÓN Y REGISTRO -->
+    <string name="login">Login</string>
+    <string name="email">Email</string>
+    <string name="contrasena">Contraseña</string>
+    <string name="ingresar">Ingresar</string>
+    <string name="registrar">Registrar</string>
+    <string name="volver_al_login">Volver al Login</string>
+    <string name="registro">Registro</string>
+
+    <!-- PANTALLA DE INICIO -->
     <string name="titulo_resumen">Resumen de hoy</string>
-    <string name="abrir_notificacion">Abrir notificación</string>
     <string name="clases_hoy">Clases de hoy</string>
-    <string name="alumnos">Alumnos</string>
     <string name="ingresos_dia">Ingresos del día</string>
     <string name="clases_pendientes">Clases pendientes</string>
     <string name="proxima_clase">Próxima clase</string>
     <string name="horario_clase">Horario de la clase</string>
+    <string name="ingresos_del_dia">0</string>
+    <string name="bienvenida">¡Bienvenido!</string>
+    <string name="formato_tipo_clase">Clase %1$s</string>
+    <string name="formato_rango_horario">%1$s - %2$s</string>
+    <string name="sin_proximas_clases">Sin próximas clases</string>
+
+    <!-- ACCESOS RÁPIDOS -->
     <string name="titulo_accesos_rapidos">Accesos rápidos</string>
     <string name="acceso_nueva_clase">Nueva clase</string>
     <string name="acceso_agregar_alumno">Agregar alumno</string>
     <string name="acceso_ver_ingresos">Ver ingresos</string>
     <string name="acceso_mis_alumnos">Mis alumnos</string>
-    <string name="ingresos_del_dia">0</string>
-    <string name="imagen_alumno">Imagen del alumno</string>
-    <string name="nombre_alumno">Nombre del alumno</string>
-    <string name="modalidad">Modalidad</string>
-    <string name="telefono">Teléfono</string>
-    <string name="cargando_contenido">Cargando contenido...</string>
 
-    <!-- Mis alumnos -->
-    <string name="titulo_mis_alumnos">Mis alumnos</string>
-    <string name="cd_agregar_alumno">Agregar nuevo alumno</string>
-    <string name="hint_buscar_alumno">Buscar alumno...</string>
-    <string name="filtro_todos">Todos</string>
-    <string name="filtro_individuales">Individuales</string>
-    <string name="filtro_grupales">Grupales</string>
-    <string name="modal_nuevo_alumno_titulo">Nuevo alumno</string>
-    <string name="hint_nombre_completo">Nombre completo</string>
-    <string name="hint_telefono">Teléfono (ej. 11 5555-1234)</string>
-    <string name="guardar">Guardar</string>
-    <string name="error_completar_campos">Completá nombre y teléfono</string>
-    <string name="alumno_agregado">Alumno agregado</string>
+    <!-- AGENDA Y CALENDARIO -->
+    <string name="agregar_clase">+</string>
+    <string name="formato_duracion_clase">%1$d min</string>
 
-    <!-- dias de la semana abrev. -->
+    <!-- DÍAS DE LA SEMANA -->
     <string name="dia_lun">Lun</string>
     <string name="dia_mar">Mar</string>
     <string name="dia_mie">Mié</string>
@@ -90,15 +58,78 @@
     <string name="dia_vie">Vie</string>
     <string name="dia_sab">Sáb</string>
     <string name="dia_dom">Dom</string>
-    <string name="ingresos">Ingresos</string>
-    <string name="login">Login</string>
-    <string name="email">Email</string>
-    <string name="contrase_a">Contraseña</string>
-    <string name="ingresar">Ingresar</string>
-    <string name="registrar">Registrar</string>
-    <string name="volver_al_login">Volver al Login</string>
-    <string name="registro">Registro</string>
+
+    <!-- FORMULARIO DE NUEVA CLASE -->
+    <string name="nueva_clase">Nueva clase</string>
+    <string name="alumno">Alumno</string>
+    <string name="fecha">Fecha</string>
+    <string name="hora">Hora</string>
+    <string name="duracion">Duración</string>
+    <string name="tipo_clase">Tipo de clase</string>
+    <string name="cancha">Cancha</string>
+    <string name="agregar_clase_texto">Agregar clase</string>
+    <string name="duracion_30">30 minutos</string>
+    <string name="duracion_60">60 minutos</string>
+    <string name="duracion_90">90 minutos</string>
+    <string name="duracion_120">120 minutos</string>
+    <string name="tipo_individual">Individual</string>
+    <string name="tipo_grupal">Grupal</string>
+    <string name="cancha_1">Cancha 1</string>
+    <string name="cancha_2">Cancha 2</string>
+    <string name="cancha_3">Cancha 3</string>
+    <string name="cancha_4">Cancha 4</string>
+
+    <!-- GESTIÓN DE ALUMNOS -->
+    <string name="titulo_mis_alumnos">Mis alumnos</string>
+    <string name="hint_buscar_alumno">Buscar alumno...</string>
+    <string name="filtro_todos">Todos</string>
+    <string name="filtro_individuales">Individuales</string>
+    <string name="filtro_grupales">Grupales</string>
+    <string name="flecha_detalle_alumno">›</string>
+    <string name="sin_telefono">Sin teléfono</string>
+
+    <!-- FORMULARIO DE NUEVO ALUMNO -->
+    <string name="modal_nuevo_alumno_titulo">Nuevo alumno</string>
+    <string name="hint_nombre_apellido">Nombre y apellido (ej. Juan Pérez)</string>
+    <string name="hint_telefono_alumno">Teléfono (ej. 11 4455-6677)</string>
+
+    <!-- DETALLE DEL ALUMNO -->
+    <string name="nombre_alumno">Nombre del alumno</string>
+    <string name="modalidad">Modalidad</string>
+    <string name="telefono">Teléfono</string>
+
+    <!-- INGRESOS -->
+
+    <!-- MENSAJES DE VALIDACIÓN Y ERROR -->
+    <string name="error_credenciales_vacias">¡Debe ingresar email y contraseña!</string>
+    <string name="error_login">¡Error al iniciar sesión! Inténtelo de nuevo más tarde.</string>
+    <string name="error_password_longitud">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="error_desconocido">Error desconocido</string>
+    <string name="error_registro">Error al registrarse: %1$s</string>
+    <string name="error_obtener_contenido">Error al obtener contenido</string>
+    <string name="error_conexion">Error de conexión</string>
+    <string name="error_seleccionar_alumno">Seleccioná un alumno</string>
+    <string name="error_seleccionar_fecha">Seleccioná una fecha</string>
+    <string name="error_seleccionar_hora">Seleccioná una hora</string>
+    <string name="error_seleccionar_duracion">Seleccioná una duración</string>
+    <string name="error_seleccionar_tipo_clase">Seleccioná un tipo de clase</string>
+    <string name="error_seleccionar_cancha">Seleccioná una cancha</string>
+    <string name="error_horario_limite">La clase no puede finalizar después de las 20:00</string>
+    <string name="error_superposicion_clase">Ya tenés una clase programada en ese horario</string>
+    <string name="error_nombre_obligatorio">El nombre es obligatorio</string>
+
+    <!-- MENSAJES DE CONFIRMACIÓN -->
+    <string name="login_exitoso">¡Inicio de sesión realizado con éxito!</string>
+    <string name="registro_exitoso">¡El registro se ha realizado correctamente!</string>
+    <string name="clase_creada">Clase creada: %1$s</string>
+    <string name="alumno_agregado_correctamente">Alumno agregado correctamente</string>
+
+    <!-- DESCRIPCIONES DE ACCESIBILIDAD -->
+    <string name="abrir_calendario">Abrir calendario</string>
+    <string name="abrir_notificacion">Abrir notificación</string>
+    <string name="imagen_alumno">Imagen del alumno</string>
     <string name="cerrar_formulario">Cerrar formulario</string>
-    <string name="cerrar">×</string>
-    <string name="seleccionar" />
+
+    <!-- FORMATO CONTENIDO API -->
+    <string name="formato_contenido_api">%1$s\n\n%2$s</string>
 </resources>

@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".RegisterActivity">
+    tools:context=".activities.RegisterActivity">
 
     <ImageButton
         android:id="@+id/btnVolver"
@@ -54,7 +54,7 @@
             android:layout_height="@dimen/espacio_grandeL"
             android:layout_marginBottom="@dimen/espacio_grande"
             android:textAlignment="center"
-            android:hint="@string/contrase_a"
+            android:hint="@string/contrasena"
             android:inputType="textPassword" />
 
         <Button

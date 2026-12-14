@@ -5,9 +5,9 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/white"
+    android:background="@color/white"
     android:fillViewport="true"
-    tools:context=".FirstFragment">
+    tools:context=".fragments.FirstFragment">
 
     <LinearLayout
         android:id="@+id/contenedorSecciones"
@@ -155,7 +155,7 @@
                             android:layout_width="@dimen/espacio_grande"
                             android:layout_height="@dimen/espacio_grande"
                             android:src="@drawable/ic_people_24"
-                            android:contentDescription="@string/alumnos" />
+                            android:contentDescription="@string/nav_alumnos" />
 
                         <TextView
                             android:id="@+id/tvCantidadAlumnos"
@@ -173,7 +173,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/espacio_chico"
-                        android:text="@string/alumnos"
+                        android:text="@string/nav_alumnos"
                         android:textSize="@dimen/texto_chico" />
 
                 </LinearLayout>
@@ -295,110 +295,104 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/espacio_chico"
-                android:orientation="vertical"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
                 android:padding="@dimen/espacio_base"
                 android:background="@drawable/bg_card_proxima_clase">
 
+                <TextView
+                    android:id="@+id/tvInicialesAlumno"
+                    android:layout_width="@dimen/espacio_grandeXL"
+                    android:layout_height="@dimen/espacio_grandeXL"
+                    android:layout_marginEnd="@dimen/espacio_medio"
+                    android:background="@drawable/bg_avatar_alumno"
+                    android:gravity="center"
+                    android:layout_gravity="top"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/texto_normalL"
+                    tools:text="JP" />
+
                 <LinearLayout
-                    android:id="@+id/contenidoProximaClase"
-                    android:layout_width="match_parent"
+                    android:id="@+id/datosProximaClase"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical" >
+                    android:layout_weight="1"
+                    android:orientation="vertical" >
 
                     <TextView
-                        android:id="@+id/tvInicialesAlumno"
-                        android:layout_width="@dimen/espacio_grandeXL"
-                        android:layout_height="@dimen/espacio_grandeXL"
-                        android:layout_marginEnd="@dimen/espacio_medio"
-                        android:background="@drawable/bg_avatar_alumno"
-                        android:gravity="center"
-                        android:layout_gravity="top"
-                        android:textColor="@color/white"
-                        android:textSize="@dimen/texto_normalL"
-                        tools:text="JP" />
+                        android:id="@+id/tvNombreProximaClase"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        tools:text="Julian Perez"
+                        android:textSize="@dimen/texto_chico"
+                        android:textColor="@color/primary_text" />
+
+                    <TextView
+                        android:id="@+id/tipoProximaClase"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        tools:text="Clase individual"
+                        android:textSize="@dimen/texto_chico"
+                        android:textColor="@color/secondary_text" />
 
                     <LinearLayout
-                        android:id="@+id/datosProximaClase"
-                        android:layout_width="0dp"
+                        android:id="@+id/detallesProximaClase"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical" >
+                        android:layout_marginTop="@dimen/espacio_minimo"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <ImageView
+                            android:id="@+id/ivIconoHorario"
+                            android:layout_width="@dimen/espacio_medioL"
+                            android:layout_height="@dimen/espacio_medioL"
+                            android:layout_marginEnd="@dimen/espacio_minimo"
+                            android:src="@drawable/ic_schedule_14"
+                            app:tint="@color/secondary_text"
+                            android:contentDescription="@string/horario_clase" />
 
                         <TextView
-                            android:id="@+id/tvNombreProximaClase"
-                            android:layout_width="match_parent"
+                            android:id="@+id/tvHorarioProximaClase"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            tools:text="Julian Perez"
+                            tools:text="08:00 - 09:00"
                             android:textSize="@dimen/texto_chico"
-                            android:textColor="@color/primary_text" />
+                            android:textColor="@color/secondary_text"
+                            android:includeFontPadding="false" />
+
+                        <ImageView
+                            android:id="@+id/ivIconoMarcador"
+                            android:layout_width="@dimen/espacio_medioL"
+                            android:layout_height="@dimen/espacio_medioL"
+                            android:layout_marginStart="@dimen/espacio_base"
+                            android:layout_marginEnd="@dimen/espacio_minimo"
+                            android:src="@drawable/ic_marcador_14"
+                            app:tint="@color/secondary_text"
+                            android:contentDescription="@string/cancha" />
 
                         <TextView
-                            android:id="@+id/tipoProximaClase"
-                            android:layout_width="match_parent"
+                            android:id="@+id/tvCanchaProximaClase"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            tools:text="Clase individual"
+                            android:includeFontPadding="false"
                             android:textSize="@dimen/texto_chico"
-                            android:textColor="@color/secondary_text" />
-                        
-                        <LinearLayout
-                            android:id="@+id/detallesProximaClase"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/espacio_minimo"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical">
-
-                            <ImageView
-                                android:id="@+id/ivIconoHorario"
-                                android:layout_width="@dimen/espacio_medioL"
-                                android:layout_height="@dimen/espacio_medioL"
-                                android:layout_marginEnd="@dimen/espacio_minimo"
-                                android:src="@drawable/ic_schedule_14"
-                                app:tint="@color/secondary_text"
-                                android:contentDescription="@string/horario_clase" />
-
-                            <TextView
-                                android:id="@+id/tvHorarioProximaClase"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                tools:text="08:00 - 09:00"
-                                android:textSize="@dimen/texto_chico"
-                                android:textColor="@color/secondary_text"
-                                android:includeFontPadding="false" />
-
-                            <ImageView
-                                android:id="@+id/ivIconoMarcador"
-                                android:layout_width="@dimen/espacio_medioL"
-                                android:layout_height="@dimen/espacio_medioL"
-                                android:layout_marginStart="@dimen/espacio_base"
-                                android:layout_marginEnd="@dimen/espacio_minimo"
-                                android:src="@drawable/ic_marcador_14"
-                                app:tint="@color/secondary_text"
-                                android:contentDescription="@string/cancha" />
-
-                            <TextView
-                                android:id="@+id/tvCanchaProximaClase"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:includeFontPadding="false"
-                                android:textSize="@dimen/texto_chico"
-                                android:textColor="@color/secondary_text"
-                                tools:text="Cancha 1" />
-
-                        </LinearLayout>
+                            android:textColor="@color/secondary_text"
+                            tools:text="Cancha 1" />
 
                     </LinearLayout>
 
-                    <ImageView
-                        android:id="@+id/ivFlechaProximaClase"
-                        android:layout_width="@dimen/espacio_grande"
-                        android:layout_height="@dimen/espacio_grande"
-                        android:layout_marginStart="@dimen/espacio_chico"
-                        android:src="@drawable/ic_angulo_pequeno_derecho_24"
-                        app:tint="@color/secondary_text" />
-
                 </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/ivFlechaProximaClase"
+                    android:layout_width="@dimen/espacio_grande"
+                    android:layout_height="@dimen/espacio_grande"
+                    android:layout_marginStart="@dimen/espacio_chico"
+                    android:src="@drawable/ic_angulo_pequeno_derecho_24"
+                    app:tint="@color/secondary_text"
+                    android:importantForAccessibility="no"/>
+
 
             </LinearLayout>
 
@@ -552,20 +546,12 @@
                         android:textSize="@dimen/texto_chico"
                         android:textColor="@color/primary_text"
                         android:includeFontPadding="false" />
-
                 </LinearLayout>
-
-
 
             </GridLayout>
 
-
-
-
         </LinearLayout>
 
-
     </LinearLayout>
-
 
 </ScrollView>

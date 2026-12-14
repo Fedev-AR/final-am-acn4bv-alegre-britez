@@ -1,8 +1,10 @@
-package com.example.parcial_1_am_acn4bv_alegre_britez;
+package com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels;
 
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+
+import com.example.parcial_1_am_acn4bv_alegre_britez.models.Alumno;
 
 import java.util.ArrayList;
 
@@ -30,7 +32,11 @@ public class AlumnosViewModel extends ViewModel {
 
     public void agregarAlumno(Alumno alumno) {
 
-        ArrayList<Alumno> lista = new ArrayList<>(alumnos.getValue());
+        ArrayList<Alumno> listaActual = alumnos.getValue();
+
+        ArrayList<Alumno> lista = listaActual != null
+                ? new ArrayList<>(listaActual)
+                : new ArrayList<>();
 
         lista.add(alumno);
 

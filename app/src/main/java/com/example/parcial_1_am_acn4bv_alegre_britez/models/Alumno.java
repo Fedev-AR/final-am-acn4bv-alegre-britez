@@ -1,10 +1,10 @@
-package com.example.parcial_1_am_acn4bv_alegre_britez;
+package com.example.parcial_1_am_acn4bv_alegre_britez.models;
 
 public class Alumno {
-    private String nombre;
-    private String modalidad;
-    private String telefono;
-    private String colorAvatar;
+    private final String nombre;
+    private final String modalidad;
+    private final String telefono;
+    private final String colorAvatar;
 
     public Alumno(String nombre, String modalidad, String telefono, String colorAvatar) {
         this.nombre = nombre;

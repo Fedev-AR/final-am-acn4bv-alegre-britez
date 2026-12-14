@@ -1,12 +1,12 @@
-package com.example.parcial_1_am_acn4bv_alegre_britez;
+package com.example.parcial_1_am_acn4bv_alegre_britez.models;
 
 public class Clase {
-    private String alumno;
-    private String fecha;
-    private String hora;
-    private int duracion;
-    private String tipoClase;
-    private String cancha;
+    private final String alumno;
+    private final String fecha;
+    private final String hora;
+    private final int duracion;
+    private final String tipoClase;
+    private final String cancha;
 
     public Clase (String alumno, String fecha, String hora, int duracion, String tipoClase, String cancha) {
         this.alumno = alumno;
