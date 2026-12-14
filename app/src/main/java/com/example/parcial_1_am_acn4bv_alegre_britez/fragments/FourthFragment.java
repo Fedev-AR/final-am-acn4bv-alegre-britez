@@ -16,8 +16,6 @@ public class FourthFragment extends Fragment {
                              ViewGroup container,
                              Bundle savedInstanceState) {
 
-        View view = inflater.inflate(R.layout.fragment_fourth, container, false);
-
-        return view;
+        return inflater.inflate(R.layout.fragment_fourth, container, false);
     }
 }

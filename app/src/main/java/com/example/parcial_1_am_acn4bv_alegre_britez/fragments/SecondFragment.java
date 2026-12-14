@@ -31,6 +31,8 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import java.util.ArrayList;
 import android.util.TypedValue;
 
+import androidx.annotation.NonNull;
+
 public class SecondFragment extends Fragment {
     private static final int HORA_INICIO_AGENDA = 8;
     private static final int HORA_FIN_AGENDA = 20;
@@ -61,7 +63,7 @@ public class SecondFragment extends Fragment {
     }
 
     @Override
-    public void onViewCreated(View view, Bundle savedInstanceState) {
+    public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
         clasesViewModel.getClases().observe(getViewLifecycleOwner(), lista -> {
@@ -92,7 +94,7 @@ public class SecondFragment extends Fragment {
         TextView tvFechaAgenda = view.findViewById(R.id.tvFechaAgenda);
 
         SimpleDateFormat formatoFecha = new SimpleDateFormat(
-                "EEEE d 'de' MMMM", new Locale("es", "AR")
+                "EEEE d 'de' MMMM", Locale.forLanguageTag("es-AR")
         );
 
         tvFechaAgenda.setText(
@@ -356,8 +358,7 @@ public class SecondFragment extends Fragment {
         contenedorClases.removeAllViews();
 
         SimpleDateFormat formato = new SimpleDateFormat(
-                "dd/MM/yyyy",
-                new Locale("es", "AR")
+                "EEEE d 'de' MMMM", Locale.forLanguageTag("es-AR")
         );
 
         String fechaSeleccionada = formato.format(

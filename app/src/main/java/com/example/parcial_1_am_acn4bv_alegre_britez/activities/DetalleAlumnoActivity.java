@@ -22,6 +22,8 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
+import androidx.annotation.NonNull;
+
 public class DetalleAlumnoActivity extends AppCompatActivity {
 
     private TextView tvNombre;
@@ -79,17 +81,21 @@ public class DetalleAlumnoActivity extends AppCompatActivity {
         ApiService apiService = RetrofitClient.getClient()
                 .create(ApiService.class);
 
-        apiService.obtenerPost().enqueue(new Callback<Post>() {
+        apiService.obtenerPost().enqueue(new Callback<>() {
 
             @Override
-            public void onResponse(Call<Post> call, Response<Post> response) {
+            public void onResponse(@NonNull Call<Post> call, @NonNull Response<Post> response) {
 
                 if (response.isSuccessful() && response.body() != null) {
 
                     Post post = response.body();
 
                     tvContenidoApi.setText(
-                            post.getTitle() + "\n\n" + post.getBody()
+                            getString(
+                                    R.string.formato_contenido_api,
+                                    post.getTitle(),
+                                    post.getBody()
+                            )
                     );
 
                 } else {
@@ -98,7 +104,7 @@ public class DetalleAlumnoActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onFailure(Call<Post> call, Throwable t) {
+            public void onFailure(@NonNull Call<Post> call, @NonNull Throwable t) {
                 tvContenidoApi.setText(R.string.error_conexion);
                 Log.e("RETROFIT", "Error al consultar la API", t);
             }

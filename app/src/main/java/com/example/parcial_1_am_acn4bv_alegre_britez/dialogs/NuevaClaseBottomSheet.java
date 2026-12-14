@@ -80,8 +80,12 @@ public class NuevaClaseBottomSheet extends BottomSheetDialogFragment {
 
         nombresAlumnos.add(getString(R.string.seleccionar));
 
-        for (Alumno alumno : alumnosViewModel.getAlumnos().getValue()) {
-            nombresAlumnos.add(alumno.getNombre());
+        ArrayList<Alumno> listaAlumnos = alumnosViewModel.getAlumnos().getValue();
+
+        if (listaAlumnos != null) {
+            for (Alumno alumno : listaAlumnos) {
+                nombresAlumnos.add(alumno.getNombre());
+            }
         }
 
         String[] alumnos = nombresAlumnos.toArray(new String[0]);
@@ -155,7 +159,7 @@ public class NuevaClaseBottomSheet extends BottomSheetDialogFragment {
 
         SimpleDateFormat formatoFechaClase = new SimpleDateFormat(
                 "dd/MM/yyyy",
-                new Locale("es", "AR")
+                Locale.forLanguageTag("es-AR")
         );
 
         DatePickerDialog datePicker = new DatePickerDialog(
@@ -361,7 +365,13 @@ public class NuevaClaseBottomSheet extends BottomSheetDialogFragment {
         int inicioNueva = convertirHoraAMinutos(nuevaClase.getHora());
         int finNueva = inicioNueva + nuevaClase.getDuracion();
 
-        for (Clase clase : clasesViewModel.getClases().getValue()) {
+        ArrayList<Clase> listaClases = clasesViewModel.getClases().getValue();
+
+        if (listaClases == null) {
+            return false;
+        }
+
+        for (Clase clase : listaClases) {
 
             if (clase.getFecha().equals(nuevaClase.getFecha())) {
 

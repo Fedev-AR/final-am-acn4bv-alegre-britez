@@ -32,7 +32,11 @@ public class AlumnosViewModel extends ViewModel {
 
     public void agregarAlumno(Alumno alumno) {
 
-        ArrayList<Alumno> lista = new ArrayList<>(alumnos.getValue());
+        ArrayList<Alumno> listaActual = alumnos.getValue();
+
+        ArrayList<Alumno> lista = listaActual != null
+                ? new ArrayList<>(listaActual)
+                : new ArrayList<>();
 
         lista.add(alumno);
 

@@ -36,7 +36,6 @@
     <dimen name="radio_borde_normal">12dp</dimen>
     <dimen name="radio_borde_selector">10dp</dimen>
     <dimen name="radio_borde_chip">20dp</dimen>
-    <dimen name="radio_borde_medio">24dp</dimen>
     <dimen name="radio_borde_grande">30dp</dimen>
 
     <!-- GROSORES DE BORDES -->

@@ -15,7 +15,11 @@ public class ClasesViewModel extends ViewModel {
 
     public void agregarClase(Clase nuevaClase) {
 
-        ArrayList<Clase> lista = new ArrayList<>(clases.getValue());
+        ArrayList<Clase> listaActual = clases.getValue();
+
+        ArrayList<Clase> lista = listaActual != null
+                ? new ArrayList<>(listaActual)
+                : new ArrayList<>();
 
         lista.add(nuevaClase);
 

@@ -16,6 +16,8 @@ import androidx.fragment.app.FragmentActivity;
 import com.example.parcial_1_am_acn4bv_alegre_britez.models.Alumno;
 import com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.AlumnosViewModel;
 
+import java.util.ArrayList;
+
 public class NuevoAlumnoDialog {
     private final Context context;
     private final AlumnosViewModel alumnosViewModel;
@@ -95,12 +97,8 @@ public class NuevoAlumnoDialog {
     }
 
     private void configurarEventos(AlertDialog dialog) {
-
-        dialog.setOnShowListener(v -> {
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE)
-                    .setOnClickListener(boton -> guardarAlumno(dialog));
-
-        });
+        dialog.setOnShowListener(v -> dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                .setOnClickListener(boton -> guardarAlumno(dialog)));
     }
 
     private void guardarAlumno(AlertDialog dialog) {
@@ -140,7 +138,9 @@ public class NuevoAlumnoDialog {
 
     private String obtenerColorAvatar() {
 
-        int cantidadAlumnos = alumnosViewModel.getAlumnos().getValue().size();
+        ArrayList<Alumno> listaAlumnos = alumnosViewModel.getAlumnos().getValue();
+
+        int cantidadAlumnos = listaAlumnos != null ? listaAlumnos.size() : 0;
 
         return paletaColores[cantidadAlumnos % paletaColores.length];
     }

@@ -19,6 +19,7 @@ import com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.ClasesViewModel;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
@@ -26,6 +27,8 @@ import java.util.TimeZone;
 
 import java.util.HashSet;
 import java.util.Set;
+
+import androidx.annotation.NonNull;
 
 public class FirstFragment extends Fragment {
 
@@ -48,12 +51,12 @@ public class FirstFragment extends Fragment {
     }
 
     @Override
-    public void onViewCreated(View view, Bundle savedInstanceState) {
+    public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        clasesViewModel.getClases().observe(getViewLifecycleOwner(), lista -> {
-            actualizarInicio(view);
-        });
+        clasesViewModel.getClases().observe(getViewLifecycleOwner(), clases ->
+                actualizarInicio(view)
+        );
     }
 
     @Override
@@ -65,7 +68,7 @@ public class FirstFragment extends Fragment {
 
     private String obtenerFechaHoy() {
         SimpleDateFormat formato = new SimpleDateFormat(
-                "dd/MM/yyyy", new Locale("es", "AR")
+                "dd/MM/yyyy", Locale.forLanguageTag("es-AR")
         );
 
         formato.setTimeZone(TimeZone.getTimeZone(ZONA_HORARIA));
@@ -109,7 +112,7 @@ public class FirstFragment extends Fragment {
         Calendar calendario = Calendar.getInstance();
 
         SimpleDateFormat formatoFecha = new SimpleDateFormat(
-                "EEEE d 'de' MMMM", new Locale("es", "AR")
+                "dd/MM/yyyy", Locale.forLanguageTag("es-AR")
         );
 
         tvFechaResumen.setText(formatoFecha.format(calendario.getTime()));
@@ -135,13 +138,20 @@ public class FirstFragment extends Fragment {
         });
     }
 
+    private ArrayList<Clase> obtenerClases() {
+
+        ArrayList<Clase> lista = clasesViewModel.getClases().getValue();
+
+        return lista != null ? lista : new ArrayList<>();
+    }
+
     private int contarClasesHoy() {
 
         String fechaHoy = obtenerFechaHoy();
 
         int cantidad = 0;
 
-        for (Clase clase : clasesViewModel.getClases().getValue()) {
+        for (Clase clase : obtenerClases()) {
             if (clase.getFecha().equals(fechaHoy)) {
                 cantidad++;
             }
@@ -156,7 +166,7 @@ public class FirstFragment extends Fragment {
 
         Set<String> alumnosHoy = new HashSet<>();
 
-        for (Clase clase : clasesViewModel.getClases().getValue()) {
+        for (Clase clase : obtenerClases()) {
             if (clase.getFecha().equals(fechaHoy)) {
                 alumnosHoy.add(clase.getAlumno().trim().toLowerCase(Locale.ROOT));
             }
@@ -167,13 +177,13 @@ public class FirstFragment extends Fragment {
 
     private int contarClasesPendientes() {
         SimpleDateFormat formato = new SimpleDateFormat(
-                "dd/MM/yyyy", new Locale("es", "AR")
+                "dd/MM/yyyy", Locale.forLanguageTag("es-AR")
         );
 
         String fechaHoy = formato.format(Calendar.getInstance().getTime());
 
         SimpleDateFormat formatoHora = new SimpleDateFormat(
-                "HH:mm", new Locale("es", "AR")
+                "dd/MM/yyyy", Locale.forLanguageTag("es-AR")
         );
 
         formatoHora.setTimeZone(TimeZone.getTimeZone(ZONA_HORARIA));
@@ -184,7 +194,7 @@ public class FirstFragment extends Fragment {
 
         int pendientes = 0;
 
-        for (Clase clase : clasesViewModel.getClases().getValue()) {
+        for (Clase clase : obtenerClases()) {
 
             if (clase.getFecha().equals(fechaHoy)
                     && clase.getHora().compareTo(horaActual) > 0) {
@@ -210,7 +220,7 @@ public class FirstFragment extends Fragment {
 
         Date ahora = new Date();
 
-        for (Clase clase : clasesViewModel.getClases().getValue()) {
+        for (Clase clase : obtenerClases()) {
 
             try {
                 Date fechaClase = formato.parse(
@@ -311,6 +321,10 @@ public class FirstFragment extends Fragment {
         );
 
         Date inicio = formatoHora.parse(horaInicio);
+
+        if (inicio == null) {
+            throw new ParseException("Hora de inicio inválida", 0);
+        }
 
         Calendar calendario = Calendar.getInstance();
         calendario.setTime(inicio);
