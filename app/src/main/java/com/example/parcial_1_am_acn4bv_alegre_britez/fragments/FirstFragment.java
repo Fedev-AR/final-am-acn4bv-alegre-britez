@@ -9,7 +9,6 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.example.parcial_1_am_acn4bv_alegre_britez.R;
@@ -25,8 +24,12 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.TimeZone;
 
+import java.util.HashSet;
+import java.util.Set;
+
 public class FirstFragment extends Fragment {
 
+    private static final String ZONA_HORARIA = "America/Argentina/Buenos_Aires";
     private ClasesViewModel clasesViewModel;
 
     @Override
@@ -38,36 +41,8 @@ public class FirstFragment extends Fragment {
 
         clasesViewModel = new ViewModelProvider(requireActivity()).get(ClasesViewModel.class);
 
-        TextView tvCantidadAlumnos = view.findViewById(R.id.tvCantidadAlumnos);
-        TextView tvSaludo = view.findViewById(R.id.tvSaludo);
-        TextView tvFechaResumen = view.findViewById(R.id.tvFechaResumen);
-
-        tvSaludo.setText(R.string.bienvenida);
-
-        Calendar calendario = Calendar.getInstance();
-
-        SimpleDateFormat formatoFecha = new SimpleDateFormat(
-                "EEEE d 'de' MMMM", new Locale("es", "AR")
-        );
-
-        tvFechaResumen.setText(formatoFecha.format(calendario.getTime()));
-
-        View accesoNuevaClase = view.findViewById(R.id.accesoNuevaClase);
-
-        accesoNuevaClase.setOnClickListener(v -> {
-            NuevaClaseBottomSheet modal = new NuevaClaseBottomSheet();
-            modal.show(getParentFragmentManager(), "NuevaClaseBottomSheet");
-        });
-
-        View accesoAgregarAlumno = view.findViewById(R.id.accesoAgregarAlumno);
-
-        accesoAgregarAlumno.setOnClickListener(v -> {
-            NuevoAlumnoDialog dialog = new NuevoAlumnoDialog(
-                    requireActivity(),
-                    null
-            );
-            dialog.mostrar();
-        });
+        configurarEncabezado(view);
+        configurarEventos(view);
 
         return view;
     }
@@ -86,6 +61,16 @@ public class FirstFragment extends Fragment {
         super.onResume();
 
         actualizarInicio(requireView());
+    }
+
+    private String obtenerFechaHoy() {
+        SimpleDateFormat formato = new SimpleDateFormat(
+                "dd/MM/yyyy", new Locale("es", "AR")
+        );
+
+        formato.setTimeZone(TimeZone.getTimeZone(ZONA_HORARIA));
+
+        return formato.format(new Date());
     }
 
     private void actualizarInicio(View view) {
@@ -114,16 +99,45 @@ public class FirstFragment extends Fragment {
         mostrarProximaClase(view);
     }
 
+    private void configurarEncabezado(View view) {
+
+        TextView tvSaludo = view.findViewById(R.id.tvSaludo);
+        TextView tvFechaResumen = view.findViewById(R.id.tvFechaResumen);
+
+        tvSaludo.setText(R.string.bienvenida);
+
+        Calendar calendario = Calendar.getInstance();
+
+        SimpleDateFormat formatoFecha = new SimpleDateFormat(
+                "EEEE d 'de' MMMM", new Locale("es", "AR")
+        );
+
+        tvFechaResumen.setText(formatoFecha.format(calendario.getTime()));
+    }
+
+    private void configurarEventos(View view) {
+
+        View accesoNuevaClase = view.findViewById(R.id.accesoNuevaClase);
+
+        accesoNuevaClase.setOnClickListener(v -> {
+            NuevaClaseBottomSheet modal = new NuevaClaseBottomSheet();
+            modal.show(getParentFragmentManager(), "NuevaClaseBottomSheet");
+        });
+
+        View accesoAgregarAlumno = view.findViewById(R.id.accesoAgregarAlumno);
+
+        accesoAgregarAlumno.setOnClickListener(v -> {
+            NuevoAlumnoDialog dialog = new NuevoAlumnoDialog(
+                    requireActivity(),
+                    null
+            );
+            dialog.mostrar();
+        });
+    }
+
     private int contarClasesHoy() {
-        SimpleDateFormat formato = new SimpleDateFormat(
-                "dd/MM/yyyy", new Locale("es", "AR")
-        );
 
-        formato.setTimeZone(
-                java.util.TimeZone.getTimeZone("America/Argentina/Buenos_Aires")
-        );
-
-        String fechaHoy = formato.format(Calendar.getInstance().getTime());
+        String fechaHoy = obtenerFechaHoy();
 
         int cantidad = 0;
 
@@ -138,20 +152,11 @@ public class FirstFragment extends Fragment {
 
     private int contarAlumnosHoy() {
 
-        SimpleDateFormat formato = new SimpleDateFormat(
-                "dd/MM/yyyy", new Locale("es", "AR")
-        );
+        String fechaHoy = obtenerFechaHoy();
 
-        formato.setTimeZone(
-                TimeZone.getTimeZone("America/Argentina/Buenos_Aires")
-        );
-
-        String fechaHoy = formato.format(new Date());
-
-        java.util.Set<String> alumnosHoy = new java.util.HashSet<>();
+        Set<String> alumnosHoy = new HashSet<>();
 
         for (Clase clase : clasesViewModel.getClases().getValue()) {
-
             if (clase.getFecha().equals(fechaHoy)) {
                 alumnosHoy.add(clase.getAlumno().trim().toLowerCase(Locale.ROOT));
             }
@@ -171,13 +176,11 @@ public class FirstFragment extends Fragment {
                 "HH:mm", new Locale("es", "AR")
         );
 
-        formatoHora.setTimeZone(
-                java.util.TimeZone.getTimeZone("America/Argentina/Buenos_Aires")
-        );
+        formatoHora.setTimeZone(TimeZone.getTimeZone(ZONA_HORARIA));
 
         String horaActual = formatoHora.format(Calendar.getInstance().getTime());
 
-        android.util.Log.d("HORARIO", "Hora actual: " + horaActual);
+        Log.d("HORARIO", "Hora actual: " + horaActual);
 
         int pendientes = 0;
 
@@ -201,9 +204,7 @@ public class FirstFragment extends Fragment {
                 "dd/MM/yyyy HH:mm", Locale.getDefault()
         );
 
-        formato.setTimeZone(
-                TimeZone.getTimeZone("America/Argentina/Buenos_Aires")
-        );
+        formato.setTimeZone(TimeZone.getTimeZone(ZONA_HORARIA));
 
         formato.setLenient(false);
 
@@ -242,17 +243,11 @@ public class FirstFragment extends Fragment {
         TextView tvCancha = view.findViewById(R.id.tvCanchaProximaClase);
         TextView tvIniciales = view.findViewById(R.id.tvInicialesAlumno);
 
-        ImageView ivIconoHorario = view.findViewById(R.id.ivIconoHorario);
-        ImageView ivIconoCancha = view.findViewById(R.id.ivIconoMarcador);
-        ImageView ivFlecha = view.findViewById(R.id.ivFlechaProximaClase);
-
+        actualizarVisibilidadProximaClase(view, proximaClase != null);
 
         if (proximaClase != null) {
 
             tvIniciales.setVisibility(View.VISIBLE);
-            ivIconoHorario.setVisibility(View.VISIBLE);
-            ivIconoCancha.setVisibility(View.VISIBLE);
-            ivFlecha.setVisibility(View.VISIBLE);
 
             tvNombre.setText(proximaClase.getAlumno());
             tvTipo.setText(
@@ -265,36 +260,17 @@ public class FirstFragment extends Fragment {
 
             String horaInicio = proximaClase.getHora();
 
-            SimpleDateFormat formatoHora = new SimpleDateFormat(
-                    "HH:mm", Locale.getDefault()
-            );
-
-            String nombreAlumno = proximaClase.getAlumno().trim();
-
-            String[] partesNombre = nombreAlumno.split("\\s+");
-
-            String iniciales = "";
-
-            if (partesNombre.length > 0 && !partesNombre[0].isEmpty()) {
-                iniciales += partesNombre[0].substring(0, 1);
-            }
-
-            if (partesNombre.length > 1) {
-                iniciales += partesNombre[partesNombre.length - 1].substring(0, 1);
-            }
-
-            tvIniciales.setText(iniciales.toUpperCase(Locale.getDefault()));
+            tvIniciales.setText(obtenerIniciales(proximaClase.getAlumno()));
 
             try {
-                Date inicio = formatoHora.parse(horaInicio);
+                String horaFin = calcularHoraFin(
+                        horaInicio, proximaClase.getDuracion()
+                );
 
-                Calendar calendario = Calendar.getInstance();
-                calendario.setTime(inicio);
-                calendario.add(Calendar.MINUTE, proximaClase.getDuracion());
+                tvHorario.setText(getString(
+                        R.string.formato_rango_horario, horaInicio, horaFin
+                ));
 
-                String horaFin = formatoHora.format(calendario.getTime());
-
-                tvHorario.setText(getString(R.string.formato_rango_horario, horaInicio, horaFin));
             } catch (ParseException e) {
                 Log.e("FirstFragment", "Error al calcular horario", e);
                 tvHorario.setText("");
@@ -307,10 +283,50 @@ public class FirstFragment extends Fragment {
             tvIniciales.setText("");
 
             tvIniciales.setVisibility(View.GONE);
-            ivIconoHorario.setVisibility(View.GONE);
-            ivIconoCancha.setVisibility(View.GONE);
-            ivFlecha.setVisibility(View.GONE);
         }
+    }
+
+    private String obtenerIniciales(String nombre) {
+
+        String[] partesNombre = nombre.trim().split("\\s+");
+
+        String iniciales = "";
+
+        if (partesNombre.length > 0 && !partesNombre[0].isEmpty()) {
+            iniciales += partesNombre[0].substring(0, 1);
+        }
+
+        if (partesNombre.length > 1) {
+            iniciales += partesNombre[partesNombre.length - 1].substring(0, 1);
+        }
+
+        return iniciales.toUpperCase(Locale.getDefault());
+    }
+
+    private String calcularHoraFin(String horaInicio, int duracion)
+            throws ParseException {
+
+        SimpleDateFormat formatoHora = new SimpleDateFormat(
+                "HH:mm", Locale.getDefault()
+        );
+
+        Date inicio = formatoHora.parse(horaInicio);
+
+        Calendar calendario = Calendar.getInstance();
+        calendario.setTime(inicio);
+        calendario.add(Calendar.MINUTE, duracion);
+
+        return formatoHora.format(calendario.getTime());
+    }
+
+    private void actualizarVisibilidadProximaClase(View view, boolean hayClase) {
+
+        int visibilidad = hayClase ? View.VISIBLE : View.GONE;
+
+        view.findViewById(R.id.tvInicialesAlumno).setVisibility(visibilidad);
+        view.findViewById(R.id.ivIconoHorario).setVisibility(visibilidad);
+        view.findViewById(R.id.ivIconoMarcador).setVisibility(visibilidad);
+        view.findViewById(R.id.ivFlechaProximaClase).setVisibility(visibilidad);
     }
 
 }
