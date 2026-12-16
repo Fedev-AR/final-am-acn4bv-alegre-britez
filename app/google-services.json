@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "391141457014",
-    "project_id": "am-firebase-auth",
-    "storage_bucket": "am-firebase-auth.firebasestorage.app"
+    "project_number": "1044140564618",
+    "project_id": "final-am-acn4bv-alegre-b-68c8e",
+    "storage_bucket": "final-am-acn4bv-alegre-b-68c8e.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:391141457014:android:f75c1a91fc6ee1371ef357",
+        "mobilesdk_app_id": "1:1044140564618:android:39ca5a09381dd8a5664d73",
         "android_client_info": {
           "package_name": "com.example.parcial_1_am_acn4bv_alegre_britez"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyD1vo5BraOhLwPr917jZlmwCP5evboKlGY"
+          "current_key": "AIzaSyDZPTyk-uTa28wrljJvdlnDurhMoB9ZYdU"
         }
       ],
       "services": {
