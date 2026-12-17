@@ -1,7 +1,5 @@
 package com.example.parcial_1_am_acn4bv_alegre_britez.dialogs;
 
-import com.example.parcial_1_am_acn4bv_alegre_britez.R;
-
 import android.app.AlertDialog;
 import android.content.Context;
 import android.widget.ArrayAdapter;
@@ -10,9 +8,11 @@ import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.Toast;
 
-import androidx.lifecycle.ViewModelProvider;
 import androidx.fragment.app.FragmentActivity;
+import androidx.lifecycle.ViewModelProvider;
 
+import com.example.parcial_1_am_acn4bv_alegre_britez.R;
+import com.example.parcial_1_am_acn4bv_alegre_britez.firebase.FirestoreManager;
 import com.example.parcial_1_am_acn4bv_alegre_britez.models.Alumno;
 import com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.AlumnosViewModel;
 
@@ -21,6 +21,7 @@ import java.util.ArrayList;
 public class NuevoAlumnoDialog {
     private final Context context;
     private final AlumnosViewModel alumnosViewModel;
+    private final FirestoreManager firestoreManager;
     private final String[] paletaColores;
     private final Runnable onAlumnoGuardado;
     private EditText inputNombre;
@@ -31,13 +32,13 @@ public class NuevoAlumnoDialog {
         this.context = activity;
         this.alumnosViewModel = new ViewModelProvider(activity)
                 .get(AlumnosViewModel.class);
+        this.firestoreManager = new FirestoreManager();
         this.onAlumnoGuardado = onAlumnoGuardado;
         this.paletaColores = context.getResources()
                 .getStringArray(R.array.paleta_colores_avatar);
     }
 
     public void mostrar() {
-
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
 
         builder.setTitle(R.string.modal_nuevo_alumno_titulo);
@@ -54,7 +55,6 @@ public class NuevoAlumnoDialog {
     }
 
     private LinearLayout crearFormulario() {
-
         LinearLayout layoutDialogo = new LinearLayout(context);
         layoutDialogo.setOrientation(LinearLayout.VERTICAL);
 
@@ -81,7 +81,6 @@ public class NuevoAlumnoDialog {
     }
 
     private void configurarSpinnerModalidad() {
-
         String[] opciones = {
                 context.getString(R.string.tipo_individual),
                 context.getString(R.string.tipo_grupal)
@@ -102,7 +101,6 @@ public class NuevoAlumnoDialog {
     }
 
     private void guardarAlumno(AlertDialog dialog) {
-
         String nombre = inputNombre.getText().toString().trim();
 
         if (nombre.isEmpty()) {
@@ -133,11 +131,12 @@ public class NuevoAlumnoDialog {
                 Toast.LENGTH_SHORT
         ).show();
 
+        firestoreManager.guardarAlumno(context, nuevoAlumno, null);
+
         dialog.dismiss();
     }
 
     private String obtenerColorAvatar() {
-
         ArrayList<Alumno> listaAlumnos = alumnosViewModel.getAlumnos().getValue();
 
         int cantidadAlumnos = listaAlumnos != null ? listaAlumnos.size() : 0;
