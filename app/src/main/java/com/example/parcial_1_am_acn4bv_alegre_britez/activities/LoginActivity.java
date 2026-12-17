@@ -13,7 +13,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.parcial_1_am_acn4bv_alegre_britez.R;
+import com.example.parcial_1_am_acn4bv_alegre_britez.firebase.FirestoreManager;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.DocumentSnapshot;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -21,6 +23,7 @@ public class LoginActivity extends AppCompatActivity {
     private Button btnLogin;
     private Button btnRegister;
     private FirebaseAuth auth;
+    private FirestoreManager firestoreManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,6 +32,7 @@ public class LoginActivity extends AppCompatActivity {
         setContentView(R.layout.activity_login);
 
         auth = FirebaseAuth.getInstance();
+        firestoreManager = new FirestoreManager();
 
         inicializarComponentes();
         configurarEventos();
@@ -48,7 +52,6 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void configurarEventos() {
-
         btnRegister.setOnClickListener(v -> {
             Intent intent = new Intent(LoginActivity.this, RegisterActivity.class);
             startActivity(intent);
@@ -58,7 +61,6 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void iniciarSesion() {
-
         String email = etEmail.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
 
@@ -70,15 +72,48 @@ public class LoginActivity extends AppCompatActivity {
         auth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, task -> {
                     if (task.isSuccessful()) {
-                        Toast.makeText(this, R.string.login_exitoso,
-                                Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, R.string.login_exitoso, Toast.LENGTH_SHORT).show();
 
-                        startActivity(new Intent(this, MainActivity.class));
-                        finish();
+                        String uid = auth.getCurrentUser() != null ? auth.getCurrentUser().getUid() : null;
+                        if (uid != null) {
+                            firestoreManager.obtenerUsuarioPorUid(this, uid, new FirestoreManager.OnUsuarioCargadoListener() {
+                                @Override
+                                public void onSuccess(DocumentSnapshot doc) {
+                                    // Si querés leer algún campo luego, por ejemplo:
+                                    // String nombre = doc.getString("nombre");
+                                    startActivity(new Intent(LoginActivity.this, MainActivity.class));
+                                    finish();
+                                }
+
+                                @Override
+                                public void onFailure(Exception e) {
+                                    startActivity(new Intent(LoginActivity.this, MainActivity.class));
+                                    finish();
+                                }
+                            });
+                        } else {
+                            startActivity(new Intent(this, MainActivity.class));
+                            finish();
+                        }
                     } else {
-                        Toast.makeText(this, R.string.error_login,
-                                Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, R.string.error_login, Toast.LENGTH_SHORT).show();
                     }
                 });
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    ///////////////////////////////////////////////////// FIN ///////////////////////////////////////
 }

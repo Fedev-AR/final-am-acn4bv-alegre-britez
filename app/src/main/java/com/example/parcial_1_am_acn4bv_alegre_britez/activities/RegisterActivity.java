@@ -14,7 +14,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.parcial_1_am_acn4bv_alegre_britez.R;
+import com.example.parcial_1_am_acn4bv_alegre_britez.firebase.FirestoreManager;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 public class RegisterActivity extends AppCompatActivity {
 
@@ -22,6 +24,7 @@ public class RegisterActivity extends AppCompatActivity {
     private Button btnRegister;
     private ImageButton btnVolver;
     private FirebaseAuth auth;
+    private FirestoreManager firestoreManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,6 +33,7 @@ public class RegisterActivity extends AppCompatActivity {
         setContentView(R.layout.activity_register);
 
         auth = FirebaseAuth.getInstance();
+        firestoreManager = new FirestoreManager();
 
         inicializarComponentes();
         configurarEventos();
@@ -54,7 +58,6 @@ public class RegisterActivity extends AppCompatActivity {
     }
 
     private void registrarUsuario() {
-
         String email = etEmail.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
 
@@ -76,8 +79,27 @@ public class RegisterActivity extends AppCompatActivity {
                         Toast.makeText(this, R.string.registro_exitoso,
                                 Toast.LENGTH_SHORT).show();
 
-                        startActivity(new Intent(this, LoginActivity.class));
-                        finish();
+                        FirebaseUser currentUser = auth.getCurrentUser();
+                        String uid = currentUser != null ? currentUser.getUid() : null;
+
+                        if (uid != null) {
+                            firestoreManager.guardarUsuarioNuevo(this, uid, email, new FirestoreManager.OnOperacionListener() {
+                                @Override
+                                public void onSuccess() {
+                                    startActivity(new Intent(RegisterActivity.this, LoginActivity.class));
+                                    finish();
+                                }
+
+                                @Override
+                                public void onFailure(Exception e) {
+                                    startActivity(new Intent(RegisterActivity.this, LoginActivity.class));
+                                    finish();
+                                }
+                            });
+                        } else {
+                            startActivity(new Intent(this, LoginActivity.class));
+                            finish();
+                        }
                     } else {
                         String errorMsg = task.getException() != null
                                 ? task.getException().getMessage()
@@ -89,4 +111,41 @@ public class RegisterActivity extends AppCompatActivity {
                     }
                 });
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /////////////////fin/////////////////////
 }
