@@ -3,6 +3,7 @@ import android.content.Context;
 import android.widget.Toast;
 
 import com.example.parcial_1_am_acn4bv_alegre_britez.models.Alumno;
+import com.example.parcial_1_am_acn4bv_alegre_britez.models.Clase;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
@@ -173,6 +174,92 @@ public class FirestoreManager {
                 })
                 .addOnFailureListener(e -> {
                     Toast.makeText(context, "Error al cargar alumnos: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    if (listener != null) {
+                        listener.onFailure(e);
+                    }
+                });
+    }
+   // agendar clase
+    public interface OnClasesCargadasListener {
+        void onSuccess(java.util.List<Clase> clases);
+        void onFailure(Exception e);
+    }
+
+    public void guardarClase(Context context, Clase clase, OnOperacionListener listener) {
+        Map<String, Object> claseData = new HashMap<>();
+        claseData.put("alumno", clase.getAlumno());
+        claseData.put("fecha", clase.getFecha());
+        claseData.put("hora", clase.getHora());
+        claseData.put("duracion", clase.getDuracion());
+        claseData.put("tipoClase", clase.getTipoClase());
+        claseData.put("cancha", clase.getCancha());
+        claseData.put("creadoEn", System.currentTimeMillis());
+
+        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+        if (currentUser != null) {
+            claseData.put("uidUsuario", currentUser.getUid());
+        }
+
+        db.collection("clases")
+                .add(claseData)
+                .addOnSuccessListener(documentReference -> {
+                    Toast.makeText(context, "Clase guardada en Firestore", Toast.LENGTH_SHORT).show();
+                    if (listener != null) {
+                        listener.onSuccess();
+                    }
+                })
+                .addOnFailureListener(e -> {
+                    Toast.makeText(context, "Error al guardar clase en Firestore: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    if (listener != null) {
+                        listener.onFailure(e);
+                    }
+                });
+    }
+
+    public void obtenerClasesDelUsuarioActual(Context context, OnClasesCargadasListener listener) {
+        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+        if (currentUser == null) {
+            Toast.makeText(context, "No hay un usuario autenticado para cargar la agenda", Toast.LENGTH_SHORT).show();
+            if (listener != null) {
+                listener.onSuccess(new java.util.ArrayList<>());
+            }
+            return;
+        }
+
+        String uid = currentUser.getUid();
+
+        db.collection("clases")
+                .whereEqualTo("uidUsuario", uid)
+                .get()
+                .addOnSuccessListener(querySnapshot -> {
+                    java.util.List<Clase> lista = new java.util.ArrayList<>();
+                    for (com.google.firebase.firestore.DocumentSnapshot doc : querySnapshot.getDocuments()) {
+                        String alumno = doc.getString("alumno");
+                        String fecha = doc.getString("fecha");
+                        String hora = doc.getString("hora");
+                        Long duracionLong = doc.getLong("duracion");
+                        int duracion = duracionLong != null ? duracionLong.intValue() : 0;
+                        String tipoClase = doc.getString("tipoClase");
+                        String cancha = doc.getString("cancha");
+
+                        if (alumno != null && fecha != null && hora != null) {
+                            lista.add(new Clase(
+                                    alumno,
+                                    fecha,
+                                    hora,
+                                    duracion,
+                                    tipoClase != null ? tipoClase : "",
+                                    cancha != null ? cancha : ""
+                            ));
+                        }
+                    }
+                    Toast.makeText(context, "Clases cargadas: " + lista.size(), Toast.LENGTH_SHORT).show();
+                    if (listener != null) {
+                        listener.onSuccess(lista);
+                    }
+                })
+                .addOnFailureListener(e -> {
+                    Toast.makeText(context, "Error al cargar clases: " + e.getMessage(), Toast.LENGTH_LONG).show();
                     if (listener != null) {
                         listener.onFailure(e);
                     }
