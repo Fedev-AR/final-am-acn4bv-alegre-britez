@@ -16,30 +16,34 @@ import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import androidx.core.content.ContextCompat;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
-
-import java.util.List;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.example.parcial_1_am_acn4bv_alegre_britez.activities.DetalleAlumnoActivity;
 import com.example.parcial_1_am_acn4bv_alegre_britez.R;
+import com.example.parcial_1_am_acn4bv_alegre_britez.activities.DetalleAlumnoActivity;
 import com.example.parcial_1_am_acn4bv_alegre_britez.dialogs.NuevoAlumnoDialog;
+import com.example.parcial_1_am_acn4bv_alegre_britez.firebase.FirestoreManager;
 import com.example.parcial_1_am_acn4bv_alegre_britez.models.Alumno;
 import com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.AlumnosViewModel;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class ThirdFragment extends Fragment {
     private static final String FILTRO_TODOS = "Todos";
     private static final String FILTRO_INDIVIDUAL = "Individual";
     private static final String FILTRO_GRUPAL = "Grupal";
+
     private LinearLayout contenedorListaAlumnos;
     private TextView chipTodos, chipIndividuales, chipGrupales;
     private EditText etBuscarAlumno;
-    private List<Alumno> listaCompletaAlumnos;
+    private List<Alumno> listaCompletaAlumnos = new ArrayList<>();
     private AlumnosViewModel alumnosViewModel;
+    private FirestoreManager firestoreManager;
     private String filtroModalidadActual = FILTRO_TODOS;
     private String textoBusquedaActual = "";
 
@@ -53,8 +57,12 @@ public class ThirdFragment extends Fragment {
 
         alumnosViewModel = new ViewModelProvider(requireActivity())
                 .get(AlumnosViewModel.class);
+        firestoreManager = new FirestoreManager();
 
-        listaCompletaAlumnos = alumnosViewModel.getAlumnos().getValue();
+        List<Alumno> valorActual = alumnosViewModel.getAlumnos().getValue();
+        if (valorActual != null) {
+            listaCompletaAlumnos = valorActual;
+        }
 
         inicializarComponentes(view);
         configurarEventos(view);
@@ -71,13 +79,36 @@ public class ThirdFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         alumnosViewModel.getAlumnos().observe(getViewLifecycleOwner(), lista -> {
-            listaCompletaAlumnos = lista;
+            listaCompletaAlumnos = lista != null ? lista : new ArrayList<>();
             renderizarListaAlumnos();
         });
+
+        cargarAlumnosDesdeFirestore();
+    }
+
+    private void cargarAlumnosDesdeFirestore() {
+        if (!isAdded()) return;
+
+        firestoreManager.obtenerAlumnosDelUsuarioActual(
+                requireContext(),
+                new FirestoreManager.OnAlumnosCargadosListener() {
+                    @Override
+                    public void onSuccess(List<Alumno> alumnos) {
+                        if (!isAdded()) return;
+                        listaCompletaAlumnos = alumnos != null ? alumnos : new ArrayList<>();
+                        renderizarListaAlumnos();
+                    }
+
+                    @Override
+                    public void onFailure(Exception e) {
+                        if (!isAdded()) return;
+                        renderizarListaAlumnos();
+                    }
+                }
+        );
     }
 
     private void inicializarComponentes(View view) {
-
         contenedorListaAlumnos = view.findViewById(R.id.contenedorListaAlumnos);
         chipTodos = view.findViewById(R.id.chipTodos);
         chipIndividuales = view.findViewById(R.id.chipIndividuales);
@@ -86,7 +117,6 @@ public class ThirdFragment extends Fragment {
     }
 
     private void configurarEventos(View view) {
-
         ImageButton btnAgregarAlumno = view.findViewById(R.id.btnAgregarAlumno);
 
         chipTodos.setOnClickListener(v -> aplicarFiltroModalidad(FILTRO_TODOS));
@@ -94,7 +124,6 @@ public class ThirdFragment extends Fragment {
         chipGrupales.setOnClickListener(v -> aplicarFiltroModalidad(FILTRO_GRUPAL));
 
         etBuscarAlumno.addTextChangedListener(new TextWatcher() {
-
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
 
@@ -111,9 +140,8 @@ public class ThirdFragment extends Fragment {
         btnAgregarAlumno.setOnClickListener(v -> {
             NuevoAlumnoDialog dialog = new NuevoAlumnoDialog(
                     requireActivity(),
-                    null
+                    this::cargarAlumnosDesdeFirestore
             );
-
             dialog.mostrar();
         });
     }
@@ -148,15 +176,12 @@ public class ThirdFragment extends Fragment {
     }
 
     private void renderizarListaAlumnos() {
-
-        if (contenedorListaAlumnos == null) return;
+        if (contenedorListaAlumnos == null || listaCompletaAlumnos == null) return;
 
         contenedorListaAlumnos.removeAllViews();
 
         for (Alumno alumno : listaCompletaAlumnos) {
-
             if (coincideConFiltros(alumno)) {
-
                 contenedorListaAlumnos.addView(crearFilaAlumno(alumno));
                 contenedorListaAlumnos.addView(crearSeparador());
             }
@@ -164,25 +189,23 @@ public class ThirdFragment extends Fragment {
     }
 
     private boolean coincideConFiltros(Alumno alumno) {
-
         boolean coincideModalidad =
                 filtroModalidadActual.equals(FILTRO_TODOS)
-                        || alumno.getModalidad().equalsIgnoreCase(filtroModalidadActual);
+                        || (alumno.getModalidad() != null
+                        && alumno.getModalidad().equalsIgnoreCase(filtroModalidadActual));
 
         boolean coincideBusqueda =
                 textoBusquedaActual.isEmpty()
-                        || alumno.getNombre().toLowerCase().contains(textoBusquedaActual);
+                        || (alumno.getNombre() != null
+                        && alumno.getNombre().toLowerCase().contains(textoBusquedaActual));
 
         return coincideModalidad && coincideBusqueda;
     }
 
     private View crearFilaAlumno(Alumno alumno) {
-
         LinearLayout fila = new LinearLayout(requireContext());
-
         fila.setOrientation(LinearLayout.HORIZONTAL);
         fila.setGravity(Gravity.CENTER_VERTICAL);
-
         fila.setPadding(
                 (int) getResources().getDimension(R.dimen.espacio_amplio),
                 (int) getResources().getDimension(R.dimen.espacio_medioL),
@@ -200,26 +223,24 @@ public class ThirdFragment extends Fragment {
     }
 
     private TextView crearAvatarAlumno(Alumno alumno) {
-
         TextView avatar = new TextView(requireContext());
-
         avatar.setText(obtenerIniciales(alumno.getNombre()));
-
-        avatar.setTextColor(
-                ContextCompat.getColor(requireContext(), R.color.white)
-        );
-
+        avatar.setTextColor(ContextCompat.getColor(requireContext(), R.color.white));
         avatar.setTextSize(
                 TypedValue.COMPLEX_UNIT_PX,
                 getResources().getDimension(R.dimen.texto_normal_intermedio)
         );
-
         avatar.setTypeface(null, Typeface.BOLD);
         avatar.setGravity(Gravity.CENTER);
 
         GradientDrawable circulo = new GradientDrawable();
         circulo.setShape(GradientDrawable.OVAL);
-        circulo.setColor(Color.parseColor(alumno.getColorAvatar()));
+        String colorHex = alumno.getColorAvatar();
+        try {
+            circulo.setColor(Color.parseColor(colorHex));
+        } catch (Exception e) {
+            circulo.setColor(ContextCompat.getColor(requireContext(), R.color.fondo_chip_activo));
+        }
 
         avatar.setBackground(circulo);
 
@@ -228,35 +249,28 @@ public class ThirdFragment extends Fragment {
                         (int) getResources().getDimension(R.dimen.tamano_avatar_alumno),
                         (int) getResources().getDimension(R.dimen.tamano_avatar_alumno)
                 );
-
         avatarParams.setMarginEnd(
                 (int) getResources().getDimension(R.dimen.espacio_medioL)
         );
-
         avatar.setLayoutParams(avatarParams);
 
         return avatar;
     }
 
     private LinearLayout crearColumnaDatos(Alumno alumno) {
-
         LinearLayout columnaDatos = new LinearLayout(requireContext());
         columnaDatos.setOrientation(LinearLayout.VERTICAL);
-
         LinearLayout.LayoutParams datosParams =
                 new LinearLayout.LayoutParams(
                         0,
                         ViewGroup.LayoutParams.WRAP_CONTENT,
                         1.0f
                 );
-
         columnaDatos.setLayoutParams(datosParams);
 
         TextView tvNombre = new TextView(requireContext());
         tvNombre.setText(alumno.getNombre());
-        tvNombre.setTextColor(
-                ContextCompat.getColor(requireContext(), R.color.texto_oscuro)
-        );
+        tvNombre.setTextColor(ContextCompat.getColor(requireContext(), R.color.texto_oscuro));
         tvNombre.setTextSize(
                 TypedValue.COMPLEX_UNIT_PX,
                 getResources().getDimension(R.dimen.texto_normal_intermedio)
@@ -265,9 +279,7 @@ public class ThirdFragment extends Fragment {
 
         TextView tvModalidad = new TextView(requireContext());
         tvModalidad.setText(alumno.getModalidad());
-        tvModalidad.setTextColor(
-                ContextCompat.getColor(requireContext(), R.color.texto_modalidad_alumno)
-        );
+        tvModalidad.setTextColor(ContextCompat.getColor(requireContext(), R.color.texto_modalidad_alumno));
         tvModalidad.setTextSize(
                 TypedValue.COMPLEX_UNIT_PX,
                 getResources().getDimension(R.dimen.texto_chip)
@@ -275,9 +287,7 @@ public class ThirdFragment extends Fragment {
 
         TextView tvTelefono = new TextView(requireContext());
         tvTelefono.setText(alumno.getTelefono());
-        tvTelefono.setTextColor(
-                ContextCompat.getColor(requireContext(), R.color.texto_telefono_alumno)
-        );
+        tvTelefono.setTextColor(ContextCompat.getColor(requireContext(), R.color.texto_telefono_alumno));
         tvTelefono.setTextSize(
                 TypedValue.COMPLEX_UNIT_PX,
                 getResources().getDimension(R.dimen.texto_chico)
@@ -291,34 +301,24 @@ public class ThirdFragment extends Fragment {
     }
 
     private TextView crearFlechaDetalle() {
-
         TextView tvFlecha = new TextView(requireContext());
-
         tvFlecha.setText(R.string.flecha_detalle_alumno);
-
-        tvFlecha.setTextColor(
-                ContextCompat.getColor(requireContext(), R.color.texto_atenuado)
-        );
-
+        tvFlecha.setTextColor(ContextCompat.getColor(requireContext(), R.color.texto_atenuado));
         tvFlecha.setTextSize(
                 TypedValue.COMPLEX_UNIT_PX,
                 getResources().getDimension(R.dimen.texto_flecha_detalle)
         );
-
         return tvFlecha;
     }
 
     private void abrirDetalleAlumno(Alumno alumno) {
-
         Intent intent = new Intent(
                 requireContext(),
                 DetalleAlumnoActivity.class
         );
-
         intent.putExtra("nombre", alumno.getNombre());
         intent.putExtra("telefono", alumno.getTelefono());
         intent.putExtra("modalidad", alumno.getModalidad());
-
         startActivity(intent);
     }
 
@@ -331,7 +331,6 @@ public class ThirdFragment extends Fragment {
         params.setMarginStart(
                 (int) getResources().getDimension(R.dimen.margen_inicio_separador_alumno)
         );
-
         params.setMarginEnd(
                 (int) getResources().getDimension(R.dimen.espacio_amplio)
         );
@@ -341,8 +340,8 @@ public class ThirdFragment extends Fragment {
     }
 
     private String obtenerIniciales(String nombre) {
+        if (nombre == null || nombre.trim().isEmpty()) return "AL";
         String[] partes = nombre.trim().split("\\s+");
-        if (partes.length == 0 || partes[0].isEmpty()) return "AL";
         if (partes.length == 1) {
             return partes[0].substring(0, Math.min(2, partes[0].length())).toUpperCase();
         }
