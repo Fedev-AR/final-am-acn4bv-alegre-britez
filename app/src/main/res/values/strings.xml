@@ -136,4 +136,5 @@
     <!-- PANTALLA INGRESOS -->
     <string name="mes_anterior">Mes anterior</string>
     <string name="mes_siguiente">Mes siguiente</string>
+    <string name="total_cobrado_mes">Total cobrado del mes</string>
 </resources>

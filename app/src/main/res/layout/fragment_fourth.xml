@@ -80,11 +80,61 @@
                 android:src="@drawable/ic_angulo_pequeno_derecho_24"
                 app:tint="@color/black" />
         </LinearLayout>
-
-
     </LinearLayout>
 
     <!-- TODO: Seccion 2 -->
+    <LinearLayout
+        android:id="@+id/segundaSeccion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/espacio_grande"
+        android:paddingEnd="@dimen/espacio_grande"
+        android:paddingBottom="@dimen/espacio_base">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/tarjetaTotalCobrado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/primary_variant"
+            app:cardCornerRadius="@dimen/radio_borde_chico"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:id="@+id/contenedorTotalCobrado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/espacio_base">
+
+                <TextView
+                    android:id="@+id/tvTituloTotalCobrado"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/total_cobrado_mes"
+                    android:textColor="@color/fondo_chip_activo"
+                    android:textSize="@dimen/texto_normal" />
+
+                <TextView
+                    android:id="@+id/tvMontoTotalCobrado"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espacio_minimo"
+                    android:textColor="@color/fondo_chip_activo"
+                    android:textSize="@dimen/texto_tituloXL"
+                    tools:text="$ 480.000" />
+
+                <TextView
+                    android:id="@+id/tvCantidadClasesCobradas"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="@dimen/texto_normal"
+                    tools:text="24 clases cobradas" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
 
     <!-- TODO: Seccion 3 -->
 

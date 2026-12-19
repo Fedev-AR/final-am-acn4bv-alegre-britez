@@ -392,8 +392,6 @@
                     android:src="@drawable/ic_angulo_pequeno_derecho_24"
                     app:tint="@color/secondary_text"
                     android:importantForAccessibility="no"/>
-
-
             </LinearLayout>
 
         </LinearLayout>
