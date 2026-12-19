@@ -21,6 +21,7 @@ import com.example.parcial_1_am_acn4bv_alegre_britez.R;
 import com.example.parcial_1_am_acn4bv_alegre_britez.firebase.FirestoreManager;
 import com.example.parcial_1_am_acn4bv_alegre_britez.models.Alumno;
 import com.example.parcial_1_am_acn4bv_alegre_britez.models.Clase;
+import com.example.parcial_1_am_acn4bv_alegre_britez.utils.TarifaClase;
 import com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.AlumnosViewModel;
 import com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.ClasesViewModel;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
@@ -214,14 +215,23 @@ import java.util.Locale;
             int duracion = DURACIONES_MINUTOS[spDuracion.getSelectedItemPosition() - 1];
             String tipoClase = spTipoClase.getSelectedItem().toString();
             String cancha = spCancha.getSelectedItem().toString();
+            long importe = TarifaClase.calcularImporte(
+                    requireContext(),
+                    tipoClase,
+                    duracion
+            );
 
             Clase nuevaClase = new Clase(
+                    null,
                     alumno,
                     fecha,
                     hora,
                     duracion,
                     tipoClase,
-                    cancha
+                    cancha,
+                    importe,
+                    false,
+                    null
             );
 
             int inicio = convertirHoraAMinutos(hora);

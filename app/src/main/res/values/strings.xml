@@ -117,6 +117,8 @@
     <string name="error_horario_limite">La clase no puede finalizar después de las 20:00</string>
     <string name="error_superposicion_clase">Ya tenés una clase programada en ese horario</string>
     <string name="error_nombre_obligatorio">El nombre es obligatorio</string>
+    <string name="error_duracion_invalida">Duración inválida</string>
+    <string name="error_tipo_clase_invalido">Tipo de clase inválido</string>
 
     <!-- MENSAJES DE CONFIRMACIÓN -->
     <string name="login_exitoso">¡Inicio de sesión realizado con éxito!</string>

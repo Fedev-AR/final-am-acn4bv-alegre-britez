@@ -187,15 +187,20 @@ public class FirestoreManager {
 
     public void guardarClase(Context context, Clase clase, OnOperacionListener listener) {
         Map<String, Object> claseData = new HashMap<>();
+
         claseData.put("alumno", clase.getAlumno());
         claseData.put("fecha", clase.getFecha());
         claseData.put("hora", clase.getHora());
         claseData.put("duracion", clase.getDuracion());
         claseData.put("tipoClase", clase.getTipoClase());
         claseData.put("cancha", clase.getCancha());
+        claseData.put("importe", clase.getImporte());
+        claseData.put("cobrado", clase.isCobrado());
+        claseData.put("fechaCobro", clase.getFechaCobro());
         claseData.put("creadoEn", System.currentTimeMillis());
 
         FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+
         if (currentUser != null) {
             claseData.put("uidUsuario", currentUser.getUid());
         }
@@ -241,15 +246,23 @@ public class FirestoreManager {
                         int duracion = duracionLong != null ? duracionLong.intValue() : 0;
                         String tipoClase = doc.getString("tipoClase");
                         String cancha = doc.getString("cancha");
+                        String id = doc.getId();
+                        Long importe = doc.getLong("importe");
+                        Boolean cobrado = doc.getBoolean("cobrado");
+                        Long fechaCobro = doc.getLong("fechaCobro");
 
                         if (alumno != null && fecha != null && hora != null) {
                             lista.add(new Clase(
+                                    id,
                                     alumno,
                                     fecha,
                                     hora,
                                     duracion,
                                     tipoClase != null ? tipoClase : "",
-                                    cancha != null ? cancha : ""
+                                    cancha != null ? cancha : "",
+                                    importe,
+                                    Boolean.TRUE.equals(cobrado),
+                                    fechaCobro
                             ));
                         }
                     }
