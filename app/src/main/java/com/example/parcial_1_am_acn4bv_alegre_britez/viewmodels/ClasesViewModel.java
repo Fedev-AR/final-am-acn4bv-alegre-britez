@@ -1,5 +1,7 @@
 package com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels;
 
+import android.widget.ArrayAdapter;
+
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
@@ -7,6 +9,7 @@ import androidx.lifecycle.MutableLiveData;
 import com.example.parcial_1_am_acn4bv_alegre_britez.models.Clase;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class ClasesViewModel extends ViewModel {
 
@@ -22,6 +25,15 @@ public class ClasesViewModel extends ViewModel {
                 : new ArrayList<>();
 
         lista.add(nuevaClase);
+
+        clases.setValue(lista);
+    }
+
+    public void cargarClases(List<Clase> clasesCargadas) {
+
+        ArrayList<Clase> lista = clasesCargadas != null
+                ? new ArrayList<>(clasesCargadas)
+                : new ArrayList<>();
 
         clases.setValue(lista);
     }

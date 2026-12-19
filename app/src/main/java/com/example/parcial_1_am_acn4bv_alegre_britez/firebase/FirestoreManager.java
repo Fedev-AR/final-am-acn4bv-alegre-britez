@@ -185,7 +185,12 @@ public class FirestoreManager {
         void onFailure(Exception e);
     }
 
-    public void guardarClase(Context context, Clase clase, OnOperacionListener listener) {
+    public interface OnClaseGuardadaListener {
+        void onSuccess(String id);
+        void onFailure(Exception e);
+    }
+
+    public void guardarClase(Context context, Clase clase, OnClaseGuardadaListener listener) {
         Map<String, Object> claseData = new HashMap<>();
 
         claseData.put("alumno", clase.getAlumno());
@@ -210,7 +215,7 @@ public class FirestoreManager {
                 .addOnSuccessListener(documentReference -> {
                     Toast.makeText(context, "Clase guardada en Firestore", Toast.LENGTH_SHORT).show();
                     if (listener != null) {
-                        listener.onSuccess();
+                        listener.onSuccess(documentReference.getId());
                     }
                 })
                 .addOnFailureListener(e -> {

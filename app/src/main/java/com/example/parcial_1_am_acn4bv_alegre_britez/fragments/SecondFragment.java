@@ -84,14 +84,8 @@ public class SecondFragment extends Fragment {
                     @Override
                     public void onSuccess(List<Clase> clasesCargadas) {
                         if (!isAdded()) return;
-                        clases = clasesCargadas != null
-                                ? new ArrayList<>(clasesCargadas)
-                                : new ArrayList<>();
-                        if (getView() != null) {
-                            mostrarClases(getView());
-                        } else if (view != null) {
-                            mostrarClases(view);
-                        }
+
+                        clasesViewModel.cargarClases(clasesCargadas);
                     }
 
                     @Override

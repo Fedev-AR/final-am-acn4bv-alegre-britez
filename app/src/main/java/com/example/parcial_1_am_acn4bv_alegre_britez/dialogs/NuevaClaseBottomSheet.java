@@ -255,16 +255,46 @@ import java.util.Locale;
                 return;
             }
 
-            clasesViewModel.agregarClase(nuevaClase);
-            firestoreManager.guardarClase(requireContext(), nuevaClase, null);
+            Button btnGuardarClase = requireView().findViewById(R.id.btnGuardarClase);
 
-            dismiss();
+            btnGuardarClase.setEnabled(false);
 
-            Toast.makeText(
+            firestoreManager.guardarClase(
                     requireContext(),
-                    getString(R.string.clase_creada, nuevaClase.getAlumno()),
-                    Toast.LENGTH_SHORT
-            ).show();
+                    nuevaClase,
+                    new FirestoreManager.OnClaseGuardadaListener() {
+
+                        @Override
+                        public void onSuccess(String id) {
+
+                            Clase claseGuardada = new Clase(
+                                    id,
+                                    nuevaClase.getAlumno(),
+                                    nuevaClase.getFecha(),
+                                    nuevaClase.getHora(),
+                                    nuevaClase.getDuracion(),
+                                    nuevaClase.getTipoClase(),
+                                    nuevaClase.getCancha(),
+                                    nuevaClase.getImporte(),
+                                    nuevaClase.isCobrado(),
+                                    nuevaClase.getFechaCobro()
+                            );
+
+                            clasesViewModel.agregarClase(claseGuardada);
+
+                            if (isAdded()) {
+                                dismiss();
+                            }
+                        }
+
+                        @Override
+                        public void onFailure(Exception e) {
+                            if (getView() != null) {
+                                btnGuardarClase.setEnabled(true);
+                            }
+                        }
+                    }
+            );
         }
 
         private boolean validarCampos() {
