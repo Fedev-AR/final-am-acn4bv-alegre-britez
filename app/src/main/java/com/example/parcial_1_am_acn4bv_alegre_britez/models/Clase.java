@@ -40,4 +40,6 @@ public class Clase {
     public String getCancha() {
         return cancha;
     }
+
+
 }
