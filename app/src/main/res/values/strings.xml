@@ -138,4 +138,7 @@
     <string name="mes_siguiente">Mes siguiente</string>
     <string name="total_cobrado_mes">Total cobrado del mes</string>
     <string name="pendiente_cobro">Pendiente de cobro</string>
+    <string name="registro_cobros">Registro de cobros</string>
+    <string name="filtro_pendientes">Pendientes</string>
+    <string name="filtro_cobrados">Cobrados</string>
 </resources>
