@@ -1,22 +1,26 @@
 package com.example.parcial_1_am_acn4bv_alegre_britez.fragments;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.parcial_1_am_acn4bv_alegre_britez.R;
+import com.example.parcial_1_am_acn4bv_alegre_britez.activities.LoginActivity;
 import com.example.parcial_1_am_acn4bv_alegre_britez.dialogs.NuevaClaseBottomSheet;
 import com.example.parcial_1_am_acn4bv_alegre_britez.dialogs.NuevoAlumnoDialog;
 import com.example.parcial_1_am_acn4bv_alegre_britez.firebase.FirestoreManager;
 import com.example.parcial_1_am_acn4bv_alegre_britez.models.Clase;
 import com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.ClasesViewModel;
+import com.google.firebase.auth.FirebaseAuth;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -108,6 +112,15 @@ public class FirstFragment extends Fragment {
         );
     }
 
+    private SimpleDateFormat crearFormatoFechaHora() {
+        SimpleDateFormat formato = new SimpleDateFormat(
+                "dd/MM/yyyy HH:mm", Locale.forLanguageTag("es-AR")
+        );
+        formato.setTimeZone(TimeZone.getTimeZone(ZONA_HORARIA));
+        formato.setLenient(false);
+        return formato;
+    }
+
     private String obtenerFechaHoy() {
         SimpleDateFormat formato = new SimpleDateFormat(
                 "dd/MM/yyyy", Locale.forLanguageTag("es-AR")
@@ -134,12 +147,7 @@ public class FirstFragment extends Fragment {
         TextView tvFechaResumen = view.findViewById(R.id.tvFechaResumen);
 
         tvSaludo.setText(R.string.bienvenida);
-
-        Calendar calendario = Calendar.getInstance();
-        SimpleDateFormat formatoFecha = new SimpleDateFormat(
-                "dd/MM/yyyy", Locale.forLanguageTag("es-AR")
-        );
-        tvFechaResumen.setText(formatoFecha.format(calendario.getTime()));
+        tvFechaResumen.setText(obtenerFechaHoy());
     }
 
     private void configurarEventos(View view) {
@@ -157,6 +165,9 @@ public class FirstFragment extends Fragment {
             );
             dialog.mostrar();
         });
+
+        View btnCerrarSesion = view.findViewById(R.id.btnCerrarSesion);
+        btnCerrarSesion.setOnClickListener(v -> cerrarSesion());
     }
 
     private ArrayList<Clase> obtenerClases() {
@@ -192,26 +203,19 @@ public class FirstFragment extends Fragment {
     }
 
     private int contarClasesPendientes() {
-        SimpleDateFormat formatoFecha = new SimpleDateFormat(
-                "dd/MM/yyyy", Locale.forLanguageTag("es-AR")
-        );
-        formatoFecha.setTimeZone(TimeZone.getTimeZone(ZONA_HORARIA));
-        String fechaHoy = formatoFecha.format(new Date());
-
-        SimpleDateFormat formatoHora = new SimpleDateFormat(
-                "HH:mm", Locale.forLanguageTag("es-AR")
-        );
-        formatoHora.setTimeZone(TimeZone.getTimeZone(ZONA_HORARIA));
-        String horaActual = formatoHora.format(new Date());
-
-        Log.d("HORARIO", "Hora actual: " + horaActual);
-
+        SimpleDateFormat formato = crearFormatoFechaHora();
+        Date ahora = new Date();
         int pendientes = 0;
+
         for (Clase clase : obtenerClases()) {
-            if (fechaHoy.equals(clase.getFecha())
-                    && clase.getHora() != null
-                    && clase.getHora().compareTo(horaActual) > 0) {
-                pendientes++;
+            if (clase.getFecha() == null || clase.getHora() == null) continue;
+            try {
+                Date fechaClase = formato.parse(clase.getFecha() + " " + clase.getHora());
+                if (fechaClase != null && fechaClase.after(ahora)) {
+                    pendientes++;
+                }
+            } catch (ParseException e) {
+                Log.e("FirstFragment", "Fecha/hora inválida al contar pendientes", e);
             }
         }
         return pendientes;
@@ -221,15 +225,11 @@ public class FirstFragment extends Fragment {
         Clase proximaClase = null;
         Date fechaProxima = null;
 
-        SimpleDateFormat formato = new SimpleDateFormat(
-                "dd/MM/yyyy HH:mm", Locale.getDefault()
-        );
-        formato.setTimeZone(TimeZone.getTimeZone(ZONA_HORARIA));
-        formato.setLenient(false);
-
+        SimpleDateFormat formato = crearFormatoFechaHora();
         Date ahora = new Date();
 
         for (Clase clase : obtenerClases()) {
+            if (clase.getFecha() == null || clase.getHora() == null) continue;
             try {
                 Date fechaClase = formato.parse(
                         clase.getFecha() + " " + clase.getHora()
@@ -269,20 +269,23 @@ public class FirstFragment extends Fragment {
                     )
             );
             tvCancha.setText(proximaClase.getCancha());
-
-            String horaInicio = proximaClase.getHora();
             tvIniciales.setText(obtenerIniciales(proximaClase.getAlumno()));
 
+            String horaInicio = proximaClase.getHora();
             try {
-                String horaFin = calcularHoraFin(
-                        horaInicio, proximaClase.getDuracion()
-                );
-                tvHorario.setText(getString(
-                        R.string.formato_rango_horario, horaInicio, horaFin
-                ));
+                String horaFin = calcularHoraFin(horaInicio, proximaClase.getDuracion());
+                String rango = getString(R.string.formato_rango_horario, horaInicio, horaFin);
+                String hoy = obtenerFechaHoy();
+
+                if (proximaClase.getFecha() != null && !proximaClase.getFecha().equals(hoy)) {
+                    String fechaCorta = formatearFechaCorta(proximaClase.getFecha());
+                    tvHorario.setText(fechaCorta + " · " + rango);
+                } else {
+                    tvHorario.setText(rango);
+                }
             } catch (ParseException e) {
                 Log.e("FirstFragment", "Error al calcular horario", e);
-                tvHorario.setText("");
+                tvHorario.setText(horaInicio);
             }
         } else {
             tvNombre.setText(R.string.sin_proximas_clases);
@@ -294,18 +297,37 @@ public class FirstFragment extends Fragment {
         }
     }
 
+    private String formatearFechaCorta(String fechaDdMmYyyy) {
+        try {
+            SimpleDateFormat entrada = new SimpleDateFormat(
+                    "dd/MM/yyyy", Locale.forLanguageTag("es-AR")
+            );
+            entrada.setTimeZone(TimeZone.getTimeZone(ZONA_HORARIA));
+            Date fecha = entrada.parse(fechaDdMmYyyy);
+            if (fecha == null) return fechaDdMmYyyy;
+
+            SimpleDateFormat salida = new SimpleDateFormat(
+                    "EEE dd/MM", Locale.forLanguageTag("es-AR")
+            );
+            salida.setTimeZone(TimeZone.getTimeZone(ZONA_HORARIA));
+            return salida.format(fecha);
+        } catch (ParseException e) {
+            return fechaDdMmYyyy;
+        }
+    }
+
     private String obtenerIniciales(String nombre) {
         if (nombre == null) return "";
         String[] partesNombre = nombre.trim().split("\\s+");
-        String iniciales = "";
+        StringBuilder iniciales = new StringBuilder();
 
-        if (partesNombre.length > 0 && !partesNombre[0].isEmpty()) {
-            iniciales += partesNombre[0].substring(0, 1);
+        if (!partesNombre[0].isEmpty()) {
+            iniciales.append(partesNombre[0].charAt(0));
         }
-        if (partesNombre.length > 1) {
-            iniciales += partesNombre[partesNombre.length - 1].substring(0, 1);
+        if (partesNombre.length > 1 && !partesNombre[partesNombre.length - 1].isEmpty()) {
+            iniciales.append(partesNombre[partesNombre.length - 1].charAt(0));
         }
-        return iniciales.toUpperCase(Locale.getDefault());
+        return iniciales.toString().toUpperCase(Locale.getDefault());
     }
 
     private String calcularHoraFin(String horaInicio, int duracion)
@@ -331,6 +353,20 @@ public class FirstFragment extends Fragment {
         view.findViewById(R.id.tvInicialesAlumno).setVisibility(visibilidad);
         view.findViewById(R.id.ivIconoHorario).setVisibility(visibilidad);
         view.findViewById(R.id.ivIconoMarcador).setVisibility(visibilidad);
-        view.findViewById(R.id.ivFlechaProximaClase).setVisibility(visibilidad);
     }
+
+    private void cerrarSesion() {
+        FirebaseAuth.getInstance().signOut();
+
+        Toast.makeText(requireContext(), "Sesión cerrada", Toast.LENGTH_SHORT).show();
+
+        Intent intent = new Intent(requireContext(), LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        requireActivity().finish();
+    }
+
+
+
+    ///////////////fin///////////
 }
