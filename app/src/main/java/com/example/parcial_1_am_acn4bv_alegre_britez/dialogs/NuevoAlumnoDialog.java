@@ -2,6 +2,8 @@ package com.example.parcial_1_am_acn4bv_alegre_britez.dialogs;
 
 import android.app.AlertDialog;
 import android.content.Context;
+import android.text.InputType;
+import android.view.Gravity;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -26,6 +28,7 @@ public class NuevoAlumnoDialog {
     private final Runnable onAlumnoGuardado;
     private EditText inputNombre;
     private EditText inputTelefono;
+    private EditText inputDescripcion;
     private Spinner spinnerModalidad;
 
     public NuevoAlumnoDialog(FragmentActivity activity, Runnable onAlumnoGuardado) {
@@ -71,11 +74,35 @@ public class NuevoAlumnoDialog {
 
         inputTelefono = new EditText(context);
         inputTelefono.setHint(R.string.hint_telefono_alumno);
+        inputTelefono.setInputType(android.text.InputType.TYPE_CLASS_PHONE);
         layoutDialogo.addView(inputTelefono);
 
         spinnerModalidad = new Spinner(context);
         configurarSpinnerModalidad();
         layoutDialogo.addView(spinnerModalidad);
+
+        inputDescripcion = new EditText(context);
+        inputDescripcion.setHint(R.string.hint_descripcion_alumno);
+        inputDescripcion.setInputType(
+                InputType.TYPE_CLASS_TEXT
+                        | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+                        | InputType.TYPE_TEXT_FLAG_MULTI_LINE
+        );
+        inputDescripcion.setMinLines(1);
+        inputDescripcion.setMaxLines(4);
+        inputDescripcion.setGravity(Gravity.TOP | Gravity.START);
+
+        LinearLayout.LayoutParams paramsDesc = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+        );
+        paramsDesc.topMargin = (int) context.getResources().getDimension(R.dimen.espacio_chico);
+        inputDescripcion.setLayoutParams(paramsDesc);
+
+        String telefono = inputTelefono.getText().toString().trim();
+
+
+        layoutDialogo.addView(inputDescripcion);
 
         return layoutDialogo;
     }
@@ -111,29 +138,52 @@ public class NuevoAlumnoDialog {
         String telefono = inputTelefono.getText().toString().trim();
         String modalidad = spinnerModalidad.getSelectedItem().toString();
 
+
         if (telefono.isEmpty()) {
             telefono = context.getString(R.string.sin_telefono);
+        } else if (!telefono.matches("^[0-9+\\s()-]{7,20}$")) {
+            inputTelefono.setError(context.getString(R.string.error_telefono_invalido));
+            inputTelefono.requestFocus();
+            return;
         }
+
 
         String color = obtenerColorAvatar();
+        String descripcion = inputDescripcion.getText().toString().trim();
 
-        Alumno nuevoAlumno = new Alumno(nombre, modalidad, telefono, color);
+        Alumno nuevoAlumno = new Alumno(nombre, modalidad, telefono, color, descripcion);
 
         alumnosViewModel.agregarAlumno(nuevoAlumno);
-
-        if (onAlumnoGuardado != null) {
-            onAlumnoGuardado.run();
-        }
-
-        Toast.makeText(
-                context,
-                R.string.alumno_agregado_correctamente,
-                Toast.LENGTH_SHORT
-        ).show();
-
-        firestoreManager.guardarAlumno(context, nuevoAlumno, null);
-
         dialog.dismiss();
+
+        firestoreManager.guardarAlumno(
+                context,
+                nuevoAlumno,
+                new FirestoreManager.OnOperacionListener() {
+                    @Override
+                    public void onSuccess() {
+                        Toast.makeText(
+                                context,
+                                R.string.alumno_agregado_correctamente,
+                                Toast.LENGTH_SHORT
+                        ).show();
+
+                        if (onAlumnoGuardado != null) {
+                            onAlumnoGuardado.run();
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(Exception e) {
+                        android.util.Log.e("NuevoAlumnoDialog", "Error al guardar alumno en Firestore", e);
+                        Toast.makeText(
+                                context,
+                                R.string.error_guardar_alumno_firestore,
+                                Toast.LENGTH_SHORT
+                        ).show();
+                    }
+                }
+        );
     }
 
     private String obtenerColorAvatar() {

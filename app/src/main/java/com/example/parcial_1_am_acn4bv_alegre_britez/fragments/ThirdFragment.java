@@ -319,6 +319,7 @@ public class ThirdFragment extends Fragment {
         intent.putExtra("nombre", alumno.getNombre());
         intent.putExtra("telefono", alumno.getTelefono());
         intent.putExtra("modalidad", alumno.getModalidad());
+        intent.putExtra("descripcion", alumno.getDescripcion());
         startActivity(intent);
     }
 
