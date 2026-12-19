@@ -137,6 +137,113 @@
     </LinearLayout>
 
     <!-- TODO: Seccion 3 -->
+    <LinearLayout
+        android:id="@+id/terceraSeccion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:baselineAligned="false"
+        android:paddingStart="@dimen/espacio_grande"
+        android:paddingEnd="@dimen/espacio_grande"
+        android:paddingBottom="@dimen/espacio_base">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/tarjetaPendienteCobro"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="@dimen/espacio_chico"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="@dimen/radio_borde_chico"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/borde_tarjeta"
+            app:strokeWidth="@dimen/grosor_borde_chico">
+
+            <LinearLayout
+                android:id="@+id/contenedorPendienteCobro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/espacio_medio">
+
+                <ImageView
+                    android:id="@+id/ivPendienteCobro"
+                    android:layout_width="@dimen/tamano_icono_normal"
+                    android:layout_height="@dimen/tamano_icono_normal"
+                    android:src="@drawable/ic_ingresos_billetera_24"
+                    android:importantForAccessibility="no"
+                    app:tint="@color/acceso_ver_ingresos" />
+
+                <TextView
+                    android:id="@+id/tvTituloPendienteCobro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espacio_chico"
+                    android:text="@string/pendiente_cobro"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="@dimen/texto_normal" />
+
+                <TextView
+                    android:id="@+id/tvMontoPendienteCobro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espacio_minimo"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/texto_titulo"
+                    tools:text="$ 80.000" />
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/tarjetaClasesPendientes"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="@dimen/radio_borde_chico"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/borde_tarjeta"
+            app:strokeWidth="@dimen/grosor_borde_chico">
+
+            <LinearLayout
+                android:id="@+id/contendorClasesPendientes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/espacio_medio">
+
+                <ImageView
+                    android:id="@+id/ivClasesPendientes"
+                    android:layout_width="@dimen/tamano_icono_normal"
+                    android:layout_height="@dimen/tamano_icono_normal"
+                    android:src="@drawable/ic_calendario_reloj_24"
+                    android:importantForAccessibility="no"
+                    app:tint="@color/acceso_agregar_alumno" />
+
+                <TextView
+                    android:id="@+id/tvTituloClasesPendientes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espacio_chico"
+                    android:text="@string/clases_pendientes"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="@dimen/texto_normal" />
+
+                <TextView
+                    android:id="@+id/tvCantidadClasesPendientes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espacio_minimo"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/texto_titulo"
+                    tools:text="4" />
+
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
 
     <!-- TODO: Seccion 4 -->
 
