@@ -44,7 +44,7 @@ public class FourthFragment extends Fragment {
 
     private static final String FORMATO_PERIODO = "MMMM yyyy";
 
-    private final Calendar periodoSeleccionado = Calendar.getInstance();
+    private final Calendar periodoSeleccionado = Calendar.getInstance(FechaClase.obtenerZonaHoraria());
 
     private ImageButton btnCalendario;
     private ImageButton btnMesAnterior;
@@ -286,6 +286,8 @@ public class FourthFragment extends Fragment {
                 Locale.forLanguageTag("es-AR")
         );
 
+        formato.setTimeZone(FechaClase.obtenerZonaHoraria());
+
         String periodo = formato.format(periodoSeleccionado.getTime());
 
         periodo = periodo.substring(0, 1)
@@ -342,10 +344,6 @@ public class FourthFragment extends Fragment {
         List<Clase> clasesDelPeriodo = new ArrayList<>();
 
         for (Clase clase : listaCompletaClases) {
-
-            if (!FechaClase.estaFinalizada(clase)) {
-                continue;
-            }
 
             Date fechaReferencia;
 
@@ -457,7 +455,7 @@ public class FourthFragment extends Fragment {
             return false;
         }
 
-        Calendar calendario = Calendar.getInstance();
+        Calendar calendario = Calendar.getInstance(FechaClase.obtenerZonaHoraria());
         calendario.setTime(fecha);
 
         return calendario.get(Calendar.MONTH)

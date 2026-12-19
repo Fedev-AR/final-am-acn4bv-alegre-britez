@@ -29,11 +29,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
-import java.util.TimeZone;
 
 public class FirstFragment extends Fragment {
 
-    private static final String ZONA_HORARIA = "America/Argentina/Buenos_Aires";
     private ClasesViewModel clasesViewModel;
     private FirestoreManager firestoreManager;
 
@@ -102,7 +100,7 @@ public class FirstFragment extends Fragment {
         SimpleDateFormat formato = new SimpleDateFormat(
                 "dd/MM/yyyy", Locale.forLanguageTag("es-AR")
         );
-        formato.setTimeZone(TimeZone.getTimeZone(ZONA_HORARIA));
+        formato.setTimeZone(FechaClase.obtenerZonaHoraria());
         return formato.format(new Date());
     }
 
@@ -131,10 +129,11 @@ public class FirstFragment extends Fragment {
 
         tvSaludo.setText(R.string.bienvenida);
 
-        Calendar calendario = Calendar.getInstance();
+        Calendar calendario = Calendar.getInstance(FechaClase.obtenerZonaHoraria());
         SimpleDateFormat formatoFecha = new SimpleDateFormat(
                 "dd/MM/yyyy", Locale.forLanguageTag("es-AR")
         );
+        formatoFecha.setTimeZone(FechaClase.obtenerZonaHoraria());
         tvFechaResumen.setText(formatoFecha.format(calendario.getTime()));
     }
 
@@ -184,14 +183,13 @@ public class FirstFragment extends Fragment {
                 "dd/MM/yyyy", Locale.forLanguageTag("es-AR")
         );
 
-        formato.setTimeZone(TimeZone.getTimeZone(ZONA_HORARIA));
+        formato.setTimeZone(FechaClase.obtenerZonaHoraria());
 
         for (Clase clase : obtenerClases()) {
 
             if (!clase.isCobrado()
                     || clase.getImporte() == null
-                    || clase.getFechaCobro() == null
-                    || !FechaClase.estaFinalizada(clase)) {
+                    || clase.getFechaCobro() == null) {
                 continue;
             }
 
@@ -223,13 +221,13 @@ public class FirstFragment extends Fragment {
         SimpleDateFormat formatoFecha = new SimpleDateFormat(
                 "dd/MM/yyyy", Locale.forLanguageTag("es-AR")
         );
-        formatoFecha.setTimeZone(TimeZone.getTimeZone(ZONA_HORARIA));
+        formatoFecha.setTimeZone(FechaClase.obtenerZonaHoraria());
         String fechaHoy = formatoFecha.format(new Date());
 
         SimpleDateFormat formatoHora = new SimpleDateFormat(
                 "HH:mm", Locale.forLanguageTag("es-AR")
         );
-        formatoHora.setTimeZone(TimeZone.getTimeZone(ZONA_HORARIA));
+        formatoHora.setTimeZone(FechaClase.obtenerZonaHoraria());
         String horaActual = formatoHora.format(new Date());
 
         Log.d("HORARIO", "Hora actual: " + horaActual);
@@ -252,7 +250,7 @@ public class FirstFragment extends Fragment {
         SimpleDateFormat formato = new SimpleDateFormat(
                 "dd/MM/yyyy HH:mm", Locale.getDefault()
         );
-        formato.setTimeZone(TimeZone.getTimeZone(ZONA_HORARIA));
+        formato.setTimeZone(FechaClase.obtenerZonaHoraria());
         formato.setLenient(false);
 
         Date ahora = new Date();
@@ -336,17 +334,20 @@ public class FirstFragment extends Fragment {
         return iniciales.toUpperCase(Locale.getDefault());
     }
 
-    private String calcularHoraFin(String horaInicio, int duracion)
-            throws ParseException {
+    private String calcularHoraFin(String horaInicio, int duracion) throws ParseException {
         SimpleDateFormat formatoHora = new SimpleDateFormat(
                 "HH:mm", Locale.getDefault()
         );
+
+        formatoHora.setTimeZone(FechaClase.obtenerZonaHoraria());
+
         Date inicio = formatoHora.parse(horaInicio);
+
         if (inicio == null) {
             throw new ParseException("Hora de inicio inválida", 0);
         }
 
-        Calendar calendario = Calendar.getInstance();
+        Calendar calendario = Calendar.getInstance(FechaClase.obtenerZonaHoraria());
         calendario.setTime(inicio);
         calendario.add(Calendar.MINUTE, duracion);
 

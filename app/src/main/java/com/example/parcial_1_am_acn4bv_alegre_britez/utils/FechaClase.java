@@ -7,13 +7,19 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
+import java.util.TimeZone;
 
 public class FechaClase {
 
     private static final String FORMATO_FECHA_HORA = "dd/MM/yyyy HH:mm";
     private static final String FORMATO_FECHA_CORTA = "d MMM";
+    private static final String ZONA_HORARIA = "America/Argentina/Buenos_Aires";
 
     private FechaClase() {
+    }
+
+    public static TimeZone obtenerZonaHoraria() {
+        return TimeZone.getTimeZone(ZONA_HORARIA);
     }
 
     public static Date obtenerFechaInicio(Clase clase) {
@@ -22,6 +28,8 @@ public class FechaClase {
                 FORMATO_FECHA_HORA,
                 Locale.forLanguageTag("es-AR")
         );
+
+        formato.setTimeZone(obtenerZonaHoraria());
 
         formato.setLenient(false);
 
@@ -40,7 +48,7 @@ public class FechaClase {
             return null;
         }
 
-        Calendar calendario = Calendar.getInstance();
+        Calendar calendario = Calendar.getInstance(obtenerZonaHoraria());
         calendario.setTime(fechaInicio);
         calendario.add(Calendar.MINUTE, clase.getDuracion());
 
@@ -67,6 +75,8 @@ public class FechaClase {
                 FORMATO_FECHA_CORTA,
                 Locale.forLanguageTag("es-AR")
         );
+
+        formato.setTimeZone(obtenerZonaHoraria());
 
         return formato.format(fecha);
     }
