@@ -17,6 +17,8 @@ import com.example.parcial_1_am_acn4bv_alegre_britez.dialogs.NuevoAlumnoDialog;
 import com.example.parcial_1_am_acn4bv_alegre_britez.firebase.FirestoreManager;
 import com.example.parcial_1_am_acn4bv_alegre_britez.models.Clase;
 import com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.ClasesViewModel;
+import com.example.parcial_1_am_acn4bv_alegre_britez.utils.FormatoMoneda;
+import com.example.parcial_1_am_acn4bv_alegre_britez.utils.FechaClase;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -34,8 +36,6 @@ public class FirstFragment extends Fragment {
     private static final String ZONA_HORARIA = "America/Argentina/Buenos_Aires";
     private ClasesViewModel clasesViewModel;
     private FirestoreManager firestoreManager;
-    private ArrayList<Clase> clasesDesdeFirestore = new ArrayList<>();
-    private boolean firestoreCargado = false;
 
     @Override
     public View onCreateView(LayoutInflater inflater,
@@ -57,14 +57,12 @@ public class FirstFragment extends Fragment {
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        clasesViewModel.getClases().observe(getViewLifecycleOwner(), clases -> {
-            if (!firestoreCargado && clases != null && !clases.isEmpty()) {
-                clasesDesdeFirestore = new ArrayList<>(clases);
-            }
-            actualizarInicio(view);
-        });
+        clasesViewModel.getClases().observe(
+                getViewLifecycleOwner(),
+                clases -> actualizarInicio(view)
+        );
 
-        cargarClasesDesdeFirestore(view);
+        cargarClasesDesdeFirestore();
     }
 
     @Override
@@ -72,37 +70,29 @@ public class FirstFragment extends Fragment {
         super.onResume();
 
         if (getView() != null) {
-            cargarClasesDesdeFirestore(getView());
+            actualizarInicio(getView());
         }
     }
 
-    private void cargarClasesDesdeFirestore(View view) {
+    private void cargarClasesDesdeFirestore() {
+
         if (!isAdded()) return;
 
         firestoreManager.obtenerClasesDelUsuarioActual(
                 requireContext(),
                 new FirestoreManager.OnClasesCargadasListener() {
+
                     @Override
                     public void onSuccess(List<Clase> clasesCargadas) {
-                        if (!isAdded()) return;
-                        firestoreCargado = true;
-                        clasesDesdeFirestore = clasesCargadas != null
-                                ? new ArrayList<>(clasesCargadas)
-                                : new ArrayList<>();
 
-                        if (getView() != null) {
-                            actualizarInicio(getView());
-                        } else if (view != null) {
-                            actualizarInicio(view);
-                        }
+                        if (!isAdded()) return;
+
+                        clasesViewModel.cargarClases(clasesCargadas);
                     }
 
                     @Override
                     public void onFailure(Exception e) {
-                        if (!isAdded()) return;
-                        if (getView() != null) {
-                            actualizarInicio(getView());
-                        }
+                        // FirestoreManager gestiona el error.
                     }
                 }
         );
@@ -125,6 +115,12 @@ public class FirstFragment extends Fragment {
 
         TextView tvCantidadClasesPendientes = view.findViewById(R.id.tvCantidadClasesPendientes);
         tvCantidadClasesPendientes.setText(String.valueOf(contarClasesPendientes()));
+
+        TextView tvIngresosHoy = view.findViewById(R.id.tvIngresosHoy);
+
+        tvIngresosHoy.setText(
+                FormatoMoneda.formatear(calcularIngresosHoy())
+        );
 
         mostrarProximaClase(view);
     }
@@ -160,11 +156,10 @@ public class FirstFragment extends Fragment {
     }
 
     private ArrayList<Clase> obtenerClases() {
-        if (firestoreCargado) {
-            return clasesDesdeFirestore;
-        }
-        ArrayList<Clase> listaViewModel = clasesViewModel.getClases().getValue();
-        return listaViewModel != null ? listaViewModel : new ArrayList<>();
+
+        ArrayList<Clase> lista = clasesViewModel.getClases().getValue();
+
+        return lista != null ? lista : new ArrayList<>();
     }
 
     private int contarClasesHoy() {
@@ -177,6 +172,39 @@ public class FirstFragment extends Fragment {
             }
         }
         return cantidad;
+    }
+
+    private long calcularIngresosHoy() {
+
+        long total = 0;
+
+        String fechaHoy = obtenerFechaHoy();
+
+        SimpleDateFormat formato = new SimpleDateFormat(
+                "dd/MM/yyyy", Locale.forLanguageTag("es-AR")
+        );
+
+        formato.setTimeZone(TimeZone.getTimeZone(ZONA_HORARIA));
+
+        for (Clase clase : obtenerClases()) {
+
+            if (!clase.isCobrado()
+                    || clase.getImporte() == null
+                    || clase.getFechaCobro() == null
+                    || !FechaClase.estaFinalizada(clase)) {
+                continue;
+            }
+
+            String fechaCobro = formato.format(
+                    new Date(clase.getFechaCobro())
+            );
+
+            if (fechaHoy.equals(fechaCobro)) {
+                total += clase.getImporte();
+            }
+        }
+
+        return total;
     }
 
     private int contarAlumnosHoy() {
