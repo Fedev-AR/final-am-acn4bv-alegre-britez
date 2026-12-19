@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/white"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/contenedorCobro"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:gravity="top"
+        android:orientation="horizontal"
+        android:paddingTop="@dimen/espacio_medio"
+        android:paddingBottom="@dimen/espacio_medio">
+
+        <TextView
+            android:id="@+id/tvAvatarCobro"
+            android:layout_width="@dimen/tamano_avatar_alumno"
+            android:layout_height="@dimen/tamano_avatar_alumno"
+            android:layout_marginEnd="@dimen/espacio_medio"
+            android:background="@drawable/bg_avatar_cobro"
+            android:gravity="center"
+            android:textColor="@color/primary_text"
+            android:textSize="@dimen/texto_normalM"
+            android:textStyle="bold"
+            tools:text="TR" />
+
+        <LinearLayout
+            android:id="@+id/informacionCobro"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/contendorNombreImporte"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/tvNombreAlumnoCobro"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textColor="@color/primary_text"
+                    android:textSize="@dimen/texto_normalM"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    tools:text="Tomás Roldán" />
+
+                <TextView
+                    android:id="@+id/tvImporteCobro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/espacio_chico"
+                    android:textColor="@color/primary_text"
+                    android:textSize="@dimen/texto_normalM"
+                    tools:text="$ 20.000" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvDetalleClaseCobro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_minimo"
+                android:textColor="@color/secondary_text"
+                android:textSize="@dimen/texto_chico"
+                tools:text="17 dic · Individual" />
+
+            <LinearLayout
+                android:id="@+id/contendorEstadoCobro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_chico"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/tvEstadoCobro"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textColor="@color/acceso_ver_ingresos"
+                    android:textSize="@dimen/texto_chico"
+                    tools:text="Pendiente" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRegistrarCobro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="0dp"
+                    android:minHeight="@dimen/alto_chip"
+                    android:paddingStart="@dimen/espacio_medio"
+                    android:paddingEnd="@dimen/espacio_medio"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="@string/registrar_cobro"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/texto_chico"
+                    android:textAllCaps="false"
+                    app:backgroundTint="@color/primary"
+                    app:cornerRadius="@dimen/radio_borde_chico"
+                    app:elevation="0dp" />
+            </LinearLayout>
+
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <View
+        android:id="@+id/separadorCobro"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/grosor_borde_chico"
+        android:background="@color/divider" />
+
+</LinearLayout>

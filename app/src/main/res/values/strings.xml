@@ -141,4 +141,5 @@
     <string name="registro_cobros">Registro de cobros</string>
     <string name="filtro_pendientes">Pendientes</string>
     <string name="filtro_cobrados">Cobrados</string>
+    <string name="registrar_cobro">Registrar cobro</string>
 </resources>

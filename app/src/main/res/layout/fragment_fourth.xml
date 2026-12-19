@@ -141,8 +141,8 @@
         android:id="@+id/terceraSeccion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
         android:baselineAligned="false"
+        android:orientation="horizontal"
         android:paddingStart="@dimen/espacio_grande"
         android:paddingEnd="@dimen/espacio_grande"
         android:paddingBottom="@dimen/espacio_base">
@@ -151,8 +151,8 @@
             android:id="@+id/tarjetaPendienteCobro"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:layout_marginEnd="@dimen/espacio_chico"
+            android:layout_weight="1"
             app:cardBackgroundColor="@color/white"
             app:cardCornerRadius="@dimen/radio_borde_chico"
             app:cardElevation="0dp"
@@ -170,8 +170,8 @@
                     android:id="@+id/ivPendienteCobro"
                     android:layout_width="@dimen/tamano_icono_normal"
                     android:layout_height="@dimen/tamano_icono_normal"
-                    android:src="@drawable/ic_ingresos_billetera_24"
                     android:importantForAccessibility="no"
+                    android:src="@drawable/ic_ingresos_billetera_24"
                     app:tint="@color/acceso_ver_ingresos" />
 
                 <TextView
@@ -217,8 +217,8 @@
                     android:id="@+id/ivClasesPendientes"
                     android:layout_width="@dimen/tamano_icono_normal"
                     android:layout_height="@dimen/tamano_icono_normal"
-                    android:src="@drawable/ic_calendario_reloj_24"
                     android:importantForAccessibility="no"
+                    android:src="@drawable/ic_calendario_reloj_24"
                     app:tint="@color/acceso_agregar_alumno" />
 
                 <TextView
@@ -265,61 +265,77 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:chipSpacingHorizontal="@dimen/espacio_chico"
+            app:selectionRequired="true"
             app:singleLine="true"
-            app:singleSelection="true"
-            app:selectionRequired="true" >
+            app:singleSelection="true">
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipTodos"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/filtro_todos"
-                android:textColor="@color/selector_texto_chip"
                 android:checkable="true"
                 android:checked="true"
+                android:text="@string/filtro_todos"
+                android:textColor="@color/selector_texto_chip"
+                app:checkedIconVisible="false"
                 app:chipBackgroundColor="@color/selector_fondo_chip"
-                app:chipMinHeight="@dimen/alto_chip"
                 app:chipCornerRadius="@dimen/radio_borde_chip"
-                app:chipStrokeWidth="0dp"
-                app:checkedIconVisible="false" />
+                app:chipMinHeight="@dimen/alto_chip"
+                app:chipStrokeWidth="0dp" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipPendientes"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/filtro_pendientes"
-                android:textSize="@dimen/texto_chip"
-                android:textColor="@color/selector_texto_chip"
                 android:checkable="true"
                 android:checked="false"
+                android:text="@string/filtro_pendientes"
+                android:textColor="@color/selector_texto_chip"
+                android:textSize="@dimen/texto_chip"
+                app:checkedIconVisible="false"
                 app:chipBackgroundColor="@color/selector_fondo_chip"
-                app:chipMinHeight="@dimen/alto_chip"
                 app:chipCornerRadius="@dimen/radio_borde_chip"
-                app:chipStrokeWidth="0dp"
-                app:checkedIconVisible="false" />
+                app:chipMinHeight="@dimen/alto_chip"
+                app:chipStrokeWidth="0dp" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipCobrados"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/filtro_cobrados"
-                android:textSize="@dimen/texto_chip"
-                android:textColor="@color/selector_texto_chip"
                 android:checkable="true"
                 android:checked="false"
+                android:text="@string/filtro_cobrados"
+                android:textColor="@color/selector_texto_chip"
+                android:textSize="@dimen/texto_chip"
+                app:checkedIconVisible="false"
                 app:chipBackgroundColor="@color/selector_fondo_chip"
-                app:chipMinHeight="@dimen/alto_chip"
                 app:chipCornerRadius="@dimen/radio_borde_chip"
-                app:chipStrokeWidth="0dp"
-                app:checkedIconVisible="false" />
+                app:chipMinHeight="@dimen/alto_chip"
+                app:chipStrokeWidth="0dp" />
 
         </com.google.android.material.chip.ChipGroup>
 
-
-
     </LinearLayout>
 
-
     <!-- TODO: Seccion 5 -->
+    <LinearLayout
+        android:id="@+id/quintaSeccion"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/espacio_grande"
+        android:paddingEnd="@dimen/espacio_grande">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvRegistroCobros"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="@dimen/espacio_base"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:itemCount="3"
+            tools:listitem="@layout/item_cobro" />
+    </LinearLayout>
 
 </LinearLayout>
