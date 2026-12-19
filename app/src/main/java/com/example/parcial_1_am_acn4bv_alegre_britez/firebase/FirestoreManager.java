@@ -2,6 +2,7 @@ package com.example.parcial_1_am_acn4bv_alegre_britez.firebase;
 import android.content.Context;
 import android.widget.Toast;
 
+import com.example.parcial_1_am_acn4bv_alegre_britez.R;
 import com.example.parcial_1_am_acn4bv_alegre_britez.models.Alumno;
 import com.example.parcial_1_am_acn4bv_alegre_britez.models.Clase;
 import com.google.firebase.auth.FirebaseAuth;
@@ -12,12 +13,24 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.FirebaseFirestoreException;
+
+import com.example.parcial_1_am_acn4bv_alegre_britez.utils.FechaClase;
+
 public class FirestoreManager {
 
     private final FirebaseFirestore db;
 
     public FirestoreManager() {
         this.db = FirebaseFirestore.getInstance();
+    }
+
+    public interface OnCobroRegistradoListener {
+
+        void onSuccess(long fechaCobro);
+
+        void onFailure(Exception e);
     }
 
     public void guardarPrueba(Context context, String coleccion, String docId, String mensaje) {
@@ -284,6 +297,117 @@ public class FirestoreManager {
                 });
     }
 
+    public void registrarCobro(Context context,
+                               Clase clase,
+                               OnCobroRegistradoListener listener) {
+
+        FirebaseUser currentUser =
+                FirebaseAuth.getInstance().getCurrentUser();
+
+        if (currentUser == null) {
+
+            listener.onFailure(new IllegalStateException(
+                    context.getString(R.string.error_registrar_cobro)
+            ));
+
+            return;
+        }
+
+        if (clase.getId() == null || clase.getId().trim().isEmpty()) {
+
+            listener.onFailure(new IllegalArgumentException(
+                    context.getString(R.string.error_clase_sin_id)
+            ));
+
+            return;
+        }
+
+        String uid = currentUser.getUid();
+
+        DocumentReference referencia = db.collection("clases")
+                .document(clase.getId());
+
+        long fechaCobro = System.currentTimeMillis();
+
+        db.runTransaction(transaction -> {
+
+            DocumentSnapshot documento = transaction.get(referencia);
+
+            if (!documento.exists()) {
+
+                throw new FirebaseFirestoreException(
+                        context.getString(R.string.error_clase_sin_id),
+                        FirebaseFirestoreException.Code.NOT_FOUND
+                );
+            }
+
+            if (!uid.equals(documento.getString("uidUsuario"))) {
+
+                throw new FirebaseFirestoreException(
+                        context.getString(R.string.error_registrar_cobro),
+                        FirebaseFirestoreException.Code.PERMISSION_DENIED
+                );
+            }
+
+            if (Boolean.TRUE.equals(documento.getBoolean("cobrado"))) {
+
+                throw new FirebaseFirestoreException(
+                        context.getString(R.string.error_clase_ya_cobrada),
+                        FirebaseFirestoreException.Code.FAILED_PRECONDITION
+                );
+            }
+
+            Long importe = documento.getLong("importe");
+
+            if (importe == null || importe <= 0) {
+
+                throw new FirebaseFirestoreException(
+                        context.getString(R.string.error_clase_sin_importe),
+                        FirebaseFirestoreException.Code.FAILED_PRECONDITION
+                );
+            }
+
+            Long duracion = documento.getLong("duracion");
+
+            Clase claseActual = new Clase(
+                    documento.getId(),
+                    documento.getString("alumno"),
+                    documento.getString("fecha"),
+                    documento.getString("hora"),
+                    duracion != null ? duracion.intValue() : 0,
+                    documento.getString("tipoClase"),
+                    documento.getString("cancha"),
+                    importe,
+                    false,
+                    null
+            );
+
+            if (!FechaClase.estaFinalizada(claseActual)) {
+
+                throw new FirebaseFirestoreException(
+                        context.getString(R.string.error_clase_no_finalizada),
+                        FirebaseFirestoreException.Code.FAILED_PRECONDITION
+                );
+            }
+
+            Map<String, Object> datosCobro = new HashMap<>();
+
+            datosCobro.put("cobrado", true);
+            datosCobro.put("fechaCobro", fechaCobro);
+
+            transaction.update(referencia, datosCobro);
+
+            return fechaCobro;
+
+        }).addOnSuccessListener(fecha -> {
+
+            listener.onSuccess(fecha);
+
+        }).addOnFailureListener(e -> {
+
+            listener.onFailure(e);
+        });
+    }
 
 
 
