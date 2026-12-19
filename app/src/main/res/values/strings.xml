@@ -132,4 +132,8 @@
 
     <!-- FORMATO CONTENIDO API -->
     <string name="formato_contenido_api">%1$s\n\n%2$s</string>
+
+    <!-- PANTALLA INGRESOS -->
+    <string name="mes_anterior">Mes anterior</string>
+    <string name="mes_siguiente">Mes siguiente</string>
 </resources>
