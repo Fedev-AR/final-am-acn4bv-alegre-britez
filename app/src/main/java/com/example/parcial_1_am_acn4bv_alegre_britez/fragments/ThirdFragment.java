@@ -1,7 +1,6 @@
 package com.example.parcial_1_am_acn4bv_alegre_britez.fragments;
 
 import android.content.Intent;
-import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
@@ -28,6 +27,7 @@ import com.example.parcial_1_am_acn4bv_alegre_britez.activities.DetalleAlumnoAct
 import com.example.parcial_1_am_acn4bv_alegre_britez.dialogs.NuevoAlumnoDialog;
 import com.example.parcial_1_am_acn4bv_alegre_britez.firebase.FirestoreManager;
 import com.example.parcial_1_am_acn4bv_alegre_britez.models.Alumno;
+import com.example.parcial_1_am_acn4bv_alegre_britez.utils.AvatarAlumno;
 import com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.AlumnosViewModel;
 
 import java.util.ArrayList;
@@ -94,9 +94,10 @@ public class ThirdFragment extends Fragment {
                 new FirestoreManager.OnAlumnosCargadosListener() {
                     @Override
                     public void onSuccess(List<Alumno> alumnos) {
+
                         if (!isAdded()) return;
-                        listaCompletaAlumnos = alumnos != null ? alumnos : new ArrayList<>();
-                        renderizarListaAlumnos();
+
+                        alumnosViewModel.cargarAlumnos(alumnos);
                     }
 
                     @Override
@@ -224,7 +225,12 @@ public class ThirdFragment extends Fragment {
 
     private TextView crearAvatarAlumno(Alumno alumno) {
         TextView avatar = new TextView(requireContext());
-        avatar.setText(obtenerIniciales(alumno.getNombre()));
+        avatar.setText(
+                AvatarAlumno.obtenerIniciales(
+                        requireContext(),
+                        alumno.getNombre()
+                )
+        );
         avatar.setTextColor(ContextCompat.getColor(requireContext(), R.color.white));
         avatar.setTextSize(
                 TypedValue.COMPLEX_UNIT_PX,
@@ -235,12 +241,12 @@ public class ThirdFragment extends Fragment {
 
         GradientDrawable circulo = new GradientDrawable();
         circulo.setShape(GradientDrawable.OVAL);
-        String colorHex = alumno.getColorAvatar();
-        try {
-            circulo.setColor(Color.parseColor(colorHex));
-        } catch (Exception e) {
-            circulo.setColor(ContextCompat.getColor(requireContext(), R.color.fondo_chip_activo));
-        }
+        circulo.setColor(
+                AvatarAlumno.obtenerColor(
+                        requireContext(),
+                        alumno.getColorAvatar()
+                )
+        );
 
         avatar.setBackground(circulo);
 
@@ -337,14 +343,5 @@ public class ThirdFragment extends Fragment {
         linea.setLayoutParams(params);
         linea.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.fondo_neutro));
         return linea;
-    }
-
-    private String obtenerIniciales(String nombre) {
-        if (nombre == null || nombre.trim().isEmpty()) return "AL";
-        String[] partes = nombre.trim().split("\\s+");
-        if (partes.length == 1) {
-            return partes[0].substring(0, Math.min(2, partes[0].length())).toUpperCase();
-        }
-        return ("" + partes[0].charAt(0) + partes[1].charAt(0)).toUpperCase();
     }
 }
