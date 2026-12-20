@@ -87,6 +87,7 @@
     <string name="filtro_grupales">Grupales</string>
     <string name="flecha_detalle_alumno">›</string>
     <string name="sin_telefono">Sin teléfono</string>
+    <string name="titulo_mi_agenda">Mi agenda</string>
 
     <!-- FORMULARIO DE NUEVO ALUMNO -->
     <string name="modal_nuevo_alumno_titulo">Nuevo alumno</string>
@@ -144,13 +145,14 @@
     <string name="filtro_pendientes">Pendientes</string>
     <string name="filtro_cobrados">Cobrados</string>
     <string name="registrar_cobro">Registrar cobro</string>
+    <string name="titulo_mis_ingresos">Mis ingresos</string>
 
     <!-- ESTADO DE COBRO -->
     <string name="estado_cobro_pendiente">Pendiente</string>
     <string name="estado_cobro_cobrado">Cobrado</string>
 
     <!-- FORMATOS DE PRESENTACIÓN -->
-    <string name="formato_detalle_cobro">%1$s · %2$s</string>
+    <string name="formato_detalle_cobro">%1$shs · %2$s · %3$s</string>
     <string name="importe_no_disponible">Sin importe</string>
     <string name="iniciales_alumno_predeterminadas">AL</string>
 

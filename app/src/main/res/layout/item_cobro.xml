@@ -71,7 +71,7 @@
                 android:layout_marginTop="@dimen/espacio_minimo"
                 android:textColor="@color/secondary_text"
                 android:textSize="@dimen/texto_chico"
-                tools:text="17 dic · Individual" />
+                tools:text="10:00hs · 17 dic · Individual" />
 
             <LinearLayout
                 android:id="@+id/contendorEstadoCobro"

@@ -99,6 +99,7 @@ public class CobrosAdapter extends RecyclerView.Adapter<CobrosAdapter.CobroViewH
         holder.tvDetalleClaseCobro.setText(
                 context.getString(
                         R.string.formato_detalle_cobro,
+                        clase.getHora(),
                         FechaClase.formatearFechaCorta(clase),
                         clase.getTipoClase()
                 )

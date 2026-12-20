@@ -232,6 +232,8 @@ public class FourthFragment extends Fragment {
         List<Clase> clasesFiltradas =
                 filtrarClasesPorEstado(clasesDelPeriodo);
 
+        ordenarClasesPorFecha(clasesFiltradas);
+
         cobrosAdapter.actualizarClases(clasesFiltradas);
     }
 
@@ -396,6 +398,21 @@ public class FourthFragment extends Fragment {
         }
 
         return clasesFiltradas;
+    }
+
+    private void ordenarClasesPorFecha(List<Clase> clases) {
+
+        clases.sort((clase1, clase2) -> {
+
+            Date fecha1 = FechaClase.obtenerFechaInicio(clase1);
+            Date fecha2 = FechaClase.obtenerFechaInicio(clase2);
+
+            if (fecha1 == null && fecha2 == null) return 0;
+            if (fecha1 == null) return 1;
+            if (fecha2 == null) return -1;
+
+            return fecha2.compareTo(fecha1);
+        });
     }
 
     private void actualizarTotales(List<Clase> clasesDelPeriodo) {
