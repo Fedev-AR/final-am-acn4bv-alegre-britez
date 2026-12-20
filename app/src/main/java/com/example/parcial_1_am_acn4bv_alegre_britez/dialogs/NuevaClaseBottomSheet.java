@@ -21,6 +21,7 @@ import com.example.parcial_1_am_acn4bv_alegre_britez.R;
 import com.example.parcial_1_am_acn4bv_alegre_britez.firebase.FirestoreManager;
 import com.example.parcial_1_am_acn4bv_alegre_britez.models.Alumno;
 import com.example.parcial_1_am_acn4bv_alegre_britez.models.Clase;
+import com.example.parcial_1_am_acn4bv_alegre_britez.utils.FechaClase;
 import com.example.parcial_1_am_acn4bv_alegre_britez.utils.TarifaClase;
 import com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.AlumnosViewModel;
 import com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.ClasesViewModel;
@@ -165,7 +166,9 @@ import java.util.Locale;
         }
 
         private void configurarSelectorFecha() {
-            Calendar fechaClase = Calendar.getInstance();
+            Calendar fechaClase = Calendar.getInstance(
+                    FechaClase.obtenerZonaHoraria()
+            );
             tvFechaClase.setText(R.string.seleccionar);
             tvFechaClase.setTextColor(ContextCompat.getColor(requireContext(), R.color.gray));
             tvFechaClase.setBackgroundResource(R.drawable.bg_selector_modal);
@@ -177,6 +180,8 @@ import java.util.Locale;
                     "dd/MM/yyyy",
                     Locale.forLanguageTag("es-AR")
             );
+
+            formatoFechaClase.setTimeZone(FechaClase.obtenerZonaHoraria());
 
             DatePickerDialog datePicker = new DatePickerDialog(
                     requireContext(),

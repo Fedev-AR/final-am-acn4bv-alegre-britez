@@ -21,6 +21,7 @@ import com.example.parcial_1_am_acn4bv_alegre_britez.R;
 import com.example.parcial_1_am_acn4bv_alegre_britez.dialogs.NuevaClaseBottomSheet;
 import com.example.parcial_1_am_acn4bv_alegre_britez.firebase.FirestoreManager;
 import com.example.parcial_1_am_acn4bv_alegre_britez.models.Clase;
+import com.example.parcial_1_am_acn4bv_alegre_britez.utils.FechaClase;
 import com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.ClasesViewModel;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
@@ -100,7 +101,9 @@ public class SecondFragment extends Fragment {
     }
 
     private void inicializarCalendario() {
-        fechaSeleccionadaAgenda = Calendar.getInstance();
+        fechaSeleccionadaAgenda = Calendar.getInstance(
+                FechaClase.obtenerZonaHoraria()
+        );
         calcularInicioSemana();
     }
 
@@ -112,9 +115,13 @@ public class SecondFragment extends Fragment {
 
     private void actualizarEncabezado(View view) {
         TextView tvFechaAgenda = view.findViewById(R.id.tvFechaAgenda);
+
         SimpleDateFormat formatoFecha = new SimpleDateFormat(
                 "EEEE d 'de' MMMM", Locale.forLanguageTag("es-AR")
         );
+
+        formatoFecha.setTimeZone(FechaClase.obtenerZonaHoraria());
+
         tvFechaAgenda.setText(formatoFecha.format(fechaSeleccionadaAgenda.getTime()));
     }
 
@@ -313,6 +320,9 @@ public class SecondFragment extends Fragment {
         SimpleDateFormat formatoSlash = new SimpleDateFormat(
                 "dd/MM/yyyy", Locale.forLanguageTag("es-AR")
         );
+
+        formatoTexto.setTimeZone(FechaClase.obtenerZonaHoraria());
+        formatoSlash.setTimeZone(FechaClase.obtenerZonaHoraria());
 
         String fechaTextoSeleccionada = formatoTexto.format(fechaSeleccionadaAgenda.getTime());
         String fechaSlashSeleccionada = formatoSlash.format(fechaSeleccionadaAgenda.getTime());
