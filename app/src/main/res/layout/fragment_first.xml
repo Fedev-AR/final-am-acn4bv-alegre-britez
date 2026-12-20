@@ -553,6 +553,30 @@
 
         </LinearLayout>
 
+
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/espacio_grande"
+            android:paddingTop="@dimen/espacio_base"
+            android:paddingEnd="@dimen/espacio_grande"
+            android:paddingBottom="@dimen/espacio_grande">
+
+            <!-- Cerrar Sesion -->
+
+            <Button
+                android:id="@+id/btnCerrarSesion"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/cerrar_sesion"
+                android:textAllCaps="false" />
+
+        </LinearLayout>
+
     </LinearLayout>
 
 </ScrollView>
