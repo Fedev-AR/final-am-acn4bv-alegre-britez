@@ -203,22 +203,34 @@ public class FirstFragment extends Fragment {
     }
 
     private int contarClasesPendientes() {
-        SimpleDateFormat formato = crearFormatoFechaHora();
-        Date ahora = new Date();
-        int pendientes = 0;
+        String fechaHoy = obtenerFechaHoy();
+
+        SimpleDateFormat formatoHora = new SimpleDateFormat(
+                "HH:mm", Locale.forLanguageTag("es-AR")
+        );
+        formatoHora.setTimeZone(TimeZone.getTimeZone(ZONA_HORARIA));
+        formatoHora.setLenient(false);
+        String horaActual = formatoHora.format(new Date());
+
+        int pendientesHoy = 0;
 
         for (Clase clase : obtenerClases()) {
-            if (clase.getFecha() == null || clase.getHora() == null) continue;
+            if (!fechaHoy.equals(clase.getFecha()) || clase.getHora() == null) {
+                continue;
+            }
+
             try {
-                Date fechaClase = formato.parse(clase.getFecha() + " " + clase.getHora());
-                if (fechaClase != null && fechaClase.after(ahora)) {
-                    pendientes++;
+                Date horaClase = formatoHora.parse(clase.getHora().trim());
+                Date ahora = formatoHora.parse(horaActual);
+                if (horaClase != null && ahora != null && horaClase.after(ahora)) {
+                    pendientesHoy++;
                 }
             } catch (ParseException e) {
-                Log.e("FirstFragment", "Fecha/hora inválida al contar pendientes", e);
+                Log.e("FirstFragment", "Hora inválida al contar pendientes de hoy", e);
             }
         }
-        return pendientes;
+
+        return pendientesHoy;
     }
 
     private Clase obtenerProximaClase() {
