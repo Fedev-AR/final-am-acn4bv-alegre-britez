@@ -322,7 +322,10 @@ import java.util.Collections;
                             );
 
                             clasesViewModel.agregarClase(claseGuardada);
-
+                            Bundle resultado = new Bundle();
+                            resultado.putBoolean("clase_guardada", true);
+                            getParentFragmentManager().setFragmentResult("nueva_clase_guardada", resultado);
+                            
                             if (isAdded()) {
                                 dismiss();
                             }
