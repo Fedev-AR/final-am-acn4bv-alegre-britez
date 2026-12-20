@@ -65,7 +65,7 @@ public class FirstFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         clasesViewModel.getClases().observe(getViewLifecycleOwner(), clases -> {
-            if (!firestoreCargado && clases != null) {
+            if (clases != null) {
                 clasesDesdeFirestore = new ArrayList<>(clases);
             }
             configurarEncabezado(view);
@@ -171,6 +171,7 @@ public class FirstFragment extends Fragment {
     }
 
     private void configurarEventos(View view) {
+
         View accesoNuevaClase = view.findViewById(R.id.accesoNuevaClase);
         accesoNuevaClase.setOnClickListener(v -> {
             NuevaClaseBottomSheet modal = new NuevaClaseBottomSheet();
@@ -187,7 +188,9 @@ public class FirstFragment extends Fragment {
         });
 
         View btnCerrarSesion = view.findViewById(R.id.btnCerrarSesion);
-        btnCerrarSesion.setOnClickListener(v -> cerrarSesion());
+        if (btnCerrarSesion != null) {
+            btnCerrarSesion.setOnClickListener(v -> cerrarSesion());
+        }
     }
 
     private ArrayList<Clase> obtenerClases() {
@@ -415,7 +418,7 @@ public class FirstFragment extends Fragment {
         view.findViewById(R.id.tvInicialesAlumno).setVisibility(visibilidad);
         view.findViewById(R.id.ivIconoHorario).setVisibility(visibilidad);
         view.findViewById(R.id.ivIconoMarcador).setVisibility(visibilidad);
-        view.findViewById(R.id.ivFlechaProximaClase).setVisibility(visibilidad);
+
     }
 
     private void cerrarSesion() {
