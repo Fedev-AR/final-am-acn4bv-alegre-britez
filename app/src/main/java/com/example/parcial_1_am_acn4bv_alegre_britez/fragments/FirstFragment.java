@@ -30,6 +30,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
+import android.os.Handler;
+import android.os.Looper;
+
 public class FirstFragment extends Fragment {
 
     private ClasesViewModel clasesViewModel;
@@ -57,7 +60,10 @@ public class FirstFragment extends Fragment {
 
         clasesViewModel.getClases().observe(
                 getViewLifecycleOwner(),
-                clases -> actualizarInicio(view)
+                clases -> {
+                    configurarEncabezado(view);
+                    actualizarInicio(view);
+                }
         );
 
         cargarClasesDesdeFirestore();
@@ -68,6 +74,7 @@ public class FirstFragment extends Fragment {
         super.onResume();
 
         if (getView() != null) {
+            configurarEncabezado(getView());
             actualizarInicio(getView());
         }
     }
@@ -98,9 +105,10 @@ public class FirstFragment extends Fragment {
 
     private String obtenerFechaHoy() {
         SimpleDateFormat formato = new SimpleDateFormat(
-                "dd/MM/yyyy", Locale.forLanguageTag("es-AR")
-        );
+                "dd/MM/yyyy", new Locale("es", "AR"));
+
         formato.setTimeZone(FechaClase.obtenerZonaHoraria());
+
         return formato.format(new Date());
     }
 
@@ -117,7 +125,7 @@ public class FirstFragment extends Fragment {
         TextView tvIngresosHoy = view.findViewById(R.id.tvIngresosHoy);
 
         tvIngresosHoy.setText(
-                FormatoMoneda.formatear(calcularIngresosHoy())
+                FormatoMoneda.formatearSinSimbolo(calcularIngresosHoy())
         );
 
         mostrarProximaClase(view);
@@ -130,9 +138,11 @@ public class FirstFragment extends Fragment {
         tvSaludo.setText(R.string.bienvenida);
 
         Calendar calendario = Calendar.getInstance(FechaClase.obtenerZonaHoraria());
+
         SimpleDateFormat formatoFecha = new SimpleDateFormat(
-                "dd/MM/yyyy", Locale.forLanguageTag("es-AR")
+                "EEEE d 'de' MMMM", Locale.forLanguageTag("es-AR")
         );
+
         formatoFecha.setTimeZone(FechaClase.obtenerZonaHoraria());
         tvFechaResumen.setText(formatoFecha.format(calendario.getTime()));
     }
@@ -218,21 +228,18 @@ public class FirstFragment extends Fragment {
     }
 
     private int contarClasesPendientes() {
-        SimpleDateFormat formatoFecha = new SimpleDateFormat(
-                "dd/MM/yyyy", Locale.forLanguageTag("es-AR")
-        );
-        formatoFecha.setTimeZone(FechaClase.obtenerZonaHoraria());
-        String fechaHoy = formatoFecha.format(new Date());
+        String fechaHoy = obtenerFechaHoy();
 
         SimpleDateFormat formatoHora = new SimpleDateFormat(
                 "HH:mm", Locale.forLanguageTag("es-AR")
         );
+
         formatoHora.setTimeZone(FechaClase.obtenerZonaHoraria());
+
         String horaActual = formatoHora.format(new Date());
 
-        Log.d("HORARIO", "Hora actual: " + horaActual);
-
         int pendientes = 0;
+
         for (Clase clase : obtenerClases()) {
             if (fechaHoy.equals(clase.getFecha())
                     && clase.getHora() != null
@@ -240,6 +247,7 @@ public class FirstFragment extends Fragment {
                 pendientes++;
             }
         }
+
         return pendientes;
     }
 

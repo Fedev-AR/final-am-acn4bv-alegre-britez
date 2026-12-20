@@ -20,4 +20,14 @@ public final class FormatoMoneda {
 
         return formato.format(importe);
     }
+
+    public static String formatearSinSimbolo(long importe) {
+
+        NumberFormat formato = NumberFormat.getNumberInstance(LOCALE_ARGENTINA);
+
+        formato.setMinimumFractionDigits(0);
+        formato.setMaximumFractionDigits(0);
+
+        return formato.format(importe);
+    }
 }
