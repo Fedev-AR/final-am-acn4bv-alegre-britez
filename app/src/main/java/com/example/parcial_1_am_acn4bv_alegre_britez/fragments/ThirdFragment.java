@@ -30,8 +30,11 @@ import com.example.parcial_1_am_acn4bv_alegre_britez.firebase.FirestoreManager;
 import com.example.parcial_1_am_acn4bv_alegre_britez.models.Alumno;
 import com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.AlumnosViewModel;
 
+import java.text.Collator;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 
 public class ThirdFragment extends Fragment {
     private static final String FILTRO_TODOS = "Todos";
@@ -129,7 +132,7 @@ public class ThirdFragment extends Fragment {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                textoBusquedaActual = s.toString().trim().toLowerCase();
+                textoBusquedaActual = s.toString().trim().toLowerCase(Locale.forLanguageTag("es-AR"));
                 renderizarListaAlumnos();
             }
 
@@ -180,12 +183,35 @@ public class ThirdFragment extends Fragment {
 
         contenedorListaAlumnos.removeAllViews();
 
+        List<Alumno> alumnosFiltrados = new ArrayList<>();
         for (Alumno alumno : listaCompletaAlumnos) {
-            if (coincideConFiltros(alumno)) {
-                contenedorListaAlumnos.addView(crearFilaAlumno(alumno));
-                contenedorListaAlumnos.addView(crearSeparador());
+            if (alumno != null && coincideConFiltros(alumno)) {
+                alumnosFiltrados.add(alumno);
             }
         }
+
+        ordenarAlumnosPorPrimerNombre(alumnosFiltrados);
+
+        for (Alumno alumno : alumnosFiltrados) {
+            contenedorListaAlumnos.addView(crearFilaAlumno(alumno));
+            contenedorListaAlumnos.addView(crearSeparador());
+        }
+    }
+
+    private void ordenarAlumnosPorPrimerNombre(List<Alumno> alumnos) {
+        Collator collator = Collator.getInstance(Locale.forLanguageTag("es-AR"));
+        collator.setStrength(Collator.PRIMARY);
+
+        Collections.sort(alumnos, (a, b) -> {
+            String nombreA = a.getNombre() != null ? a.getNombre().trim() : "";
+            String nombreB = b.getNombre() != null ? b.getNombre().trim() : "";
+
+            String primerNombreA = nombreA.isEmpty() ? "" : nombreA.split("\\s+")[0];
+            String primerNombreB = nombreB.isEmpty() ? "" : nombreB.split("\\s+")[0];
+
+            int cmp = collator.compare(primerNombreA, primerNombreB);
+            return (cmp != 0) ? cmp : collator.compare(nombreA, nombreB);
+        });
     }
 
     private boolean coincideConFiltros(Alumno alumno) {
@@ -197,7 +223,8 @@ public class ThirdFragment extends Fragment {
         boolean coincideBusqueda =
                 textoBusquedaActual.isEmpty()
                         || (alumno.getNombre() != null
-                        && alumno.getNombre().toLowerCase().contains(textoBusquedaActual));
+                        && alumno.getNombre().toLowerCase(Locale.forLanguageTag("es-AR"))
+                        .contains(textoBusquedaActual));
 
         return coincideModalidad && coincideBusqueda;
     }
