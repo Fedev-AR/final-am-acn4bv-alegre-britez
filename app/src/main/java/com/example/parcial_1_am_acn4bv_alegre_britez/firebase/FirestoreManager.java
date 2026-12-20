@@ -1,6 +1,7 @@
 package com.example.parcial_1_am_acn4bv_alegre_britez.firebase;
 
 import android.content.Context;
+import android.util.Log;
 import android.widget.Toast;
 
 import com.example.parcial_1_am_acn4bv_alegre_britez.R;
@@ -11,6 +12,7 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -18,6 +20,7 @@ import java.util.Map;
 
 public class FirestoreManager {
 
+    private static final String TAG = "FirestoreManager";
     private final FirebaseFirestore db;
 
     public FirestoreManager() {
@@ -80,33 +83,36 @@ public class FirestoreManager {
     }
 
     public void obtenerUsuarioPorUid(Context context, String uid, OnUsuarioCargadoListener listener) {
+        obtenerUsuarioPorUid(context, uid, false, listener);
+    }
+
+    public void obtenerUsuarioPorUid(Context context,
+                                     String uid,
+                                     boolean mostrarToast,
+                                     OnUsuarioCargadoListener listener) {
         db.collection("usuarios")
                 .document(uid)
                 .get()
                 .addOnSuccessListener(documentSnapshot -> {
-                    if (documentSnapshot.exists()) {
-                        Toast.makeText(
-                                context,
-                                R.string.fs_perfil_cargado,
-                                Toast.LENGTH_SHORT
-                        ).show();
-                    } else {
-                        Toast.makeText(
-                                context,
-                                R.string.fs_usuario_sin_documento,
-                                Toast.LENGTH_SHORT
-                        ).show();
+                    if (mostrarToast && context != null) {
+                        int resId = documentSnapshot.exists()
+                                ? R.string.fs_perfil_cargado
+                                : R.string.fs_usuario_sin_documento;
+                        Toast.makeText(context, resId, Toast.LENGTH_SHORT).show();
                     }
                     if (listener != null) {
                         listener.onSuccess(documentSnapshot);
                     }
                 })
                 .addOnFailureListener(e -> {
-                    Toast.makeText(
-                            context,
-                            context.getString(R.string.fs_error_leer_usuario, e.getMessage()),
-                            Toast.LENGTH_LONG
-                    ).show();
+                    Log.e(TAG, "Error al leer usuario en Firestore", e);
+                    if (context != null) {
+                        Toast.makeText(
+                                context,
+                                context.getString(R.string.fs_error_leer_usuario, e.getMessage()),
+                                Toast.LENGTH_LONG
+                        ).show();
+                    }
                     if (listener != null) {
                         listener.onFailure(e);
                     }
@@ -138,6 +144,7 @@ public class FirestoreManager {
                     }
                 })
                 .addOnFailureListener(e -> {
+                    Log.e(TAG, "Error al guardar usuario en Firestore", e);
                     Toast.makeText(
                             context,
                             context.getString(R.string.fs_error_guardar_usuario, e.getMessage()),
@@ -176,6 +183,7 @@ public class FirestoreManager {
                     }
                 })
                 .addOnFailureListener(e -> {
+                    Log.e(TAG, "Error al guardar alumno en Firestore", e);
                     Toast.makeText(
                             context,
                             context.getString(R.string.fs_error_guardar_alumno, e.getMessage()),
@@ -193,13 +201,21 @@ public class FirestoreManager {
     }
 
     public void obtenerAlumnosDelUsuarioActual(Context context, OnAlumnosCargadosListener listener) {
+        obtenerAlumnosDelUsuarioActual(context, false, listener);
+    }
+
+    public void obtenerAlumnosDelUsuarioActual(Context context,
+                                               boolean mostrarToast,
+                                               OnAlumnosCargadosListener listener) {
         FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
         if (currentUser == null) {
-            Toast.makeText(
-                    context,
-                    R.string.fs_sin_usuario_filtrar_agenda,
-                    Toast.LENGTH_SHORT
-            ).show();
+            if (mostrarToast && context != null) {
+                Toast.makeText(
+                        context,
+                        R.string.fs_sin_usuario_filtrar_agenda,
+                        Toast.LENGTH_SHORT
+                ).show();
+            }
             if (listener != null) {
                 listener.onSuccess(new ArrayList<>());
             }
@@ -224,21 +240,27 @@ public class FirestoreManager {
                             lista.add(new Alumno(nombre, modalidad, telefono, colorAvatar, descripcion));
                         }
                     }
-                    Toast.makeText(
-                            context,
-                            context.getString(R.string.fs_alumnos_cargados, lista.size()),
-                            Toast.LENGTH_SHORT
-                    ).show();
+                    Log.d(TAG, "Alumnos cargados: " + lista.size());
+                    if (mostrarToast && context != null) {
+                        Toast.makeText(
+                                context,
+                                context.getString(R.string.fs_alumnos_cargados, lista.size()),
+                                Toast.LENGTH_SHORT
+                        ).show();
+                    }
                     if (listener != null) {
                         listener.onSuccess(lista);
                     }
                 })
                 .addOnFailureListener(e -> {
-                    Toast.makeText(
-                            context,
-                            context.getString(R.string.fs_error_cargar_alumnos, e.getMessage()),
-                            Toast.LENGTH_LONG
-                    ).show();
+                    Log.e(TAG, "Error al cargar alumnos", e);
+                    if (context != null) {
+                        Toast.makeText(
+                                context,
+                                context.getString(R.string.fs_error_cargar_alumnos, e.getMessage()),
+                                Toast.LENGTH_LONG
+                        ).show();
+                    }
                     if (listener != null) {
                         listener.onFailure(e);
                     }
@@ -278,6 +300,7 @@ public class FirestoreManager {
                     }
                 })
                 .addOnFailureListener(e -> {
+                    Log.e(TAG, "Error al guardar clase en Firestore", e);
                     Toast.makeText(
                             context,
                             context.getString(R.string.fs_error_guardar_clase, e.getMessage()),
@@ -290,13 +313,21 @@ public class FirestoreManager {
     }
 
     public void obtenerClasesDelUsuarioActual(Context context, OnClasesCargadasListener listener) {
+        obtenerClasesDelUsuarioActual(context, false, listener);
+    }
+
+    public void obtenerClasesDelUsuarioActual(Context context,
+                                              boolean mostrarToast,
+                                              OnClasesCargadasListener listener) {
         FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
         if (currentUser == null) {
-            Toast.makeText(
-                    context,
-                    R.string.fs_sin_usuario_cargar_agenda,
-                    Toast.LENGTH_SHORT
-            ).show();
+            if (mostrarToast && context != null) {
+                Toast.makeText(
+                        context,
+                        R.string.fs_sin_usuario_cargar_agenda,
+                        Toast.LENGTH_SHORT
+                ).show();
+            }
             if (listener != null) {
                 listener.onSuccess(new ArrayList<>());
             }
@@ -330,21 +361,27 @@ public class FirestoreManager {
                             ));
                         }
                     }
-                    Toast.makeText(
-                            context,
-                            context.getString(R.string.fs_clases_cargadas, lista.size()),
-                            Toast.LENGTH_SHORT
-                    ).show();
+                    Log.d(TAG, "Clases cargadas: " + lista.size());
+                    if (mostrarToast && context != null) {
+                        Toast.makeText(
+                                context,
+                                context.getString(R.string.fs_clases_cargadas, lista.size()),
+                                Toast.LENGTH_SHORT
+                        ).show();
+                    }
                     if (listener != null) {
                         listener.onSuccess(lista);
                     }
                 })
                 .addOnFailureListener(e -> {
-                    Toast.makeText(
-                            context,
-                            context.getString(R.string.fs_error_cargar_clases, e.getMessage()),
-                            Toast.LENGTH_LONG
-                    ).show();
+                    Log.e(TAG, "Error al cargar clases", e);
+                    if (context != null) {
+                        Toast.makeText(
+                                context,
+                                context.getString(R.string.fs_error_cargar_clases, e.getMessage()),
+                                Toast.LENGTH_LONG
+                        ).show();
+                    }
                     if (listener != null) {
                         listener.onFailure(e);
                     }
@@ -354,5 +391,5 @@ public class FirestoreManager {
 
 
 
-    //////////////fin////////
+    ////////////////////fin/////////////
 }
