@@ -38,6 +38,7 @@
     <string name="formato_tipo_clase">Clase %1$s</string>
     <string name="formato_rango_horario">%1$s - %2$s</string>
     <string name="sin_proximas_clases">Sin próximas clases</string>
+    <string name="cerrar_sesion">Cerrar Sesion</string>
 
     <!-- ACCESOS RÁPIDOS -->
     <string name="titulo_accesos_rapidos">Accesos rápidos</string>
@@ -87,17 +88,21 @@
     <string name="filtro_grupales">Grupales</string>
     <string name="flecha_detalle_alumno">›</string>
     <string name="sin_telefono">Sin teléfono</string>
+    <string name="sin_descripcion_alumno">Sin Descripcion</string>
+    <string name="error_telefono_invalido">Telefono Invalido</string>
     <string name="titulo_mi_agenda">Mi agenda</string>
 
     <!-- FORMULARIO DE NUEVO ALUMNO -->
     <string name="modal_nuevo_alumno_titulo">Nuevo alumno</string>
     <string name="hint_nombre_apellido">Nombre y apellido (ej. Juan Pérez)</string>
     <string name="hint_telefono_alumno">Teléfono (ej. 11 4455-6677)</string>
+    <string name="error_guardar_alumno_firestore">No se pudo guardar en Firestore, revisá tu conexión</string>
 
     <!-- DETALLE DEL ALUMNO -->
     <string name="nombre_alumno">Nombre del alumno</string>
     <string name="modalidad">Modalidad</string>
     <string name="telefono">Teléfono</string>
+    <string name="hint_descripcion_alumno">Descripción o notas del alumno (opcional)</string>
 
     <!-- INGRESOS -->
 
@@ -135,6 +140,33 @@
 
     <!-- FORMATO CONTENIDO API -->
     <string name="formato_contenido_api">%1$s\n\n%2$s</string>
+    <string name="volver">Volver Atras</string>
+
+    <!-- FirestoreManager -->
+    <string name="fs_guardado_prueba_ok">Guardado en Firestore</string>
+    <string name="fs_error_guardar_generico">Error al guardar: %1$s</string>
+    <string name="fs_documento_leido">Leído: %1$s</string>
+    <string name="fs_documento_no_existe">El documento no existe</string>
+    <string name="fs_error_leer_generico">Error al leer: %1$s</string>
+
+    <string name="fs_perfil_cargado">Perfil cargado desde Firestore</string>
+    <string name="fs_usuario_sin_documento">Usuario autenticado (sin documento aún en Firestore)</string>
+    <string name="fs_error_leer_usuario">Error al leer usuario en Firestore: %1$s</string>
+
+    <string name="fs_usuario_guardado">Usuario guardado en Firestore</string>
+    <string name="fs_error_guardar_usuario">Error al guardar usuario en Firestore: %1$s</string>
+
+    <string name="fs_alumno_guardado">Alumno guardado en Firestore</string>
+    <string name="fs_error_guardar_alumno">Error al guardar alumno en Firestore: %1$s</string>
+    <string name="fs_sin_usuario_filtrar_agenda">No hay un usuario autenticado para filtrar la agenda</string>
+    <string name="fs_alumnos_cargados">Alumnos cargados: %1$d</string>
+    <string name="fs_error_cargar_alumnos">Error al cargar alumnos: %1$s</string>
+
+    <string name="fs_clase_guardada">Clase guardada en Firestore</string>
+    <string name="fs_error_guardar_clase">Error al guardar clase en Firestore: %1$s</string>
+    <string name="fs_sin_usuario_cargar_agenda">No hay un usuario autenticado para cargar la agenda</string>
+    <string name="fs_clases_cargadas">Clases cargadas: %1$d</string>
+    <string name="fs_error_cargar_clases">Error al cargar clases: %1$s</string>
 
     <!-- PANTALLA INGRESOS -->
     <string name="mes_anterior">Mes anterior</string>

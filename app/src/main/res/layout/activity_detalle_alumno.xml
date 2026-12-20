@@ -2,62 +2,110 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
-    android:background="@color/white"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="@dimen/espacio_grande">
+    android:background="@color/white"
+    tools:context=".activities.DetalleAlumnoActivity">
 
+    <!-- Barra superior independiente para volver -->
     <LinearLayout
-        android:layout_width="match_parent"
+        android:id="@+id/barraNavegacionDetalle"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center_horizontal"
-        app:layout_constraintTop_toTopOf="parent">
+        android:gravity="start|center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/espacio_base"
+        android:paddingTop="@dimen/espacio_base"
+        android:paddingEnd="@dimen/espacio_base"
+        android:paddingBottom="@dimen/espacio_chico"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
-        <ImageView
-            android:id="@+id/imgDetalleAlumno"
-            android:layout_width="@dimen/espacio_extragrande"
-            android:layout_height="@dimen/espacio_extragrande"
-            android:layout_marginBottom="@dimen/espacio_amplio"
-            android:scaleType="centerCrop"
-            android:contentDescription="@string/imagen_alumno" />
+        <ImageButton
+            android:id="@+id/btnVolverDetalle"
+            android:layout_width="@dimen/espacio_grandeL"
+            android:layout_height="@dimen/espacio_grandeL"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/volver"
+            android:src="@drawable/ic_arrow_back_32" />
+    </LinearLayout>
 
-        <TextView
-            android:id="@+id/tvDetalleNombre"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/nombre_alumno"
-            android:textSize="@dimen/texto_titulo"
-            android:textStyle="bold"
-            android:textColor="@color/primary_text"
-            android:layout_marginBottom="@dimen/espacio_amplio"/>
+    <!-- Contenedor centrado del detalle del alumno -->
+    <ScrollView
+        android:id="@+id/scrollDetalleAlumno"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@id/barraNavegacionDetalle"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
-        <TextView
-            android:id="@+id/tvDetalleModalidad"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/modalidad"
-            android:textSize="@dimen/texto_normalL"
-            android:layout_marginBottom="@dimen/espacio_amplio"/>
-
-        <TextView
-            android:id="@+id/tvDetalleTelefono"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/telefono"
-            android:textSize="@dimen/texto_normalL"/>
-
-        <TextView
-            android:id="@+id/tvContenidoApi"
+        <LinearLayout
+            android:id="@+id/contenedorDetalleAlumno"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textAlignment="center"
-            android:layout_marginTop="@dimen/espacio_grande"
-            android:text="@string/cargando_contenido"
-            android:textSize="@dimen/texto_normalM"
-            android:textColor="@color/primary_text" />
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/espacio_grande"
+            android:paddingTop="@dimen/espacio_grande"
+            android:paddingEnd="@dimen/espacio_grande"
+            android:paddingBottom="@dimen/espacio_grande">
 
-    </LinearLayout>
+            <ImageView
+                android:id="@+id/imgDetalleAlumno"
+                android:layout_width="140dp"
+                android:layout_height="140dp"
+                android:contentDescription="@string/nav_alumnos"
+                android:scaleType="centerCrop"
+                tools:src="@tools:sample/avatars" />
+
+            <TextView
+                android:id="@+id/tvDetalleNombre"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_base"
+                android:gravity="center"
+                android:textColor="@color/black"
+                android:textSize="@dimen/texto_titulo"
+                android:textStyle="bold"
+                tools:text="Nombre del alumno" />
+
+            <TextView
+                android:id="@+id/tvDetalleModalidad"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_chico"
+                android:gravity="center"
+                android:textColor="@color/secondary_text"
+                android:textSize="@dimen/texto_normal_intermedio"
+                tools:text="Modalidad" />
+
+            <TextView
+                android:id="@+id/tvDetalleTelefono"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_chico"
+                android:gravity="center"
+                android:textColor="@color/secondary_text"
+                android:textSize="@dimen/texto_normal_intermedio"
+                tools:text="Teléfono" />
+
+            <TextView
+                android:id="@+id/tvContenidoApi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_grande"
+                android:gravity="center"
+                android:lineSpacingExtra="4dp"
+                android:textColor="@color/primary_text"
+                android:textSize="@dimen/texto_normal_intermedio"
+                tools:text="Description o notas del alumno" />
+
+        </LinearLayout>
+    </ScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

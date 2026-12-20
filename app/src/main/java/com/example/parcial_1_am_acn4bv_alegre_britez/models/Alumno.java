@@ -5,14 +5,15 @@ public class Alumno {
     private final String modalidad;
     private final String telefono;
     private final String colorAvatar;
+    private final String descripcion;
 
-    public Alumno(String nombre, String modalidad, String telefono, String colorAvatar) {
+    public Alumno(String nombre, String modalidad, String telefono, String colorAvatar, String descripcion) {
         this.nombre = nombre;
         this.modalidad = modalidad;
         this.telefono = telefono;
         this.colorAvatar = colorAvatar;
+        this.descripcion = descripcion;
     }
-
     public String getNombre() {
         return nombre;
     }
@@ -28,4 +29,9 @@ public class Alumno {
     public String getColorAvatar() {
         return colorAvatar;
     }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
 }

@@ -33,6 +33,9 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
 
+import java.text.Collator;
+import java.util.Collections;
+
     public class NuevaClaseBottomSheet extends BottomSheetDialogFragment {
         private static final int HORA_INICIO_AGENDA = 8;
         private static final int HORA_FIN_AGENDA = 20;
@@ -72,34 +75,67 @@ import java.util.Locale;
         }
 
         private void cargarAlumnosSiEsNecesario() {
-            ArrayList<Alumno> actuales = alumnosViewModel.getAlumnos().getValue();
-            if (actuales == null || actuales.isEmpty()) {
-                firestoreManager.obtenerAlumnosDelUsuarioActual(
-                        requireContext(),
-                        new FirestoreManager.OnAlumnosCargadosListener() {
-                            @Override
-                            public void onSuccess(List<Alumno> alumnos) {
-                                if (!isAdded() || alumnos == null) return;
-                                actualizarSpinnerAlumnos(alumnos);
+            firestoreManager.obtenerAlumnosDelUsuarioActual(
+                    requireContext(),
+                    new FirestoreManager.OnAlumnosCargadosListener() {
+                        @Override
+                        public void onSuccess(List<Alumno> alumnos) {
+                            if (!isAdded()) return;
+
+                            List<Alumno> listaFinal = (alumnos != null)
+                                    ? alumnos
+                                    : new ArrayList<>();
+
+                            // Si el ViewModel tenía alumnos locales y Firestore devolvió vacío, no pisar
+                            ArrayList<Alumno> actuales = alumnosViewModel.getAlumnos().getValue();
+                            if (listaFinal.isEmpty() && actuales != null && !actuales.isEmpty()) {
+                                actualizarSpinnerAlumnos(actuales);
+                                return;
                             }
 
-                            @Override
-                            public void onFailure(Exception e) {
-                                // Mantiene lo que haya en el spinner
+                            actualizarSpinnerAlumnos(listaFinal);
+                        }
+
+                        @Override
+                        public void onFailure(Exception e) {
+                            if (!isAdded()) return;
+                            ArrayList<Alumno> actuales = alumnosViewModel.getAlumnos().getValue();
+                            if (actuales != null && !actuales.isEmpty()) {
+                                actualizarSpinnerAlumnos(actuales);
                             }
                         }
-                );
-            }
+                    }
+            );
         }
 
         private void actualizarSpinnerAlumnos(List<Alumno> alumnos) {
-            ArrayList<String> nombresAlumnos = new ArrayList<>();
-            nombresAlumnos.add(getString(R.string.seleccionar));
+            java.util.Set<String> vistos = new java.util.HashSet<>();
+            ArrayList<String> nombresUnicos = new ArrayList<>();
+
             for (Alumno alumno : alumnos) {
-                if (alumno.getNombre() != null) {
-                    nombresAlumnos.add(alumno.getNombre());
+                if (alumno != null && alumno.getNombre() != null) {
+                    String nombre = alumno.getNombre().trim();
+                    String clave = nombre.toLowerCase(Locale.ROOT);
+                    if (!nombre.isEmpty() && vistos.add(clave)) {
+                        nombresUnicos.add(nombre);
+                    }
                 }
             }
+
+            Collator collator = Collator.getInstance(Locale.forLanguageTag("es-AR"));
+            collator.setStrength(Collator.PRIMARY);
+
+            Collections.sort(nombresUnicos, (a, b) -> {
+                String primerNombreA = a.split("\\s+")[0];
+                String primerNombreB = b.split("\\s+")[0];
+                int cmp = collator.compare(primerNombreA, primerNombreB);
+                return (cmp != 0) ? cmp : collator.compare(a, b);
+            });
+
+            ArrayList<String> nombresAlumnos = new ArrayList<>();
+            nombresAlumnos.add(getString(R.string.seleccionar));
+            nombresAlumnos.addAll(nombresUnicos);
+
             configurarSpinnerIndividual(spAlumno, nombresAlumnos.toArray(new String[0]));
         }
 
@@ -286,7 +322,10 @@ import java.util.Locale;
                             );
 
                             clasesViewModel.agregarClase(claseGuardada);
-
+                            Bundle resultado = new Bundle();
+                            resultado.putBoolean("clase_guardada", true);
+                            getParentFragmentManager().setFragmentResult("nueva_clase_guardada", resultado);
+                            
                             if (isAdded()) {
                                 dismiss();
                             }
