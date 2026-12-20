@@ -87,6 +87,7 @@
     <string name="filtro_grupales">Grupales</string>
     <string name="flecha_detalle_alumno">›</string>
     <string name="sin_telefono">Sin teléfono</string>
+    <string name="titulo_mi_agenda">Mi agenda</string>
 
     <!-- FORMULARIO DE NUEVO ALUMNO -->
     <string name="modal_nuevo_alumno_titulo">Nuevo alumno</string>
@@ -117,6 +118,8 @@
     <string name="error_horario_limite">La clase no puede finalizar después de las 20:00</string>
     <string name="error_superposicion_clase">Ya tenés una clase programada en ese horario</string>
     <string name="error_nombre_obligatorio">El nombre es obligatorio</string>
+    <string name="error_duracion_invalida">Duración inválida</string>
+    <string name="error_tipo_clase_invalido">Tipo de clase inválido</string>
 
     <!-- MENSAJES DE CONFIRMACIÓN -->
     <string name="login_exitoso">¡Inicio de sesión realizado con éxito!</string>
@@ -132,4 +135,36 @@
 
     <!-- FORMATO CONTENIDO API -->
     <string name="formato_contenido_api">%1$s\n\n%2$s</string>
+
+    <!-- PANTALLA INGRESOS -->
+    <string name="mes_anterior">Mes anterior</string>
+    <string name="mes_siguiente">Mes siguiente</string>
+    <string name="total_cobrado_mes">Total cobrado del mes</string>
+    <string name="pendiente_cobro">Pendiente de cobro</string>
+    <string name="registro_cobros">Registro de cobros</string>
+    <string name="filtro_pendientes">Pendientes</string>
+    <string name="filtro_cobrados">Cobrados</string>
+    <string name="registrar_cobro">Registrar cobro</string>
+    <string name="titulo_mis_ingresos">Mis ingresos</string>
+
+    <!-- ESTADO DE COBRO -->
+    <string name="estado_cobro_pendiente">Pendiente</string>
+    <string name="estado_cobro_cobrado">Cobrado</string>
+
+    <!-- FORMATOS DE PRESENTACIÓN -->
+    <string name="formato_detalle_cobro">%1$shs · %2$s · %3$s</string>
+    <string name="importe_no_disponible">Sin importe</string>
+    <string name="iniciales_alumno_predeterminadas">AL</string>
+
+    <plurals name="cantidad_clases_cobradas">
+        <item quantity="one">%d clase cobrada</item>
+        <item quantity="other">%d clases cobradas</item>
+    </plurals>
+
+    <string name="cobro_registrado_exitosamente">Cobro registrado correctamente</string>
+    <string name="error_registrar_cobro">No se pudo registrar el cobro</string>
+    <string name="error_clase_sin_id">No se pudo identificar la clase</string>
+    <string name="error_clase_sin_importe">La clase no tiene un importe asignado</string>
+    <string name="error_clase_ya_cobrada">La clase ya fue cobrada</string>
+    <string name="error_clase_no_finalizada">La clase todavía no ha finalizado</string>
 </resources>

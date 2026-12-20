@@ -14,10 +14,10 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="@dimen/espacio_amplio"
-        android:paddingTop="@dimen/espacio_amplio"
-        android:paddingEnd="@dimen/espacio_amplio"
-        android:paddingBottom="@dimen/espacio_medio">
+        android:paddingStart="@dimen/espacio_grande"
+        android:paddingTop="@dimen/espacio_base"
+        android:paddingEnd="@dimen/espacio_grande"
+        android:paddingBottom="@dimen/espacio_base">
 
         <TextView
             android:layout_width="0dp"
@@ -25,16 +25,15 @@
             android:layout_weight="1"
             android:text="@string/titulo_mis_alumnos"
             android:textColor="@color/black"
-            android:textSize="@dimen/texto_titulo"
-            android:textStyle="bold" />
+            android:textSize="@dimen/texto_titulo" />
 
         <ImageButton
             android:id="@+id/btnAgregarAlumno"
-            android:layout_width="@dimen/tamano_icono_accion"
-            android:layout_height="@dimen/tamano_icono_accion"
+            android:layout_width="@dimen/espacio_grandeL"
+            android:layout_height="@dimen/espacio_grandeL"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/acceso_agregar_alumno"
-            app:srcCompat="@drawable/ic_agregar_alumno" />
+            android:src="@drawable/ic_agregar_usuario_24" />
     </LinearLayout>
 
     <!-- Barra de busqueda -->
@@ -42,15 +41,16 @@
         android:id="@+id/etBuscarAlumno"
         android:layout_width="match_parent"
         android:layout_height="@dimen/alto_buscador"
-        android:layout_marginStart="@dimen/espacio_amplio"
-        android:layout_marginEnd="@dimen/espacio_amplio"
+        android:layout_marginStart="@dimen/espacio_grande"
+        android:layout_marginEnd="@dimen/espacio_grande"
         android:background="@drawable/bg_buscador"
-        android:drawableStart="@android:drawable/ic_menu_search"
+        android:drawableStart="@drawable/ic_busqueda_24"
         android:drawablePadding="@dimen/espacio_chicoL"
         android:hint="@string/hint_buscar_alumno"
         android:inputType="textPersonName"
         android:paddingStart="@dimen/espacio_medioL"
         android:paddingEnd="@dimen/espacio_medioL"
+        android:drawableTint="@color/icono"
         android:textColor="@color/texto_oscuro"
         android:textColorHint="@color/texto_atenuado"
         android:textSize="@dimen/texto_normal" />
@@ -60,10 +60,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:paddingStart="@dimen/espacio_amplio"
-        android:paddingTop="@dimen/espacio_medioL"
-        android:paddingEnd="@dimen/espacio_amplio"
-        android:paddingBottom="@dimen/espacio_chicoL">
+        android:paddingStart="@dimen/espacio_grande"
+        android:paddingTop="@dimen/espacio_base"
+        android:paddingEnd="@dimen/espacio_grande"
+        android:paddingBottom="@dimen/espacio_medio">
 
         <TextView
             android:id="@+id/chipTodos"

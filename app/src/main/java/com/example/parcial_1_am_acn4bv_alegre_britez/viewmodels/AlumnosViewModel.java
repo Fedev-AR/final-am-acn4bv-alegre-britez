@@ -7,6 +7,7 @@ import androidx.lifecycle.MutableLiveData;
 import com.example.parcial_1_am_acn4bv_alegre_britez.models.Alumno;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class AlumnosViewModel extends ViewModel {
 
@@ -33,6 +34,15 @@ public class AlumnosViewModel extends ViewModel {
                 : new ArrayList<>();
 
         lista.add(alumno);
+
+        alumnos.setValue(lista);
+    }
+
+    public void cargarAlumnos(List<Alumno> alumnosCargados) {
+
+        ArrayList<Alumno> lista = alumnosCargados != null
+                ? new ArrayList<>(alumnosCargados)
+                : new ArrayList<>();
 
         alumnos.setValue(lista);
     }

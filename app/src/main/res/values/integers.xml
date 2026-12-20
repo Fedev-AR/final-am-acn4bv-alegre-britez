@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <integer name="tarifa_hora_individual">40000</integer>
+    <integer name="tarifa_hora_grupal">25000</integer>
+
+</resources>

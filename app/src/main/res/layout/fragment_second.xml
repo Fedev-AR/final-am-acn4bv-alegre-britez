@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
     android:background="@color/white"
+    android:orientation="vertical"
     tools:context=".fragments.SecondFragment">
 
     <!-- TODO: Seccion 1 -->
@@ -18,7 +18,7 @@
         android:paddingStart="@dimen/espacio_grande"
         android:paddingTop="@dimen/espacio_base"
         android:paddingEnd="@dimen/espacio_grande"
-        android:paddingBottom="@dimen/espacio_base" >
+        android:paddingBottom="@dimen/espacio_base">
 
         <LinearLayout
             android:id="@+id/contenedorFecha"
@@ -31,7 +31,7 @@
                 android:id="@+id/tvTituloAgenda"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/nav_agenda"
+                android:text="@string/titulo_mi_agenda"
                 android:textColor="@color/black"
                 android:textSize="@dimen/texto_titulo" />
 
@@ -60,12 +60,12 @@
         android:id="@+id/segundaSeccion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
+        android:baselineAligned="false"
         android:gravity="center"
+        android:orientation="horizontal"
         android:paddingStart="@dimen/espacio_grande"
         android:paddingEnd="@dimen/espacio_grande"
-        android:paddingBottom="@dimen/espacio_base"
-        android:baselineAligned="false">
+        android:paddingBottom="@dimen/espacio_base">
 
         <!-- LUNES -->
         <LinearLayout
@@ -73,8 +73,8 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical"
             android:gravity="center"
+            android:orientation="vertical"
             android:paddingVertical="@dimen/espacio_chicoL">
 
             <TextView
@@ -82,17 +82,17 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/dia_lun"
-                android:textSize="@dimen/texto_chico"
-                android:textColor="@color/secondary_text"/>
+                android:textColor="@color/secondary_text"
+                android:textSize="@dimen/texto_chico" />
 
             <TextView
                 android:id="@+id/tvNumeroLunes"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/espacio_chicoXS"
-                android:textSize="@dimen/texto_normal"
                 android:textColor="@color/black"
-                tools:text="16"/>
+                android:textSize="@dimen/texto_normal"
+                tools:text="16" />
         </LinearLayout>
 
         <!-- MARTES -->
@@ -101,8 +101,8 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical"
             android:gravity="center"
+            android:orientation="vertical"
             android:paddingVertical="@dimen/espacio_chicoL">
 
             <TextView
@@ -110,17 +110,17 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/dia_mar"
-                android:textSize="@dimen/texto_chico"
-                android:textColor="@color/secondary_text"/>
+                android:textColor="@color/secondary_text"
+                android:textSize="@dimen/texto_chico" />
 
             <TextView
                 android:id="@+id/tvNumeroMartes"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/espacio_chicoXS"
-                android:textSize="@dimen/texto_normal"
                 android:textColor="@color/black"
-                tools:text="17"/>
+                android:textSize="@dimen/texto_normal"
+                tools:text="17" />
         </LinearLayout>
 
         <!-- MIÉRCOLES -->
@@ -129,8 +129,8 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical"
             android:gravity="center"
+            android:orientation="vertical"
             android:paddingVertical="@dimen/espacio_chicoL">
 
             <TextView
@@ -138,17 +138,17 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/dia_mie"
-                android:textSize="@dimen/texto_chico"
-                android:textColor="@color/secondary_text"/>
+                android:textColor="@color/secondary_text"
+                android:textSize="@dimen/texto_chico" />
 
             <TextView
                 android:id="@+id/tvNumeroMiercoles"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/espacio_chicoXS"
-                android:textSize="@dimen/texto_normal"
                 android:textColor="@color/black"
-                tools:text="18"/>
+                android:textSize="@dimen/texto_normal"
+                tools:text="18" />
         </LinearLayout>
 
         <!-- JUEVES -->
@@ -157,8 +157,8 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical"
             android:gravity="center"
+            android:orientation="vertical"
             android:paddingVertical="@dimen/espacio_chicoL">
 
             <TextView
@@ -166,17 +166,17 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/dia_jue"
-                android:textSize="@dimen/texto_chico"
-                android:textColor="@color/secondary_text"/>
+                android:textColor="@color/secondary_text"
+                android:textSize="@dimen/texto_chico" />
 
             <TextView
                 android:id="@+id/tvNumeroJueves"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/espacio_chicoXS"
-                android:textSize="@dimen/texto_normal"
                 android:textColor="@color/black"
-                tools:text="19"/>
+                android:textSize="@dimen/texto_normal"
+                tools:text="19" />
         </LinearLayout>
 
         <!-- VIERNES -->
@@ -185,8 +185,8 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical"
             android:gravity="center"
+            android:orientation="vertical"
             android:paddingVertical="@dimen/espacio_chicoL">
 
             <TextView
@@ -194,17 +194,17 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/dia_vie"
-                android:textSize="@dimen/texto_chico"
-                android:textColor="@color/secondary_text"/>
+                android:textColor="@color/secondary_text"
+                android:textSize="@dimen/texto_chico" />
 
             <TextView
                 android:id="@+id/tvNumeroViernes"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/espacio_chicoXS"
-                android:textSize="@dimen/texto_normal"
                 android:textColor="@color/black"
-                tools:text="20"/>
+                android:textSize="@dimen/texto_normal"
+                tools:text="20" />
         </LinearLayout>
 
         <!-- SÁBADO -->
@@ -213,8 +213,8 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical"
             android:gravity="center"
+            android:orientation="vertical"
             android:paddingVertical="@dimen/espacio_chicoL">
 
             <TextView
@@ -222,17 +222,17 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/dia_sab"
-                android:textSize="@dimen/texto_chico"
-                android:textColor="@color/secondary_text"/>
+                android:textColor="@color/secondary_text"
+                android:textSize="@dimen/texto_chico" />
 
             <TextView
                 android:id="@+id/tvNumeroSabado"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/espacio_chicoXS"
-                android:textSize="@dimen/texto_normal"
                 android:textColor="@color/black"
-                tools:text="21"/>
+                android:textSize="@dimen/texto_normal"
+                tools:text="21" />
         </LinearLayout>
 
         <!-- DOMINGO -->
@@ -241,8 +241,8 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical"
             android:gravity="center"
+            android:orientation="vertical"
             android:paddingVertical="@dimen/espacio_chicoL">
 
             <TextView
@@ -250,17 +250,17 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/dia_dom"
-                android:textSize="@dimen/texto_chico"
-                android:textColor="@color/secondary_text"/>
+                android:textColor="@color/secondary_text"
+                android:textSize="@dimen/texto_chico" />
 
             <TextView
                 android:id="@+id/tvNumeroDomingo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/espacio_chicoXS"
-                android:textSize="@dimen/texto_normal"
                 android:textColor="@color/black"
-                tools:text="22"/>
+                android:textSize="@dimen/texto_normal"
+                tools:text="22" />
         </LinearLayout>
 
     </LinearLayout>
@@ -270,28 +270,27 @@
         android:id="@+id/terceraSeccion"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" >
+        android:layout_weight="1">
 
         <ScrollView
             android:id="@+id/scrollHorarios"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:fillViewport="true"
-            android:scrollbars="none" >
+            android:scrollbars="none">
 
             <FrameLayout
                 android:id="@+id/contenedorHorarios"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/espacio_grande"
-                android:layout_marginEnd="@dimen/espacio_grande" >
+                android:layout_marginEnd="@dimen/espacio_grande">
 
                 <LinearLayout
                     android:id="@+id/listaHorarios"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical" >
-                </LinearLayout>
+                    android:orientation="vertical"></LinearLayout>
 
                 <FrameLayout
                     android:id="@+id/contenedorClases"
@@ -312,10 +311,10 @@
             android:layout_marginBottom="@dimen/espacio_amplio"
             android:contentDescription="@string/agregar_clase"
             android:src="@drawable/ic_add_24"
-            app:fabCustomSize="@dimen/espacio_muygrande"
             app:backgroundTint="@color/primary"
-            app:tint="@color/white"
-            app:shapeAppearanceOverlay="@style/BotonCircular" />
+            app:fabCustomSize="@dimen/espacio_muygrande"
+            app:shapeAppearanceOverlay="@style/BotonCircular"
+            app:tint="@color/white" />
 
     </FrameLayout>
 

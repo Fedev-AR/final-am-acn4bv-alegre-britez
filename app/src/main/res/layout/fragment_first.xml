@@ -109,6 +109,7 @@
                             android:id="@+id/ivClasesHoy"
                             android:layout_width="@dimen/espacio_grande"
                             android:layout_height="@dimen/espacio_grande"
+                            app:tint="@color/acceso_nueva_clase"
                             android:src="@drawable/ic_calendario_hoy_24"
                             android:contentDescription="@string/clases_hoy" />
 
@@ -129,6 +130,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/espacio_chico"
                         android:text="@string/clases_hoy"
+                        android:textColor="@color/secondary_text"
                         android:textSize="@dimen/texto_chico" />
 
                 </LinearLayout>
@@ -154,6 +156,7 @@
                             android:id="@+id/ivAlumnos"
                             android:layout_width="@dimen/espacio_grande"
                             android:layout_height="@dimen/espacio_grande"
+                            app:tint="@color/acceso_agregar_alumno"
                             android:src="@drawable/ic_people_24"
                             android:contentDescription="@string/nav_alumnos" />
 
@@ -173,6 +176,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/espacio_chico"
+                        android:textColor="@color/secondary_text"
                         android:text="@string/nav_alumnos"
                         android:textSize="@dimen/texto_chico" />
 
@@ -199,6 +203,7 @@
                             android:id="@+id/ivIngresos"
                             android:layout_width="@dimen/espacio_grande"
                             android:layout_height="@dimen/espacio_grande"
+                            app:tint="@color/acceso_ver_ingresos"
                             android:src="@drawable/ic_moneda_24"
                             android:contentDescription="@string/ingresos_dia" />
 
@@ -219,6 +224,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/espacio_chico"
+                        android:textColor="@color/secondary_text"
                         android:text="@string/ingresos_dia"
                         android:textSize="@dimen/texto_chico" />
 
@@ -245,6 +251,7 @@
                             android:id="@+id/ivClasesPendientes"
                             android:layout_width="@dimen/espacio_grande"
                             android:layout_height="@dimen/espacio_grande"
+                            app:tint="@color/acceso_mis_alumnos"
                             android:src="@drawable/ic_reloj_24"
                             android:contentDescription="@string/clases_pendientes" />
 
@@ -265,6 +272,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/espacio_chico"
                         android:text="@string/clases_pendientes"
+                        android:textColor="@color/secondary_text"
                         android:textSize="@dimen/texto_chico" />
 
                 </LinearLayout>
@@ -324,7 +332,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         tools:text="Julian Perez"
-                        android:textSize="@dimen/texto_chico"
+                        android:textSize="@dimen/texto_normal"
                         android:textColor="@color/primary_text" />
 
                     <TextView
@@ -392,8 +400,6 @@
                     android:src="@drawable/ic_angulo_pequeno_derecho_24"
                     app:tint="@color/secondary_text"
                     android:importantForAccessibility="no"/>
-
-
             </LinearLayout>
 
         </LinearLayout>

@@ -21,6 +21,8 @@ import com.example.parcial_1_am_acn4bv_alegre_britez.R;
 import com.example.parcial_1_am_acn4bv_alegre_britez.firebase.FirestoreManager;
 import com.example.parcial_1_am_acn4bv_alegre_britez.models.Alumno;
 import com.example.parcial_1_am_acn4bv_alegre_britez.models.Clase;
+import com.example.parcial_1_am_acn4bv_alegre_britez.utils.FechaClase;
+import com.example.parcial_1_am_acn4bv_alegre_britez.utils.TarifaClase;
 import com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.AlumnosViewModel;
 import com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.ClasesViewModel;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
@@ -164,7 +166,9 @@ import java.util.Locale;
         }
 
         private void configurarSelectorFecha() {
-            Calendar fechaClase = Calendar.getInstance();
+            Calendar fechaClase = Calendar.getInstance(
+                    FechaClase.obtenerZonaHoraria()
+            );
             tvFechaClase.setText(R.string.seleccionar);
             tvFechaClase.setTextColor(ContextCompat.getColor(requireContext(), R.color.gray));
             tvFechaClase.setBackgroundResource(R.drawable.bg_selector_modal);
@@ -176,6 +180,8 @@ import java.util.Locale;
                     "dd/MM/yyyy",
                     Locale.forLanguageTag("es-AR")
             );
+
+            formatoFechaClase.setTimeZone(FechaClase.obtenerZonaHoraria());
 
             DatePickerDialog datePicker = new DatePickerDialog(
                     requireContext(),
@@ -214,14 +220,23 @@ import java.util.Locale;
             int duracion = DURACIONES_MINUTOS[spDuracion.getSelectedItemPosition() - 1];
             String tipoClase = spTipoClase.getSelectedItem().toString();
             String cancha = spCancha.getSelectedItem().toString();
+            long importe = TarifaClase.calcularImporte(
+                    requireContext(),
+                    tipoClase,
+                    duracion
+            );
 
             Clase nuevaClase = new Clase(
+                    null,
                     alumno,
                     fecha,
                     hora,
                     duracion,
                     tipoClase,
-                    cancha
+                    cancha,
+                    importe,
+                    false,
+                    null
             );
 
             int inicio = convertirHoraAMinutos(hora);
@@ -245,16 +260,46 @@ import java.util.Locale;
                 return;
             }
 
-            clasesViewModel.agregarClase(nuevaClase);
-            firestoreManager.guardarClase(requireContext(), nuevaClase, null);
+            Button btnGuardarClase = requireView().findViewById(R.id.btnGuardarClase);
 
-            dismiss();
+            btnGuardarClase.setEnabled(false);
 
-            Toast.makeText(
+            firestoreManager.guardarClase(
                     requireContext(),
-                    getString(R.string.clase_creada, nuevaClase.getAlumno()),
-                    Toast.LENGTH_SHORT
-            ).show();
+                    nuevaClase,
+                    new FirestoreManager.OnClaseGuardadaListener() {
+
+                        @Override
+                        public void onSuccess(String id) {
+
+                            Clase claseGuardada = new Clase(
+                                    id,
+                                    nuevaClase.getAlumno(),
+                                    nuevaClase.getFecha(),
+                                    nuevaClase.getHora(),
+                                    nuevaClase.getDuracion(),
+                                    nuevaClase.getTipoClase(),
+                                    nuevaClase.getCancha(),
+                                    nuevaClase.getImporte(),
+                                    nuevaClase.isCobrado(),
+                                    nuevaClase.getFechaCobro()
+                            );
+
+                            clasesViewModel.agregarClase(claseGuardada);
+
+                            if (isAdded()) {
+                                dismiss();
+                            }
+                        }
+
+                        @Override
+                        public void onFailure(Exception e) {
+                            if (getView() != null) {
+                                btnGuardarClase.setEnabled(true);
+                            }
+                        }
+                    }
+            );
         }
 
         private boolean validarCampos() {
