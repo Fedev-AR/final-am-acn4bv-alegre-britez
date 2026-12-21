@@ -146,15 +146,6 @@ public class FirstFragment extends Fragment {
         );
     }
 
-    private SimpleDateFormat crearFormatoFechaHora() {
-        SimpleDateFormat formato = new SimpleDateFormat(
-                "dd/MM/yyyy HH:mm", Locale.forLanguageTag("es-AR")
-        );
-        formato.setTimeZone(obtenerZonaHorariaSegura());
-        formato.setLenient(false);
-        return formato;
-    }
-
     private TimeZone obtenerZonaHorariaSegura() {
         TimeZone zona = FechaClase.obtenerZonaHoraria();
         return zona != null ? zona : TimeZone.getTimeZone(ZONA_HORARIA);
