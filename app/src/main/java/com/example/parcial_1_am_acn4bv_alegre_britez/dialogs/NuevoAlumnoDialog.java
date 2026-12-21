@@ -140,7 +140,9 @@ public class NuevoAlumnoDialog {
 
 
         if (telefono.isEmpty()) {
-            telefono = context.getString(R.string.sin_telefono);
+            inputTelefono.setError("Ingresá un número de teléfono");
+            inputTelefono.requestFocus();
+            return;
         } else if (!telefono.matches("^[0-9+\\s()-]{7,20}$")) {
             inputTelefono.setError(context.getString(R.string.error_telefono_invalido));
             inputTelefono.requestFocus();
