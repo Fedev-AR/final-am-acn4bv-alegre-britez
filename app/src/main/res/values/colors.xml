@@ -55,6 +55,9 @@
     <color name="texto_modalidad_alumno">#374151</color>
     <color name="texto_telefono_alumno">#6B7280</color>
 
+    <color name="overlay_autenticacion">#33000000</color>
+    <color name="hint_autenticacion">#C4C4C4</color>
+
     <!-- PALETA DE AVATARES -->
     <string-array name="paleta_colores_avatar">
         <item>#4DD0E1</item>

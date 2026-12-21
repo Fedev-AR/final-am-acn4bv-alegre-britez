@@ -7,6 +7,26 @@
     android:layout_height="match_parent"
     tools:context=".activities.LoginActivity">
 
+    <ImageView
+        android:id="@+id/imagenFondoLogin"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/overlay_autenticacion"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <LinearLayout
         android:id="@+id/loginContainer"
         android:layout_width="wrap_content"
@@ -17,54 +37,59 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" >
+        app:layout_constraintTop_toTopOf="parent">
 
         <TextView
             android:id="@+id/loginTextView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/login"
-            android:textSize="@dimen/texto_tituloXL"
             android:layout_marginBottom="@dimen/espacio_grande"
-            android:textAlignment="center" />
+            android:text="@string/login"
+            android:textAlignment="center"
+            android:textColor="@color/white"
+            android:textSize="@dimen/texto_tituloXL" />
 
         <EditText
             android:id="@+id/emailEditText"
             android:layout_width="@dimen/espacio_extragrandeM"
             android:layout_height="@dimen/espacio_grandeL"
             android:layout_marginBottom="@dimen/espacio_medio"
+            android:backgroundTint="@color/white"
+            android:hint="@string/email"
             android:textAlignment="center"
-            android:hint="@string/email" />
+            android:textColorHint="@color/hint_autenticacion" />
 
         <EditText
             android:id="@+id/passwordEditText"
             android:layout_width="@dimen/espacio_extragrandeM"
             android:layout_height="@dimen/espacio_grandeL"
             android:layout_marginBottom="@dimen/espacio_grande"
-            android:textAlignment="center"
+            android:backgroundTint="@color/white"
             android:hint="@string/contrasena"
-            android:inputType="textPassword" />
+            android:inputType="textPassword"
+            android:textAlignment="center"
+            android:textColorHint="@color/hint_autenticacion" />
 
         <Button
             android:id="@+id/loginButton"
             android:layout_width="@dimen/espacio_extragrandeM"
             android:layout_height="wrap_content"
-            android:text="@string/ingresar"
-            android:textSize="@dimen/texto_normalM"
+            android:backgroundTint="@color/primary"
             android:padding="@dimen/espacio_medio"
-            android:backgroundTint="@color/primary" />
+            android:text="@string/ingresar"
+            android:textSize="@dimen/texto_normalM" />
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnRegister"
             android:layout_width="@dimen/espacio_extragrandeM"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/espacio_chico"
+            android:background="@drawable/bg_boton_registrar"
             android:padding="@dimen/espacio_medio"
             android:text="@string/registrar"
-            android:textSize="@dimen/texto_normalM"
             android:textAllCaps="false"
             android:textColor="@color/primary"
-            android:background="@drawable/bg_boton_registrar" />
+            android:textSize="@dimen/texto_normalM" />
 
 
     </LinearLayout>
