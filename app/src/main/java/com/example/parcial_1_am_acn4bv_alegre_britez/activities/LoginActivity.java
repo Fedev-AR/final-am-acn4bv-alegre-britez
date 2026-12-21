@@ -17,6 +17,9 @@ import com.example.parcial_1_am_acn4bv_alegre_britez.firebase.FirestoreManager;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 
+import android.widget.ImageView;
+import com.bumptech.glide.Glide;
+
 public class LoginActivity extends AppCompatActivity {
 
     private EditText etEmail, etPassword;
@@ -24,6 +27,7 @@ public class LoginActivity extends AppCompatActivity {
     private Button btnRegister;
     private FirebaseAuth auth;
     private FirestoreManager firestoreManager;
+    private ImageView imagenFondoLogin;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,6 +39,7 @@ public class LoginActivity extends AppCompatActivity {
         firestoreManager = new FirestoreManager();
 
         inicializarComponentes();
+        cargarImagenFondo();
         configurarEventos();
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
@@ -45,10 +50,18 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void inicializarComponentes() {
+        imagenFondoLogin = findViewById(R.id.imagenFondoLogin);
         etEmail = findViewById(R.id.emailEditText);
         etPassword = findViewById(R.id.passwordEditText);
         btnLogin = findViewById(R.id.loginButton);
         btnRegister = findViewById(R.id.btnRegister);
+    }
+
+    private void cargarImagenFondo() {
+        Glide.with(this)
+                .load("https://images.pexels.com/photos/5740528/pexels-photo-5740528.jpeg")
+                .centerCrop()
+                .into(imagenFondoLogin);
     }
 
     private void configurarEventos() {
