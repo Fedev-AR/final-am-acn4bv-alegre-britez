@@ -37,6 +37,9 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.TimeZone;
 
+import com.example.parcial_1_am_acn4bv_alegre_britez.dialogs.IngresosDiaDialog;
+import com.example.parcial_1_am_acn4bv_alegre_britez.utils.CobrosDia;
+
 public class FirstFragment extends Fragment {
 
     private static final String ZONA_HORARIA = "America/Argentina/Buenos_Aires";
@@ -233,6 +236,13 @@ public class FirstFragment extends Fragment {
             dialog.mostrar();
         });
 
+        View accesoVerIngresos = view.findViewById(R.id.accesoVerIngresos);
+
+        accesoVerIngresos.setOnClickListener(v -> {
+            IngresosDiaDialog modal = new IngresosDiaDialog();
+            modal.show(getParentFragmentManager(), "IngresosDiaDialog");
+        });
+
         View btnCerrarSesion = view.findViewById(R.id.btnCerrarSesion);
         if (btnCerrarSesion != null) {
             btnCerrarSesion.setOnClickListener(v -> cerrarSesion());
@@ -260,28 +270,9 @@ public class FirstFragment extends Fragment {
     }
 
     private long calcularIngresosHoy() {
-        long total = 0;
-        String fechaHoy = obtenerFechaHoy();
-
-        SimpleDateFormat formato = new SimpleDateFormat(
-                "dd/MM/yyyy", Locale.forLanguageTag("es-AR")
+        return CobrosDia.calcularTotal(
+                CobrosDia.obtenerCobrosHoy(obtenerClases())
         );
-        formato.setTimeZone(obtenerZonaHorariaSegura());
-
-        for (Clase clase : obtenerClases()) {
-            if (!clase.isCobrado()
-                    || clase.getImporte() == null
-                    || clase.getFechaCobro() == null) {
-                continue;
-            }
-
-            String fechaCobro = formato.format(new Date(clase.getFechaCobro()));
-            if (fechaHoy.equals(fechaCobro)) {
-                total += clase.getImporte();
-            }
-        }
-
-        return total;
     }
 
     private int contarAlumnosHoy() {

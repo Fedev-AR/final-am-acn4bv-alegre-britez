@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@color/white"
+    android:padding="@dimen/espacio_grande" >
+
+    <!-- TODO:ENCABEZADO -->
+    <TextView
+        android:id="@+id/tvTituloIngresosDia"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/ingresos_dia"
+        android:textSize="@dimen/texto_normalL" />
+
+    <TextView
+        android:id="@+id/tvFechaIngresosDia"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espacio_minimo"
+        android:gravity="center"
+        android:textColor="@color/secondary_text"
+        android:textSize="@dimen/texto_chico"
+        tools:text="Lunes 21 de diciembre" />
+
+    <!-- TODO:SEPARADOR SUPERIOR -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/grosor_borde_chico"
+        android:layout_marginTop="@dimen/espacio_base"
+        android:layout_marginBottom="@dimen/espacio_base"
+        android:background="@color/divider" />
+
+    <!-- TODO:LISTADO DE COBROS -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvIngresosDia"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:overScrollMode="never"
+        tools:itemCount="4"
+        tools:listitem="@layout/item_ingreso_dia" />
+
+    <!-- TODO:ESTADO VACIO -->
+    <TextView
+        android:id="@+id/tvSinCobrosHoy"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingVertical="@dimen/espacio_grande"
+        android:text="@string/sin_cobros_hoy"
+        android:textColor="@color/secondary_text"
+        android:textSize="@dimen/texto_normal"
+        android:visibility="gone" />
+
+    <!-- TODO:SEPARADOR INFERIOR -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/grosor_borde_chico"
+        android:layout_marginTop="@dimen/espacio_base"
+        android:layout_marginBottom="@dimen/espacio_base"
+        android:background="@color/divider" />
+
+    <!-- TODO:CANTIDAD DE COBROS -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/cantidad_cobros"
+            android:textColor="@color/secondary_text"
+            android:textSize="@dimen/texto_normal" />
+
+        <TextView
+            android:id="@+id/tvCantidadCobrosDia"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/primary_text"
+            android:textSize="@dimen/texto_normalM"
+            android:textStyle="bold"
+            tools:text="4" />
+
+    </LinearLayout>
+
+    <!-- TODO:TOTAL COBRADO -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espacio_medio"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/total_cobrado"
+            android:textColor="@color/primary_text"
+            android:textSize="@dimen/texto_normalM" />
+
+        <TextView
+            android:id="@+id/tvTotalCobradoDia"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/primary"
+            android:textSize="@dimen/texto_titulo"
+            android:textStyle="bold"
+            tools:text="$150.000" />
+
+    </LinearLayout>
+
+    <!-- TODO:BOTON CERRA -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCerrarIngresosDia"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/espacio_grandeXL"
+        android:layout_marginTop="@dimen/espacio_grande"
+        android:text="@string/cerrar_modal"
+        android:textAllCaps="false"
+        android:textSize="@dimen/texto_normalM"
+        app:backgroundTint="@color/primary"
+        app:cornerRadius="@dimen/radio_borde_grande" />
+
+</LinearLayout>
