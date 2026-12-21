@@ -199,7 +199,7 @@
     </plurals>
 
     <string name="cobro_registrado_exitosamente">Cobro registrado correctamente</string>
-    <string name="error_registrar_cobro">No se pudo registrar el cobro</string>
+    <string name="error_registrar_cobro">El cobro estará habilitado al finalizar la clase</string>
     <string name="error_clase_sin_id">No se pudo identificar la clase</string>
     <string name="error_clase_sin_importe">La clase no tiene un importe asignado</string>
     <string name="error_clase_ya_cobrada">La clase ya fue cobrada</string>
