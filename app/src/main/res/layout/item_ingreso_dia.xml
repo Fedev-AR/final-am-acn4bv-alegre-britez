@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingTop="@dimen/espacio_chico"
+    android:paddingBottom="@dimen/espacio_chico">
+
+    <!-- TODO:INFORMACIÓN DE LA CLASE -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvTipoClaseIngreso"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/primary_text"
+            android:textSize="@dimen/texto_normalM"
+            android:textStyle="bold"
+            tools:text="Clase individual" />
+
+        <TextView
+            android:id="@+id/tvDuracionClaseIngreso"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_minimo"
+            android:textColor="@color/secondary_text"
+            android:textSize="@dimen/texto_chico"
+            tools:text="60 minutos" />
+
+    </LinearLayout>
+
+    <!-- TODO:IMPORTE COBRADO -->
+    <TextView
+        android:id="@+id/tvImporteClaseIngreso"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/espacio_medio"
+        android:textColor="@color/primary_text"
+        android:textSize="@dimen/texto_normalM"
+        tools:text="$40.000" />
+
+
+
+
+
+
+
+
+
+</LinearLayout>

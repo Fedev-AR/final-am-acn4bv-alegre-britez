@@ -44,7 +44,7 @@
     <string name="titulo_accesos_rapidos">Accesos rápidos</string>
     <string name="acceso_nueva_clase">Nueva clase</string>
     <string name="acceso_agregar_alumno">Agregar alumno</string>
-    <string name="acceso_ver_ingresos">Ver ingresos</string>
+    <string name="acceso_ver_ingresos">Ingresos del día</string>
     <string name="acceso_mis_alumnos">Mis alumnos</string>
 
     <!-- AGENDA Y CALENDARIO -->
@@ -104,7 +104,12 @@
     <string name="telefono">Teléfono</string>
     <string name="hint_descripcion_alumno">Descripción o notas del alumno (opcional)</string>
 
-    <!-- INGRESOS -->
+    <!-- MODAL DE INGRESOS DIARIOS -->
+    <string name="cantidad_cobros">Cantidad de cobros</string>
+    <string name="total_cobrado">Total cobrado</string>
+    <string name="sin_cobros_hoy">No hay cobros registrados hoy</string>
+    <string name="cerrar_modal">Cerrar</string>
+    <string name="formato_duracion_minutos">%1$d minutos</string>
 
     <!-- MENSAJES DE VALIDACIÓN Y ERROR -->
     <string name="error_credenciales_vacias">¡Debe ingresar email y contraseña!</string>

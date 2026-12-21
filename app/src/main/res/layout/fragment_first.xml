@@ -38,13 +38,14 @@
                 android:textSize="@dimen/texto_titulo"
                 tools:text="¡Bienvenido!"/>
 
-            <ImageButton
-                android:id="@+id/btnNotificaciones"
+            <ImageView
+                android:id="@+id/ivRaqueta"
                 android:layout_width="@dimen/espacio_grandeL"
                 android:layout_height="@dimen/espacio_grandeL"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/abrir_notificacion"
-                android:src="@drawable/ic_notificacion_24" />
+                android:scaleType="center"
+                android:src="@drawable/ic_raqueta_24"
+                android:importantForAccessibility="no"
+                app:tint="@color/black" />
         </LinearLayout>
 
         <!-- TODO: Seccion 2 -->
