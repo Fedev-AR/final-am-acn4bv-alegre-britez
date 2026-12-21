@@ -17,6 +17,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.example.parcial_1_am_acn4bv_alegre_britez.R;
 import com.example.parcial_1_am_acn4bv_alegre_britez.activities.LoginActivity;
+import com.example.parcial_1_am_acn4bv_alegre_britez.dialogs.MisAlumnosDialog;
 import com.example.parcial_1_am_acn4bv_alegre_britez.dialogs.NuevaClaseBottomSheet;
 import com.example.parcial_1_am_acn4bv_alegre_britez.dialogs.NuevoAlumnoDialog;
 import com.example.parcial_1_am_acn4bv_alegre_britez.firebase.FirestoreManager;
@@ -243,6 +244,14 @@ public class FirstFragment extends Fragment {
             modal.show(getParentFragmentManager(), "IngresosDiaDialog");
         });
 
+        View accesoMisAlumnos = view.findViewById(R.id.accesoMisAlumnos);
+        if (accesoMisAlumnos != null) {
+            accesoMisAlumnos.setOnClickListener(v -> {
+                MisAlumnosDialog modal = new MisAlumnosDialog();
+                modal.show(getParentFragmentManager(), "MisAlumnosDialog");
+            });
+        }
+
         View btnCerrarSesion = view.findViewById(R.id.btnCerrarSesion);
         if (btnCerrarSesion != null) {
             btnCerrarSesion.setOnClickListener(v -> cerrarSesion());
@@ -456,6 +465,80 @@ public class FirstFragment extends Fragment {
         view.findViewById(R.id.ivIconoHorario).setVisibility(visibilidad);
         view.findViewById(R.id.ivIconoMarcador).setVisibility(visibilidad);
 
+    }
+
+    private void mostrarDialogoMisAlumnos() {
+        if (!isAdded()) return;
+
+        androidx.lifecycle.ViewModelProvider provider =
+                new ViewModelProvider(requireActivity());
+        com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.AlumnosViewModel alumnosVm =
+                provider.get(com.example.parcial_1_am_acn4bv_alegre_britez.viewmodels.AlumnosViewModel.class);
+
+        java.util.ArrayList<com.example.parcial_1_am_acn4bv_alegre_britez.models.Alumno> actuales =
+                alumnosVm.getAlumnos().getValue();
+
+        if (actuales != null && !actuales.isEmpty()) {
+            abrirAlertListaAlumnos(extraerNombresOrdenados(actuales));
+            return;
+        }
+
+        firestoreManager.obtenerAlumnosDelUsuarioActual(
+                requireContext(),
+                new FirestoreManager.OnAlumnosCargadosListener() {
+                    @Override
+                    public void onSuccess(List<com.example.parcial_1_am_acn4bv_alegre_britez.models.Alumno> alumnos) {
+                        if (!isAdded()) return;
+                        java.util.ArrayList<com.example.parcial_1_am_acn4bv_alegre_britez.models.Alumno> lista =
+                                alumnos != null ? new java.util.ArrayList<>(alumnos) : new java.util.ArrayList<>();
+                        alumnosVm.cargarAlumnos(lista); // si tu ViewModel usa otro setter, ajustalo acá
+                        abrirAlertListaAlumnos(extraerNombresOrdenados(lista));
+                    }
+
+                    @Override
+                    public void onFailure(Exception e) {
+                        if (!isAdded()) return;
+                        abrirAlertListaAlumnos(new ArrayList<>());
+                    }
+                }
+        );
+    }
+
+    private ArrayList<String> extraerNombresOrdenados(
+            List<com.example.parcial_1_am_acn4bv_alegre_britez.models.Alumno> alumnos) {
+        Set<String> vistos = new HashSet<>();
+        ArrayList<String> nombres = new ArrayList<>();
+
+        if (alumnos != null) {
+            for (com.example.parcial_1_am_acn4bv_alegre_britez.models.Alumno alumno : alumnos) {
+                if (alumno == null || alumno.getNombre() == null) continue;
+                String limpio = alumno.getNombre().trim();
+                if (!limpio.isEmpty() && vistos.add(limpio.toLowerCase(Locale.ROOT))) {
+                    nombres.add(limpio);
+                }
+            }
+        }
+
+        java.text.Collator collator = java.text.Collator.getInstance(Locale.forLanguageTag("es-AR"));
+        collator.setStrength(java.text.Collator.PRIMARY);
+        java.util.Collections.sort(nombres, collator);
+        return nombres;
+    }
+
+    private void abrirAlertListaAlumnos(ArrayList<String> nombres) {
+        if (!isAdded()) return;
+
+        android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(requireContext());
+        builder.setTitle(R.string.acceso_mis_alumnos);
+
+        if (nombres.isEmpty()) {
+            builder.setMessage("Todavía no tenés alumnos agendados.");
+        } else {
+            builder.setItems(nombres.toArray(new String[0]), null);
+        }
+
+        builder.setPositiveButton("Cerrar", null);
+        builder.show();
     }
 
     private void cerrarSesion() {
