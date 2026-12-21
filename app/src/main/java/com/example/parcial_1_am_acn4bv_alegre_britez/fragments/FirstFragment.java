@@ -2,6 +2,8 @@ package com.example.parcial_1_am_acn4bv_alegre_britez.fragments;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -44,6 +46,21 @@ public class FirstFragment extends Fragment {
     private boolean firestoreCargado = false;
     private ArrayList<Clase> clasesDesdeFirestore = new ArrayList<>();
 
+    private final Handler handlerCambioDia = new Handler(Looper.getMainLooper());
+
+    private final Runnable actualizarCambioDia = new Runnable() {
+        @Override
+        public void run() {
+            View view = getView();
+
+            if (view != null && isResumed()) {
+                configurarEncabezado(view);
+                actualizarInicio(view);
+                programarCambioDia();
+            }
+        }
+    };
+
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container,
@@ -79,8 +96,17 @@ public class FirstFragment extends Fragment {
 
         if (getView() != null) {
             configurarEncabezado(getView());
+            actualizarInicio(getView());
             cargarClasesDesdeFirestore(getView());
+            programarCambioDia();
         }
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+
+        handlerCambioDia.removeCallbacks(actualizarCambioDia);
     }
 
     private void cargarClasesDesdeFirestore(View view) {
@@ -136,6 +162,26 @@ public class FirstFragment extends Fragment {
         );
         formato.setTimeZone(obtenerZonaHorariaSegura());
         return formato.format(new Date());
+    }
+
+    private void programarCambioDia() {
+
+        handlerCambioDia.removeCallbacks(actualizarCambioDia);
+
+        Calendar ahora = Calendar.getInstance(obtenerZonaHorariaSegura());
+
+        Calendar medianoche = (Calendar) ahora.clone();
+
+        medianoche.add(Calendar.DAY_OF_MONTH, 1);
+        medianoche.set(Calendar.HOUR_OF_DAY, 0);
+        medianoche.set(Calendar.MINUTE, 0);
+        medianoche.set(Calendar.SECOND, 0);
+        medianoche.set(Calendar.MILLISECOND, 0);
+
+        long tiempoRestante =
+                medianoche.getTimeInMillis() - ahora.getTimeInMillis();
+
+        handlerCambioDia.postDelayed(actualizarCambioDia, tiempoRestante);
     }
 
     private void actualizarInicio(View view) {
